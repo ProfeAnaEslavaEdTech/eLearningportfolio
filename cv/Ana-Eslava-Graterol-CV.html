@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Eslava-Graterol — CV</title>
+<meta name="description" content="CV visual de Ana Eslava-Graterol — Learning Experience Designer · Instructional Designer · Investigadora (PhD, UPV). Diseño Ocean Ink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1E2E; --canvas:#F7F8FC; --surface:#FFFFFF; --line:#E6E8F2; --muted:#5B5F77;
+  --primary:#3B5BD6; --primary-deep:#22307C; --on-primary:#FFFFFF;
+  --accent:#E8A33D; --accent-text:#9A5B00; --focus-ring:#3B5BD6;
+  --hero-gradient:linear-gradient(135deg,#3B5BD6,#E8A33D);
+  --font-display:'Fraunces',Georgia,serif; --font-body:'Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --line:#2A2D44; --muted:#A6ADC8;
+  --primary:#9DB2FF; --primary-deep:#B9C8F6; --on-primary:#131A44;
+  --accent:#EEC272; --accent-text:#EEC272; --focus-ring:#9DB2FF;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --line:#2A2D44; --muted:#A6ADC8;
+    --primary:#9DB2FF; --primary-deep:#B9C8F6; --on-primary:#131A44;
+    --accent:#EEC272; --accent-text:#EEC272; --focus-ring:#9DB2FF; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;}
+.wrap{max-width:860px;margin:0 auto;padding:32px 24px 56px;}
+a{color:var(--primary);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+.nt{font-size:.74em;color:var(--muted);font-weight:500;white-space:nowrap;}
+:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;border-radius:4px;}
+
+/* ---------- Controls ---------- */
+.controls{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:12px;}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);}
+.seg button{min-height:38px;padding:6px 16px;border:0;background:transparent;color:var(--muted);font:600 14px/1 var(--font-body);cursor:pointer;}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);}
+.toggle{min-height:38px;padding:6px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:600 14px/1 var(--font-body);cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
+
+/* ---------- Header ---------- */
+header{padding-top:4px;}
+h1{font-family:var(--font-display);font-weight:700;color:var(--primary-deep);font-size:clamp(30px,6vw,44px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em;}
+.role{font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--primary);font-size:12.5px;line-height:1.5;margin:0 0 14px;}
+.contact{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted);margin:0 0 18px;}
+.contact a{color:var(--primary);}
+.rule{height:4px;border-radius:4px;background:var(--hero-gradient);margin:0 0 28px;}
+
+/* ---------- Sections ---------- */
+section{margin:0 0 28px;}
+.kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-size:12px;margin:0 0 4px;}
+h2{font-family:var(--font-display);font-weight:600;color:var(--primary-deep);font-size:21px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+.lead{font-size:16.5px;margin:0;max-width:68ch;}
+
+/* ---------- Experience entries ---------- */
+.entry{margin:0 0 18px;}
+.entry-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;}
+.entry-title{font-family:var(--font-body);font-weight:700;color:var(--ink);font-size:16px;margin:0;}
+.entry-org{font-weight:600;color:var(--primary);}
+.entry-date{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.entry ul{margin:7px 0 0;padding:0 0 0 18px;}
+.entry li{margin:0 0 4px;max-width:70ch;}
+.entry li::marker{color:var(--accent-text);}
+
+/* ---------- Education / research ---------- */
+.block{margin:0 0 14px;}
+.block-title{font-weight:700;color:var(--ink);margin:0;}
+.block-sub{color:var(--muted);font-size:14px;margin:2px 0 4px;}
+.refs{margin:0;padding:0 0 0 18px;}
+.refs li{margin:0 0 7px;font-size:14.5px;max-width:72ch;}
+.refs li::marker{color:var(--primary);}
+
+/* ---------- Chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;font:600 13.5px/1.3 var(--font-body);background:var(--surface);border:1px solid var(--line);color:var(--ink);}
+.chip-lang{background:#DCE4FB;color:#22307C;border-color:transparent;}
+:root[data-theme="dark"] .chip-lang{background:#22307C;color:#DCE4FB;}
+.skillgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;}
+.skillgrid .cat{font-weight:700;color:var(--primary-deep);font-size:13.5px;margin:10px 0 2px;}
+.skillgrid p{margin:0;font-size:14px;color:var(--ink);max-width:none;}
+.kwline{font-size:13px;color:var(--muted);line-height:1.7;max-width:none;margin:12px 0 0;}
+
+/* ---------- Two-col certs ---------- */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;}
+.cols2 .cat{font-weight:700;color:var(--primary-deep);font-size:13.5px;margin:8px 0 2px;}
+.cols2 ul{margin:0;padding:0 0 0 18px;}
+.cols2 li{margin:0 0 3px;font-size:13.5px;}
+.cols2 li::marker{color:var(--primary);}
+
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+
+[hidden]{display:none!important;}
+@media (max-width:620px){.skillgrid,.cols2{grid-template-columns:1fr;}}
+
+/* ---------- Print (clean light PDF, roomy) ---------- */
+@media print{
+  :root{--canvas:#FFFFFF;}
+  .controls{display:none!important;}
+  .wrap{max-width:none;padding:0;}
+  body{font-size:10.3pt;line-height:1.5;}
+  h1{font-size:25pt;margin-bottom:4px;}
+  .role{font-size:8.6pt;margin-bottom:9px;}
+  .contact{font-size:9.2pt;margin-bottom:12px;}
+  .rule{margin-bottom:18px;height:3px;}
+  section{margin-bottom:16px;}
+  .kicker{display:none;}
+  h2{font-size:13pt;margin-bottom:9px;padding-bottom:5px;break-after:avoid;}
+  .lead{font-size:10.3pt;max-width:none;}
+  .entry{margin-bottom:13px;break-inside:avoid;}
+  .entry li{margin-bottom:4px;max-width:none;}
+  .entry ul{margin-top:5px;}
+  .entry-title,.entry li{font-size:10pt;}
+  .block{margin-bottom:11px;break-inside:avoid;}
+  .block-sub{font-size:9.3pt;}
+  .refs li{font-size:9.4pt;margin-bottom:5px;max-width:none;}
+  .cols2 li,.skillgrid p{font-size:9.4pt;}
+  .skillgrid{gap:8px 28px;}
+  .skillgrid p{margin-bottom:4px;}
+  .chip{font-size:9.3pt;padding:4px 12px;}
+  .chips{gap:7px;}
+  a{color:var(--primary-deep);border:0;}
+  .nt{display:none;}
+  footer{margin-top:22px;}
+}
+@page{margin:14mm 15mm;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Language / Idioma">
+      <button id="btn-es" aria-pressed="true" onclick="setLang('es')">ES</button>
+      <button id="btn-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="toggle" id="themebtn" onclick="toggleTheme()" aria-label="Cambiar tema">
+      <span id="themeicon">☾</span> <span data-es="Oscuro" data-en="Dark">Oscuro</span>
+    </button>
+  </div>
+
+  <style>
+  @media print{
+    body{font-size:9.4pt;line-height:1.38;}
+    h1{font-size:21pt;margin-bottom:3px;}
+    .role{font-size:8.1pt;margin-bottom:7px;}
+    .contact{font-size:8.5pt;margin-bottom:9px;}
+    .rule{margin-bottom:11px;height:3px;}
+    section{margin-bottom:9px;}
+    h2{font-size:11.4pt;margin-bottom:5px;padding-bottom:4px;}
+    .lead{font-size:9.4pt;}
+    .entry{margin-bottom:7px;}
+    .entry-title,.entry li{font-size:9.1pt;}
+    .entry li{margin-bottom:2px;}
+    .entry ul{margin-top:3px;}
+    .block{margin-bottom:5px;}
+    .block-sub{font-size:8.5pt;}
+    .refs li{font-size:8.6pt;margin-bottom:3px;}
+    .cols2 li,.skillgrid p{font-size:8.6pt;}
+    .skillgrid p{margin-bottom:3px;}
+    .skillgrid .cat,.cols2 .cat{font-size:8.9pt;margin:5px 0 2px;}
+    .chip{font-size:8.3pt;padding:3px 9px;}
+    .chips{gap:5px;}
+    footer{margin-top:10px;}
+  }
+  @page{margin:10mm 13mm;}
+  </style>
+  <header>
+    <h1>Ana Eslava-Graterol</h1>
+    <p class="role" data-es="Diseñadora de eLearning y de Aprendizaje de Lenguas · Evaluación y Medición MCER" data-en="eLearning &amp; Language Learning Designer · CEFR Assessment &amp; Measurement">eLearning &amp; Language Learning Designer · CEFR Assessment &amp; Measurement</p>
+    <div class="contact">
+      <span>profeanaeslava@gmail.com</span>
+      <span data-es="Valencia (área metropolitana), España · remoto" data-en="Greater Valencia, Spain · remote">Valencia (área metropolitana), España · remoto</span>
+      <a href="https://www.linkedin.com/in/anaeslava" target="_blank" rel="noopener">linkedin.com/in/anaeslava <span class="nt" data-es="(abre en pestaña nueva)" data-en="(opens in a new tab)">(abre en pestaña nueva)</span></a>
+      <a href="https://profeanaeslavaedtech.github.io/eLearningportfolio/" target="_blank" rel="noopener"><span data-es="Portafolio" data-en="Portfolio">Portafolio</span> <span class="nt" data-es="(abre en pestaña nueva)" data-en="(opens in a new tab)">(abre en pestaña nueva)</span></a>
+    </div>
+  </header>
+  <div class="rule"></div>
+
+  <section>
+    <p class="kicker" data-es="Perfil" data-en="Profile">Perfil</p>
+    <h2 data-es="Perfil profesional" data-en="Professional profile">Perfil profesional</h2>
+    <p class="lead" data-es="Diseñadora de eLearning y de aprendizaje de lenguas, y examinadora DELE acreditada, con más de 20 años en aprendizaje y evaluación de lenguas. Diseño currículos anclados al MCER (Marco Común Europeo de Referencia) y mido la lengua frente a los descriptores del MCER, no frente a la finalización, con un perfil xAPI (Experience API) propio y un registro abierto de descriptores (A1 a C2). Mi investigación de máster y doctorado aplica análisis de discurso basado en corpus, incluido un estudio de metadiscurso calificado 10/10. Autora de MLLDE, un método de diseño y medición anclado al MCER. MLLDE © Ana Eslava-Graterol. Registro de derechos de autor en trámite. Bilingüe ES/EN." data-en="eLearning and language learning designer, and accredited DELE examiner, with 20+ years in language learning and assessment. I design CEFR (Common European Framework of Reference) curricula and I measure language against CEFR descriptors, not against completion, using a purpose-built xAPI (Experience API) profile and an open descriptor registry (A1 to C2). My master's and doctoral research apply corpus-based discourse analysis, including a metadiscourse study graded 10/10. Author of MLLDE, a CEFR-anchored design and measurement method. MLLDE © Ana Eslava-Graterol. Copyright registration in progress. Bilingual ES/EN.">eLearning and language learning designer, and accredited DELE examiner, with 20+ years in language learning and assessment. I design CEFR (Common European Framework of Reference) curricula and I measure language against CEFR descriptors, not against completion, using a purpose-built xAPI (Experience API) profile and an open descriptor registry (A1 to C2). My master's and doctoral research apply corpus-based discourse analysis, including a metadiscourse study graded 10/10. Author of MLLDE, a CEFR-anchored design and measurement method. MLLDE © Ana Eslava-Graterol. Copyright registration in progress. Bilingual ES/EN.</p>
+  </section>
+
+  <section>
+    <h2 data-es="Competencias clave" data-en="Core competencies">Competencias clave</h2>
+    <div class="chips">
+      <span class="chip" data-es="Evaluación y medición MCER" data-en="CEFR assessment &amp; measurement">CEFR assessment &amp; measurement</span>
+      <span class="chip" data-es="Diseño de descriptores y rúbricas MCER" data-en="CEFR descriptor &amp; rubric design">CEFR descriptor &amp; rubric design</span>
+      <span class="chip" data-es="Medición MCER con xAPI" data-en="CEFR measurement with xAPI">CEFR measurement with xAPI</span>
+      <span class="chip" data-es="Tutores de IA gobernados para evaluación oral" data-en="Governed AI tutors for speaking assessment">Governed AI tutors for speaking assessment</span>
+      <span class="chip" data-es="Examinadora DELE acreditada" data-en="Accredited DELE examiner">Accredited DELE examiner</span>
+      <span class="chip" data-es="Análisis de discurso basado en corpus" data-en="Corpus-based discourse analysis">Corpus-based discourse analysis</span>
+      <span class="chip" data-es="Diseño curricular MCER" data-en="CEFR curriculum design">Diseño curricular MCER</span>
+      <span class="chip" data-es="Gamificación y microlearning" data-en="Gamification &amp; micro-learning">Gamification &amp; micro-learning</span>
+      <span class="chip" data-es="Autoría Articulate (Storyline · Rise)" data-en="Articulate authoring (Storyline · Rise)">Articulate authoring (Storyline · Rise)</span>
+      <span class="chip" data-es="Accesibilidad (WCAG 2.1/2.2 · DUA)" data-en="Accessibility (WCAG 2.1/2.2 · UDL)">Accesibilidad (WCAG 2.1/2.2 · DUA)</span>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-es="Experiencia" data-en="Experience">Experiencia</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title"><span data-es="Diseñadora de Experiencias de Aprendizaje y Diseñadora Instruccional" data-en="Learning Experience Designer & Instructional Designer">Diseñadora de Experiencias de Aprendizaje y Diseñadora Instruccional</span> — <span class="entry-org" data-es="Autónoma, España (remoto)" data-en="Self-employed, Spain (remote)">Autónoma, España (remoto)</span></p>
+        <span class="entry-date">2019 – <span data-es="presente" data-en="present">presente</span></span>
+      </div>
+      <ul>
+        <li data-es="&lt;b&gt;TK CoachAI&lt;/b&gt; (en desarrollo, privado) para Talketika (titular de la app; software de Orkelia) · jul 2026–presente. Tutor de voz con IA para inglés de negocios: arquitectura MCER, implementación MLLDE y las bases de conocimiento, prompts y salvaguardas de seis agentes de IA. Bajo el principio «Measure, Not Decide», la IA aporta evidencia, el código calcula y una docente decide. Piloto: 2.536 sentencias xAPI, 147 sesiones; fórmula confirmada en 106 de 106." data-en="&lt;b&gt;TK CoachAI&lt;/b&gt; (in development, private) for Talketika (app owner; software by Orkelia) · Jul 2026–present. AI voice tutor for business English: CEFR architecture, MLLDE implementation, and the knowledge bases, prompts and guardrails of six AI agents. Under &quot;Measure, Not Decide&quot;, AI returns evidence, code computes, a teacher decides. Pilot: 2,536 xAPI statements, 147 sessions; formula confirmed in 106 of 106."><b>TK CoachAI</b> (en desarrollo, privado) para Talketika (titular de la app; software de Orkelia) · jul 2026–presente. Tutor de voz con IA para inglés de negocios: arquitectura MCER, implementación MLLDE y las bases de conocimiento, prompts y salvaguardas de seis agentes de IA. Bajo el principio «Measure, Not Decide», la IA aporta evidencia, el código calcula y una docente decide. Piloto: 2.536 sentencias xAPI, 147 sesiones; fórmula confirmada en 106 de 106.</li>
+        <li data-es="&lt;b&gt;Academic Writing Journey&lt;/b&gt; (2026) — curso gamificado de inglés académico de 6 niveles (B2→C1), SAM + IPO, Documento de Diseño de Alto Nivel; 10/10 en diseño inclusivo (UPV), cero errores de navegación. Incluye el módulo escape-room &lt;b&gt;The Abstract Heist&lt;/b&gt;." data-en="&lt;b&gt;Academic Writing Journey&lt;/b&gt; (2026) — six-level gamified academic-English course (B2→C1), SAM + IPO, full HLD; 10/10 for inclusive design (UPV), zero navigation errors. Includes the &lt;b&gt;The Abstract Heist&lt;/b&gt; escape-room module."><b>Academic Writing Journey</b> (2026) — curso gamificado de inglés académico de 6 niveles (B2→C1), SAM + IPO, Documento de Diseño de Alto Nivel; 10/10 en diseño inclusivo (UPV), cero errores de navegación. Incluye el módulo escape-room <b>The Abstract Heist</b>.</li>
+        <li data-es="&lt;b&gt;Procedimiento de Respuesta ante Derrames Químicos (SOP)&lt;/b&gt; — microlearning EHS a partir de un procedimiento: análisis de tareas con DIF, objetivos medibles, umbral de dominio sin errores, Kirkpatrick N1–N4, trazas SCORM 2004/cmi5/xAPI, ayuda de trabajo + lista de verificación, ES/EN." data-en="&lt;b&gt;Chemical Spill Response SOP&lt;/b&gt; — EHS compliance micro-learning from a procedure: job/task analysis with DIF, measurable objectives, zero-error mastery gate, Kirkpatrick L1–L4, SCORM 2004/cmi5/xAPI evidence trails, job aid + checklist, EN/ES."><b>Procedimiento de Respuesta ante Derrames Químicos (SOP)</b> — microlearning EHS a partir de un procedimiento: análisis de tareas con DIF, objetivos medibles, umbral de dominio sin errores, Kirkpatrick N1–N4, trazas SCORM 2004/cmi5/xAPI, ayuda de trabajo + lista de verificación, ES/EN.</li>
+        <li data-es="&lt;b&gt;Business English Curriculum&lt;/b&gt; — MCER A1–C2 (72 unidades), paneles por rol (docente/IT/product owner) e integración LMS; GPTs propios &lt;b&gt;Grace&lt;/b&gt; (arquitectura de diseño) y &lt;b&gt;PhD Chema&lt;/b&gt; (investigación); modelo de engagement &lt;b&gt;D1&lt;/b&gt; (descubrimiento gratuito → propuesta escrita)." data-en="&lt;b&gt;Business English Curriculum&lt;/b&gt; — CEFR A1–C2 (72 units), role-based dashboards (teacher/IT/product owner) and LMS integration; custom GPTs &lt;b&gt;Grace&lt;/b&gt; (design architecture) and &lt;b&gt;PhD Chema&lt;/b&gt; (research); &lt;b&gt;D1&lt;/b&gt; engagement model (free discovery → written proposal)."><b>Business English Curriculum</b> — MCER A1–C2 (72 unidades), paneles por rol (docente/IT/product owner) e integración LMS; GPTs propios <b>Grace</b> (arquitectura de diseño) y <b>PhD Chema</b> (investigación); modelo de engagement <b>D1</b> (descubrimiento gratuito → propuesta escrita).</li>
+        <li data-es="&lt;b&gt;Proyectos de cliente&lt;/b&gt; — rediseño de formación corporativa para Netex Learning (jun–sep 2025); currículo de español conversacional MCER A1–B1 para Madarina Spanish (jul–dic 2024). Modelo de gobernanza humano+IA alineado al Art. 50 de la Ley de IA de la UE." data-en="&lt;b&gt;Client projects&lt;/b&gt; — corporate training redesign for Netex Learning (Jun–Sep 2025); conversational Spanish curriculum CEFR A1–B1 for Madarina Spanish (Jul–Dec 2024). Human+AI governance model aligned to EU AI Act Art. 50."><b>Proyectos de cliente</b> — rediseño de formación corporativa para Netex Learning (jun–sep 2025); currículo de español conversacional MCER A1–B1 para Madarina Spanish (jul–dic 2024). Modelo de gobernanza humano+IA alineado al Art. 50 de la Ley de IA de la UE.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title"><span data-es="Tutora de español (AVE Global) y Examinadora DELE acreditada (A1–B1)" data-en="Spanish Tutor (AVE Global) & accredited DELE Examiner (A1–B1)">Tutora de español (AVE Global) y Examinadora DELE acreditada (A1–B1)</span> — <span class="entry-org">Instituto Cervantes</span></p>
+        <span class="entry-date">2021 – <span data-es="presente · remoto" data-en="present · remote">presente · remoto</span></span>
+      </div>
+      <ul><li data-es="Itinerarios de español personalizados y recursos alineados al MCER en AVE Global; evaluación DELE normalizada (A1 escolar, A2/B1)." data-en="Personalised Spanish learning paths and CEFR-aligned resources on AVE Global; standardised DELE assessment (A1 for schools, A2/B1).">Itinerarios de español personalizados y recursos alineados al MCER en AVE Global; evaluación DELE normalizada (A1 escolar, A2/B1).</li></ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title"><span data-es="Profesora de Inglés como Segunda Lengua" data-en="English as a Second Language Teacher">Profesora de Inglés como Segunda Lengua</span> — <span class="entry-org">CBS, The British School of Seville</span></p>
+        <span class="entry-date" data-es="sep 2021 – sep 2024" data-en="Sept 2021 – Sept 2024">sep 2021 – sep 2024</span>
+      </div>
+      <ul><li data-es="Preparación de exámenes Cambridge, B1–C1." data-en="Cambridge exam preparation, B1–C1.">Preparación de exámenes Cambridge, B1–C1.</li></ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title"><span data-es="Profesora de idiomas — ESL, Cambridge y DELE" data-en="Language Teacher — ESL, Cambridge & DELE">Profesora de idiomas — ESL, Cambridge y DELE</span> — <span class="entry-org" data-es="Diversas instituciones" data-en="Various institutions">Diversas instituciones</span></p>
+        <span class="entry-date" data-es="jul 2004 – presente" data-en="Jul 2004 – present">jul 2004 – presente</span>
+      </div>
+      <ul><li data-es="Más de 20 años enseñando inglés y español a adultos, presencial y en línea (incl. vILT); itinerarios y rúbricas MCER; Cambridge B2 First, C1 Advanced y DELE." data-en="20+ years teaching English and Spanish to adults, in person and online (incl. vILT); CEFR paths and rubrics; Cambridge B2 First, C1 Advanced and DELE.">Más de 20 años enseñando inglés y español a adultos, presencial y en línea (incl. vILT); itinerarios y rúbricas MCER; Cambridge B2 First, C1 Advanced y DELE.</li></ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title"><span data-es="Profesora de Inglés para Fines Específicos y Científico; Redactora científica" data-en="Lecturer in ESP & Scientific English; Scientific Content Writer">Profesora de Inglés para Fines Específicos y Científico; Redactora científica</span> — <span class="entry-org">Universidad de Oriente (UDO), Venezuela</span></p>
+        <span class="entry-date">2007 – 2012</span>
+      </div>
+      <ul><li data-es="ESP a adultos en hostelería/turismo, biología marina y contaduría; formación de profesionales no docentes como profesorado universitario. Redacción y revisión de contenido científico en inglés para revistas de alto impacto. Mencionada en los agradecimientos de Sotelo-Casas et al. (2019), Estuarine, Coastal and Shelf Science (Elsevier)." data-en="ESP to adults in hotel/tourism, marine biology and accounting; trained non-education professionals as university teachers. Wrote and reviewed English scientific content for high-impact journals. Acknowledged in Sotelo-Casas et al. (2019), Estuarine, Coastal and Shelf Science (Elsevier).">ESP a adultos en hostelería/turismo, biología marina y contaduría; formación de profesionales no docentes como profesorado universitario. Redacción y revisión de contenido científico en inglés para revistas de alto impacto. Mencionada en los agradecimientos de Sotelo-Casas et al. (2019), Estuarine, Coastal and Shelf Science (Elsevier).</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-es="Formación" data-en="Education">Formación</h2>
+    <div class="block">
+      <p class="block-title" data-es="Doctorado en Lenguas, Literaturas y Culturas y sus Aplicaciones" data-en="PhD, Languages, Literatures and Cultures and their Applications">Doctorado en Lenguas, Literaturas y Culturas y sus Aplicaciones</p>
+      <p class="block-sub" data-es="Universitat Politècnica de València (UPV) · inscrita 2026–2027 · Dir.: Prof.ª Mª Luisa Carrió-Pastor; codir.: Prof. Ricardo Casañ-Pitarch" data-en="Universitat Politècnica de València (UPV) · enrolled 2026–2027 · Dir.: Prof. Mª Luisa Carrió-Pastor; co-dir.: Prof. Ricardo Casañ-Pitarch">Universitat Politècnica de València (UPV) · inscrita 2026–2027 · Dir.: Prof.ª Mª Luisa Carrió-Pastor; codir.: Prof. Ricardo Casañ-Pitarch</p>
+    </div>
+    <div class="block">
+      <p class="block-title" data-es="Máster en Lenguas y Tecnología, especialidad Didáctica · Nota media 9,53/10" data-en="Master's in Languages and Technology, Didactics · GPA 9.53/10">Máster en Lenguas y Tecnología, especialidad Didáctica · Nota media 9,53/10</p>
+      <p class="block-sub" data-es="UPV · sept 2025–jul 2026 · TFM «Disciplinary Variation in Metadiscourse Use across Master's Thesis Abstracts» (taxonomía de Hyland; 6 subcorpus; 180 resúmenes; 18.000 palabras; 920 marcadores) — calificación 10/10." data-en="UPV · Sept 2025–Jul 2026 · Thesis &quot;Disciplinary Variation in Metadiscourse Use across Master's Thesis Abstracts&quot; (Hyland taxonomy; 6 subcorpora; 180 abstracts; 18,000 words; 920 markers) — graded 10/10.">UPV · sept 2025–jul 2026 · TFM «Disciplinary Variation in Metadiscourse Use across Master's Thesis Abstracts» (taxonomía de Hyland; 6 subcorpus; 180 resúmenes; 18.000 palabras; 920 marcadores) — calificación 10/10.</p>
+    </div>
+    <div class="block">
+      <p class="block-title" data-es="Licenciatura en Educación, mención Inglés · Summa Cum Laude" data-en="Licenciatura en Educación, mención Inglés (Bachelor's in Education) · Summa Cum Laude">Licenciatura en Educación, mención Inglés · Summa Cum Laude</p>
+      <p class="block-sub" data-es="Universidad de Los Andes (ULA), Táchira, Venezuela · 1999–2004 · homologada en España por el Ministerio de Universidades (2018–2020)." data-en="Universidad de Los Andes (ULA), Táchira, Venezuela · 1999–2004 · recognised in Spain by the Ministerio de Universidades (2018–2020).">Universidad de Los Andes (ULA), Táchira, Venezuela · 1999–2004 · homologada en España por el Ministerio de Universidades (2018–2020).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-es="Producción científica" data-en="Research output">Producción científica</h2>
+    <ul class="refs">
+      <li data-es="Eslava-Graterol, A., &amp; Casañ-Pitarch, R. (2026). «Measure, Not Decide: Governing CEFR-Anchored Speaking Assessment in an AI Voice Tutor with xAPI». Ponencia aceptada, 1st DL2 International Workshop, 3–4 dic 2026." data-en="Eslava-Graterol, A., &amp; Casañ-Pitarch, R. (2026). &quot;Measure, Not Decide: Governing CEFR-Anchored Speaking Assessment in an AI Voice Tutor with xAPI.&quot; Talk accepted, 1st DL2 International Workshop, 3–4 Dec 2026.">Eslava-Graterol, A., &amp; Casañ-Pitarch, R. (2026). «Measure, Not Decide: Governing CEFR-Anchored Speaking Assessment in an AI Voice Tutor with xAPI». Ponencia aceptada, 1st DL2 International Workshop, 3–4 dic 2026.</li>
+      <li data-es="MLLDE xAPI profile (v0.8.3) y registro de descriptores MCER (382 descriptores, A1–C2), CC BY 4.0. MLLDE © Ana Eslava-Graterol; registro de derechos de autor en trámite." data-en="MLLDE xAPI profile (v0.8.3) and CEFR descriptor registry (382 descriptors, A1–C2), CC BY 4.0. MLLDE © Ana Eslava-Graterol; copyright registration in progress.">MLLDE xAPI profile (v0.8.3) y registro de descriptores MCER (382 descriptores, A1–C2), CC BY 4.0. MLLDE © Ana Eslava-Graterol; registro de derechos de autor en trámite.</li>
+      <li data-es="Eslava Graterol, A. Z. (2005). «Estudio sobre el perfil del alumno en educación mención inglés de la ULA-Táchira». Kaleidoscopio, 2(3), 51–56. ISSN 1690-6054. Indexada en CLASE (UNAM)." data-en="Eslava Graterol, A. Z. (2005). &quot;Estudio sobre el perfil del alumno en educación mención inglés de la ULA-Táchira.&quot; Kaleidoscopio, 2(3), 51–56. ISSN 1690-6054. Indexed in CLASE (UNAM).">Eslava Graterol, A. Z. (2005). «Estudio sobre el perfil del alumno en educación mención inglés de la ULA-Táchira». Kaleidoscopio, 2(3), 51–56. ISSN 1690-6054. Indexada en CLASE (UNAM).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-es="Certificaciones" data-en="Certifications">Certificaciones</h2>
+    <div class="cols2">
+      <div>
+        <p class="cat" data-es="Diseño instruccional y autoría" data-en="Instructional design & authoring">Diseño instruccional y autoría</p>
+        <ul>
+          <li data-es="Articulate 360: Storyline y Rise — 2026" data-en="Articulate 360: Storyline & Rise — 2026">Articulate 360: Storyline y Rise — 2026</li>
+          <li data-es="Instructional Design Fundamentals — Cambridge, 2025" data-en="Instructional Design Fundamentals — Cambridge, 2025">Instructional Design Fundamentals — Cambridge, 2025</li>
+          <li data-es="Course Planning and Pedagogy — UC Irvine, 2025" data-en="Course Planning and Pedagogy — UC Irvine, 2025">Course Planning and Pedagogy — UC Irvine, 2025</li>
+          <li data-es="Contenido digital, mobile learning y gamificación — SEPE, 2024" data-en="Digital Content, Mobile Learning & Gamification — SEPE, 2024">Contenido digital, mobile learning y gamificación — SEPE, 2024</li>
+        </ul>
+      </div>
+      <div>
+        <p class="cat" data-es="Investigación, idiomas y evaluación" data-en="Research, languages & assessment">Investigación, idiomas y evaluación</p>
+        <ul>
+          <li data-es="Corpus Linguistics and New Technologies — Lancaster (edX), 2026" data-en="Corpus Linguistics and New Technologies — Lancaster (edX), 2026">Corpus Linguistics and New Technologies — Lancaster (edX), 2026</li>
+          <li data-es="Introduction to Gemini for Education — Google, 2026" data-en="Introduction to Gemini for Education — Google, 2026">Introduction to Gemini for Education — Google, 2026</li>
+          <li data-es="CELTA — Cambridge, 2019 · Inglés C1 Advanced (CAE)" data-en="CELTA — Cambridge, 2019 · English C1 Advanced (CAE)">CELTA — Cambridge, 2019 · Inglés C1 Advanced (CAE)</li>
+          <li data-es="Examinadora DELE acreditada — Instituto Cervantes" data-en="Accredited DELE Examiner — Instituto Cervantes">Examinadora DELE acreditada — Instituto Cervantes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-es="Aptitudes, herramientas e idiomas" data-en="Skills, tools & languages">Aptitudes, herramientas e idiomas</h2>
+    <div class="skillgrid">
+      <div>
+        <p class="cat" data-es="Diseño de aprendizaje" data-en="Learning design">Diseño de aprendizaje</p>
+        <p data-es="MCER · ADDIE · SAM · Agile · CLIL · ciclo IPO · gamificación · microlearning · escenarios · vILT · CBT · performance support · evaluación y feedback" data-en="CEFR · ADDIE · SAM · Agile · CLIL · IPO cycle · gamification · micro-learning · scenarios · vILT · CBT · performance support · assessment & feedback">MCER · ADDIE · SAM · Agile · CLIL · ciclo IPO · gamificación · microlearning · escenarios · vILT · CBT · performance support · evaluación y feedback</p>
+        <p class="cat" data-es="IA en educación" data-en="AI in education">IA en educación</p>
+        <p data-es="Tutores de IA gobernados · GPTs personalizados · diseño de agentes y prompts · salvaguardas · evaluación con persona en el circuito · alfabetización en IA · Ley de IA de la UE (Art. 50)" data-en="Governed AI tutors · custom GPTs · agent & prompt design · guardrails · human-in-the-loop assessment · AI literacy · EU AI Act (Art. 50)">Tutores de IA gobernados · GPTs personalizados · diseño de agentes y prompts · salvaguardas · evaluación con persona en el circuito · alfabetización en IA · Ley de IA de la UE (Art. 50)</p>
+      </div>
+      <div>
+        <p class="cat" data-es="Datos de aprendizaje" data-en="Learning data">Datos de aprendizaje</p>
+        <p data-es="xAPI · SCORM 2004 · cmi5 · LRS · analítica de aprendizaje · Kirkpatrick N1–N4 · trazas de evidencia" data-en="xAPI · SCORM 2004 · cmi5 · LRS · learning analytics · Kirkpatrick L1–L4 · evidence trails">xAPI · SCORM 2004 · cmi5 · LRS · analítica de aprendizaje · Kirkpatrick N1–N4 · trazas de evidencia</p>
+        <p class="cat" data-es="Herramientas y accesibilidad" data-en="Tools & accessibility">Herramientas y accesibilidad</p>
+        <p data-es="Articulate 360 (Storyline, Rise) · Synthesia · Canva · Moodle · Canvas LMS · Chamilo (admin. desde 2019) · Google Workspace · Microsoft Office · Adobe Podcast · GitHub · WCAG 2.1/2.2 AA · DUA" data-en="Articulate 360 (Storyline, Rise) · Synthesia · Canva · Moodle · Canvas LMS · Chamilo (admin since 2019) · Google Workspace · Microsoft Office · Adobe Podcast · GitHub · WCAG 2.1/2.2 AA · UDL">Articulate 360 (Storyline, Rise) · Synthesia · Canva · Moodle · Canvas LMS · Chamilo (admin. desde 2019) · Google Workspace · Microsoft Office · Adobe Podcast · GitHub · WCAG 2.1/2.2 AA · DUA</p>
+      </div>
+    </div>
+    <div class="chips" style="margin-top:14px">
+      <span class="chip chip-lang" data-es="Español — lengua materna" data-en="Spanish — native">Español — lengua materna</span>
+      <span class="chip chip-lang" data-es="Inglés — C1 (Cambridge C1 Advanced + CELTA)" data-en="English — C1 (Cambridge C1 Advanced + CELTA)">Inglés — C1 (Cambridge C1 Advanced + CELTA)</span>
+    </div>
+  </section>
+
+  <footer>
+    <span data-es="Diseñadora de eLearning y de Aprendizaje de Lenguas" data-en="eLearning &amp; Language Learning Designer">eLearning &amp; Language Learning Designer</span>
+    <span>© Ana Eslava-Graterol · Ocean Ink</span>
+  </footer>
+
+</div>
+
+<script>
+function applyLang(l){
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-'+l+']').forEach(function(el){
+    el.innerHTML = el.getAttribute('data-'+l);
+  });
+  document.getElementById('btn-es').setAttribute('aria-pressed', l==='es');
+  document.getElementById('btn-en').setAttribute('aria-pressed', l==='en');
+  try{localStorage.setItem('cv-lang', l);}catch(e){}
+}
+function setLang(l){ applyLang(l); }
+function toggleTheme(){
+  var r = document.documentElement;
+  var cur = r.getAttribute('data-theme');
+  var next = cur === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next);
+  document.getElementById('themeicon').textContent = next === 'dark' ? '☀' : '☾';
+  var lab = document.querySelector('#themebtn [data-es]');
+  if(next==='dark'){ lab.setAttribute('data-es','Claro'); lab.setAttribute('data-en','Light'); }
+  else { lab.setAttribute('data-es','Oscuro'); lab.setAttribute('data-en','Dark'); }
+  lab.textContent = lab.getAttribute('data-'+document.documentElement.lang);
+  try{localStorage.setItem('cv-theme', next);}catch(e){}
+}
+(function(){
+  var l='es'; try{ l = localStorage.getItem('cv-lang') || 'es'; }catch(e){}
+  var t=null; try{ t = localStorage.getItem('cv-theme'); }catch(e){}
+  if(t){ document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('themeicon').textContent = t==='dark'?'☀':'☾'; }
+  applyLang(l);
+})();
+</script>
+</body>
+</html>
