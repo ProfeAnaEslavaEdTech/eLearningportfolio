@@ -149,6 +149,15 @@ main{padding:16px 0 10px;flex:1 0 auto}
 .legend{margin-top:22px;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
 .legend b{color:var(--accent-text)}
 
+/* ===== MEASUREMENT & STANDARDS STRIP ===== */
+.stdstrip{background:var(--bar);color:#fff;border-left:4px solid var(--accent);border-radius:14px;padding:20px 22px;margin:28px 0 4px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.stdstrip .big{font-family:var(--fd);font-weight:700;font-size:clamp(15px,2.3vw,18px);line-height:1.3;flex:1 1 320px;min-width:0}
+.stdstrip .sub{font-family:var(--fb);font-weight:400;font-size:12.5px;color:#D7DEF5;margin-top:6px}
+.stdstrip code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:rgba(255,255,255,.16);padding:2px 6px;border-radius:5px;color:#fff}
+.stdstrip .go{flex:0 0 auto;font:700 13px var(--fb);color:#22307C;background:#fff;border-radius:999px;padding:12px 18px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:7px;transition:background .15s}
+.stdstrip .go:hover{background:#EEF1FB}
+.stdstrip .go .nt{font-weight:500;font-size:10.5px;color:#5B5F77}
+
 /* ===== WORK / CTA ===== */
 .work{text-align:center;margin:32px 0 6px;padding-top:24px;border-top:1px solid var(--line)}
 .work .work-title{font-family:var(--fd);font-weight:600;font-size:clamp(17px,2.4vw,21px);color:var(--primary-deep);margin:0 0 16px}
@@ -198,6 +207,14 @@ footer.band p.ai b{font-weight:700}
   <div id="panelHead" class="panelhead"></div>
   <div id="panelSub" class="panelsub"></div>
   <div class="cases" id="cases"></div>
+
+  <section class="stdstrip" aria-label="Measurement and standards">
+    <div class="big">
+      <span class="lang-en">Every course here is built to emit standards-based evidence.</span><span class="lang-es">Cada curso aquí está hecho para emitir evidencia basada en estándares.</span>
+      <div class="sub"><span class="lang-en">MLLDE xAPI Profile &amp; CEFR descriptor registry, with permanent W3C identifiers at </span><span class="lang-es">Perfil xAPI de MLLDE y registro de descriptores del MCER, con identificadores permanentes del W3C en </span><code>w3id.org/mllde</code></div>
+    </div>
+    <a class="go" href="https://w3id.org/mllde/" target="_blank" rel="noopener"><span class="lang-en">See the registry</span><span class="lang-es">Ver el registro</span><span class="nt"><span class="lang-en">(opens in a new tab) ↗</span><span class="lang-es">(abre en pestaña nueva) ↗</span></span></a>
+  </section>
 
   <section class="work" aria-labelledby="work-h">
     <h2 id="work-h" class="work-title"><span class="lang-en">Working together</span><span class="lang-es">Trabajar juntos</span></h2>
