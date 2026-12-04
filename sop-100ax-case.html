@@ -73,6 +73,21 @@
 
   section{padding:64px 0}
   section + section{border-top:1px solid var(--line)}
+
+  /* section-level accordion — folds each section down to a heading row */
+  details.sec > summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;
+    justify-content:space-between;gap:24px}
+  details.sec > summary::-webkit-details-marker{display:none}
+  details.sec > summary::after{content:"+";color:var(--primary);font-size:28px;font-weight:300;
+    line-height:1;flex:none;margin-top:4px}
+  details.sec[open] > summary::after{content:"\2013"}
+  details.sec > summary:hover .sum-h{color:var(--primary)}
+  details.sec .sum-h{font-family:'Fraunces',Georgia,serif;font-size:clamp(23px,3.4vw,31px);
+    font-weight:600;letter-spacing:-.01em;color:var(--primary-deep);display:block}
+  details.sec > summary .over{display:block;margin-bottom:10px}
+  details.sec .sec-body{padding-top:30px}
+  details.sec .sec-body > .lead:first-child{margin-top:0}
+
   .over{color:var(--primary);font-weight:600;font-size:12px;letter-spacing:.12em;
     text-transform:uppercase;margin-bottom:12px}
   h2{font-size:clamp(23px,3.4vw,31px);font-weight:600;letter-spacing:-.01em;color:var(--primary-deep);margin-bottom:14px}
@@ -191,8 +206,14 @@
 
 <section>
   <div class="wrap">
-    <p class="over"><span class="lang-en">Overview</span><span class="lang-es">Resumen</span></p>
-    <h2 class="serif"><span class="lang-en">The need was understanding, not manual skill.</span><span class="lang-es">La necesidad era comprensión, no habilidad manual.</span></h2>
+    <details class="sec" open>
+      <summary>
+        <span class="sum-head">
+          <span class="over"><span class="lang-en">Overview</span><span class="lang-es">Resumen</span></span>
+          <span class="sum-h serif" role="heading" aria-level="2"><span class="lang-en">The need was understanding, not manual skill.</span><span class="lang-es">La necesidad era comprensión, no habilidad manual.</span></span>
+        </span>
+      </summary>
+      <div class="sec-body">
     <p class="lead">
       <span class="lang-en">In the two-layer fabric cover, the operator must recognise when they are working on a single layer versus both, and understand why Step 5 is performed on one layer only. The root cause of the defect was that the double layer was never established before Step 5, and the glossary was not unified across the English and Spanish translation.</span>
       <span class="lang-es">En la cubierta de dos capas, el operario debe reconocer cuándo trabaja sobre una sola capa o sobre ambas, y entender por qué el Paso 5 se hace en una sola. La causa raíz del defecto era que la doble capa nunca se establecía antes del Paso 5, y el glosario no estaba unificado entre la traducción al inglés y al español.</span>
@@ -206,13 +227,21 @@
       <div><dt><span class="lang-en">Languages</span><span class="lang-es">Idiomas</span></dt><dd><span class="lang-en">English and Spanish (identical content)</span><span class="lang-es">Inglés y español (contenido idéntico)</span></dd></div>
       <div><dt><span class="lang-en">Standards</span><span class="lang-es">Estándares</span></dt><dd><span class="lang-en">WCAG 2.1 AA; EU AI Act Art. 50</span><span class="lang-es">WCAG 2.1 AA; Reglamento de IA de la UE, art. 50</span></dd></div>
     </dl>
+      </div>
+    </details>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="over"><span class="lang-en">Instructional design</span><span class="lang-es">Diseño instruccional</span></p>
-    <h2 class="serif"><span class="lang-en">Knowledge before skill, and only the critical step trained to mastery.</span><span class="lang-es">Conocimiento antes que habilidad, y solo el paso crítico formado a dominio.</span></h2>
+    <details class="sec">
+      <summary>
+        <span class="sum-head">
+          <span class="over"><span class="lang-en">Instructional design</span><span class="lang-es">Diseño instruccional</span></span>
+          <span class="sum-h serif" role="heading" aria-level="2"><span class="lang-en">Knowledge before skill, and only the critical step trained to mastery.</span><span class="lang-es">Conocimiento antes que habilidad, y solo el paso crítico formado a dominio.</span></span>
+        </span>
+      </summary>
+      <div class="sec-body">
     <p class="lead">
       <span class="lang-en">I followed the TWI (Training Within Industry) Job Instruction sequence: prepare, present, try out, follow up. I applied ADDIE as the process and DIF (Difficulty, Importance, Frequency) to give deep treatment only to Step 5; the rest stays as context or a job aid. Each screen carries a single idea in short steps.</span>
       <span class="lang-es">Seguí la secuencia de Instrucción del Trabajo del TWI (Training Within Industry): preparar, presentar, probar, seguir. Apliqué ADDIE como proceso y el DIF (dificultad, importancia, frecuencia) para tratar a fondo solo el Paso 5; el resto queda como contexto o ayuda de trabajo. Cada pantalla lleva una sola idea en pasos cortos.</span>
@@ -233,13 +262,21 @@
         <p><span class="lang-en"><b>Assumptions.</b> The problem originated in the EN/ES translation (confirmed a non-unified glossary); the double layer was not introduced before Step 5 (confirmed); not all operators have digital access, so a paper version and a trainer module were prepared.</span><span class="lang-es"><b>Supuestos.</b> El problema se originó en la traducción EN/ES (se confirmó un glosario no unificado); la doble capa no se introducía antes del Paso 5 (confirmado); no todos los operarios tienen acceso digital, así que se preparó una versión en papel y un módulo para el formador.</span></p>
       </div>
     </details>
+      </div>
+    </details>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="over"><span class="lang-en">Effectiveness</span><span class="lang-es">Eficacia</span></p>
-    <h2 class="serif"><span class="lang-en">Completion is not enough. Mastery is measured.</span><span class="lang-es">La finalización no basta. El dominio se mide.</span></h2>
+    <details class="sec">
+      <summary>
+        <span class="sum-head">
+          <span class="over"><span class="lang-en">Effectiveness</span><span class="lang-es">Eficacia</span></span>
+          <span class="sum-h serif" role="heading" aria-level="2"><span class="lang-en">Completion is not enough. Mastery is measured.</span><span class="lang-es">La finalización no basta. El dominio se mide.</span></span>
+        </span>
+      </summary>
+      <div class="sec-body">
     <p class="lead">
       <span class="lang-en">Effectiveness is checked at three Kirkpatrick levels, with official xAPI (Experience API) verbs from the ADL registry. The build measures only what was delivered, objectives 1, 2 and 5.</span>
       <span class="lang-es">La eficacia se comprueba en tres niveles de Kirkpatrick, con verbos oficiales de xAPI (Experience API) del registro ADL. La entrega mide solo lo entregado, los objetivos 1, 2 y 5.</span>
@@ -258,13 +295,21 @@
         <p><span class="lang-en"><b>Honest framing.</b> The simulator measures decision and sequence (Level 2). The real fine-motor skill is verified in supervised practice (Level 3).</span><span class="lang-es"><b>Encuadre honesto.</b> El simulador mide decisión y secuencia (Nivel 2). La habilidad motora fina real se verifica en la práctica supervisada (Nivel 3).</span></p>
       </div>
     </details>
+      </div>
+    </details>
   </div>
 </section>
 
 <section id="deliverables">
   <div class="wrap">
-    <p class="over"><span class="lang-en">Deliverables</span><span class="lang-es">Entregables</span></p>
-    <h2 class="serif"><span class="lang-en">The design process, documented end to end.</span><span class="lang-es">El proceso de diseño, documentado de principio a fin.</span></h2>
+    <details class="sec">
+      <summary>
+        <span class="sum-head">
+          <span class="over"><span class="lang-en">Deliverables</span><span class="lang-es">Entregables</span></span>
+          <span class="sum-h serif" role="heading" aria-level="2"><span class="lang-en">The design process, documented end to end.</span><span class="lang-es">El proceso de diseño, documentado de principio a fin.</span></span>
+        </span>
+      </summary>
+      <div class="sec-body">
     <p class="lead">
       <span class="lang-en">A well-documented design process where every component fits together: the live course and simulator, and the four design-stage documents behind them.</span>
       <span class="lang-es">Un proceso de diseño bien documentado donde cada componente encaja: el curso y el simulador en vivo, y los cuatro documentos de la fase de diseño que los sostienen.</span>
@@ -291,13 +336,21 @@
     </div>
 
     <p class="note"><span class="lang-en"><b>Access model:</b> the Articulate Rise license is split into EU and US divisions, so I planned dual versions for both teams with identical content. The European preview links are shown here; a SCORM package is imported into the US LMS.</span><span class="lang-es"><b>Modelo de acceso:</b> la licencia de Articulate Rise se divide en EU y EE. UU., así que planifiqué versiones dobles para ambos equipos con contenido idéntico. Aquí se muestran los enlaces de vista previa de Europa; un paquete SCORM se importa en el LMS de EE. UU.</span></p>
+      </div>
+    </details>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="over"><span class="lang-en">AI and transparency</span><span class="lang-es">IA y transparencia</span></p>
-    <h2 class="serif"><span class="lang-en">AI drafted the assets. I owned the verification.</span><span class="lang-es">La IA redactó los recursos. Yo asumí la verificación.</span></h2>
+    <details class="sec">
+      <summary>
+        <span class="sum-head">
+          <span class="over"><span class="lang-en">AI and transparency</span><span class="lang-es">IA y transparencia</span></span>
+          <span class="sum-h serif" role="heading" aria-level="2"><span class="lang-en">AI drafted the assets. I owned the verification.</span><span class="lang-es">La IA redactó los recursos. Yo asumí la verificación.</span></span>
+        </span>
+      </summary>
+      <div class="sec-body">
     <p class="lead">
       <span class="lang-en">Generative AI accelerated the build; I verified every element for pedagogical and technical accuracy against SOP-100-AX (Revision C). No unsupported figure or detail reaches a learner.</span>
       <span class="lang-es">La IA generativa aceleró la construcción; yo verifiqué cada elemento por su exactitud pedagógica y técnica contra el SOP-100-AX (Revisión C). Ningún dato sin respaldo llega a un aprendiz.</span>
@@ -307,12 +360,14 @@
       <div class="m"><span class="tag"><span class="lang-en">Verification</span><span class="lang-es">Verificación</span></span><h4><span class="lang-en">What I owned</span><span class="lang-es">Lo que asumí</span></h4><p><span class="lang-en">I verified WCAG 2.2 AA, applied clear language, unified the glossary and corrected image labels, and checked every visual against the SOP. I can explain and justify every analysis, design and development decision.</span><span class="lang-es">Verifiqué la WCAG 2.2 AA, apliqué lenguaje claro, unifiqué el glosario y corregí las etiquetas de imagen, y comprobé cada visual contra el SOP. Puedo explicar y justificar cada decisión de análisis, diseño y desarrollo.</span></p></div>
     </div>
     <p class="note"><span class="lang-en"><b>Acronyms:</b> SOP (Standard Operating Procedure) · SME (Subject Matter Expert) · TWI (Training Within Industry) · ADDIE (Analysis, Design, Development, Implementation, Evaluation) · DIF (Difficulty, Importance, Frequency) · xAPI (Experience API) · WCAG (Web Content Accessibility Guidelines) · Art. 50 (EU AI Act, AI-content disclosure).</span><span class="lang-es"><b>Siglas:</b> SOP (procedimiento operativo estándar) · SME (experto en la materia) · TWI (formación dentro de la industria) · ADDIE (análisis, diseño, desarrollo, implementación, evaluación) · DIF (dificultad, importancia, frecuencia) · xAPI (Experience API) · WCAG (pautas de accesibilidad para el contenido web) · art. 50 (Reglamento de IA de la UE, divulgación de contenido con IA).</span></p>
+      </div>
+    </details>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><b>Chemical Spill Response SOP</b> — <span class="lang-en">compliance training case study by Ana Eslava-Graterol.</span><span class="lang-es">caso de formación en cumplimiento de Ana Eslava-Graterol.</span></p>
+    <p><b>SOP-100-AX — <span class="lang-en">Step 5</span><span class="lang-es">Paso 5</span></b> — <span class="lang-en">Class III instructional-design case study by Ana Eslava-Graterol.</span><span class="lang-es">caso de diseño instruccional Clase III de Ana Eslava-Graterol.</span></p>
     <p><b><span class="lang-en">Transparency note (EU AI Act, Art. 50):</span><span class="lang-es">Nota de transparencia (Reglamento de IA de la UE, art. 50):</span></b>
       <span class="lang-en">developed with the assistance of generative
       AI; reviewed, edited and approved under the editorial responsibility of Ana Eslava-Graterol,
