@@ -4,122 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ana Eslava-Graterol — Portfolio for TRM</title>
+<meta name="description" content="A living, individualized portfolio tailored to the role. Bilingual EN/ES, light/dark, WCAG 2.1 AA, Ocean Ink.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
   :root{
     --ink:#1C1E2E; --muted:#5B5F77; --line:#E6E8F2; --canvas:#F6F7FA; --surface:#fff; --dot:#E6E8F0;
-    --primary:#3B5BD6; --deep:#22307C;
+    --primary:#3B5BD6; --deep:#22307C; --on-primary:#FFFFFF;
     --c1:#F15B5B; --c2:#EC66AD; --c3:#43B877; --c4:#6E8DF0; --c5:#F4C944; --c6:#F6A15A;
     --t1:#FBD3D3; --t2:#FAD2EA; --t3:#CFEBDB; --t4:#D8E1FB; --t5:#FBEEBE; --t6:#FBE0CB;
-    --lime:#E8A33D;
+    --lime:#E8A33D; --wa:#1a8a4e;
   }
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
     --ink:#EEF0F8; --muted:#A6ADC8; --line:#2A2D44; --canvas:#0F1120; --surface:#171A2B; --dot:#23263d;
-    --primary:#9DB2FF; --deep:#B9C8F6;
-    --t1:#3a2020;--t2:#3a2030;--t3:#1d3a2a;--t4:#202a44;--t5:#3a3414;--t6:#3a2a18; color-scheme:dark;}}
+    --primary:#9DB2FF; --deep:#B9C8F6; --on-primary:#131A44;
+    --t1:#3a2020;--t2:#3a2030;--t3:#1d3a2a;--t4:#202a44;--t5:#3a3414;--t6:#3a2a18; --wa:#4ade80; color-scheme:dark;}}
   :root[data-theme="dark"]{
     --ink:#EEF0F8; --muted:#A6ADC8; --line:#2A2D44; --canvas:#0F1120; --surface:#171A2B; --dot:#23263d;
-    --primary:#9DB2FF; --deep:#B9C8F6;
-    --t1:#3a2020;--t2:#3a2030;--t3:#1d3a2a;--t4:#202a44;--t5:#3a3414;--t6:#3a2a18; color-scheme:dark;}
+    --primary:#9DB2FF; --deep:#B9C8F6; --on-primary:#131A44;
+    --t1:#3a2020;--t2:#3a2030;--t3:#1d3a2a;--t4:#202a44;--t5:#3a3414;--t6:#3a2a18; --wa:#4ade80; color-scheme:dark;}
   *{box-sizing:border-box}
   body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--canvas);
-    background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:20px 20px;line-height:1.45;}
-  .wrap{max-width:1360px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 44px max(14px,env(safe-area-inset-left));}
+    background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:20px 20px;line-height:1.5;}
+  .wrap{max-width:1200px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));}
   :root[data-lang="en"] .lang-es{display:none}:root[data-lang="es"] .lang-en{display:none}
-  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 4px 20px;flex-wrap:wrap}
-  header.top h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(20px,3vw,27px);margin:0;color:var(--deep)}
-  .ctrls{display:flex;gap:8px}
+  a{color:var(--primary)}
+  :focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+  /* ---- header: centred above everything ---- */
+  header.top{display:flex;flex-direction:column;align-items:stretch;margin:12px 4px 6px}
+  .ctrls{align-self:flex-end;display:flex;gap:8px}
   .pill{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 15px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-  .pill:hover{color:var(--primary)}
+  .pill:hover{color:var(--primary);border-color:var(--primary)}
+  .hgroup{text-align:center;max-width:780px;margin:4px auto 0}
+  .hgroup h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(23px,3.4vw,33px);margin:0;color:var(--deep);letter-spacing:-.01em}
+  .role{margin:7px 0 0;font-size:14px;font-weight:600;color:var(--primary)}
+  .auth{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  .contactline{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 0;justify-content:center}
+  .contactline a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px}
+  .contactline a:hover{border-color:var(--primary);color:var(--primary)}
+  .contactline svg{width:15px;height:15px;flex:none}
+  .contactline .wa{color:var(--wa)}
+  /* accessible tooltip: shows on hover AND keyboard focus */
+  .cwrap{position:relative;display:inline-flex}
+  .tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);
+    background:#171A2B;color:#fff;font-size:11.5px;font-weight:500;line-height:1.45;
+    padding:9px 12px;border-radius:9px;width:244px;text-align:center;border:1px solid #2A2D44;
+    box-shadow:0 12px 30px rgba(8,10,20,.4);opacity:0;visibility:hidden;transition:opacity .15s;z-index:10}
+  .tip svg{width:13px;height:13px;color:#4ade80;vertical-align:-2px;margin-right:5px}
+  .tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#171A2B}
+  .cwrap:hover .tip,.cwrap:focus-within .tip{opacity:1;visibility:visible}
+  .intro{text-align:center;margin:16px auto 22px;max-width:70ch;font-size:13px;color:var(--muted)}
 
-  .layout{display:grid;grid-template-columns:238px 1fr 268px;gap:20px;align-items:start}
-  @media (max-width:1080px){.layout{grid-template-columns:1fr}}
+  /* ---- map ---- */
+  .map{display:grid;grid-template-columns:1fr 316px 1fr;gap:18px;align-items:start}
+  @media (max-width:980px){.map{grid-template-columns:1fr}}
+  .col{display:flex;flex-direction:column;gap:16px}
+  .centerstack{display:flex;flex-direction:column;gap:16px}
 
-  .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .panel .ph{color:#fff;font-weight:700;padding:12px 15px;font-size:15px}
-  .about .ph{background:var(--deep)}
-  .panel-b{padding:14px 15px}
-  .about p{margin:0 0 10px;font-size:12.6px;color:var(--muted)}
-  .about .me{color:var(--ink);font-weight:600}
+  /* profile — collapsible, closed */
+  details.prof{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  details.prof>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--deep);color:var(--on-primary);font-weight:700;padding:13px 16px;font-size:15px}
+  details.prof>summary::-webkit-details-marker{display:none}
+  details.prof>summary .pchev{font-size:18px;transition:transform .18s}
+  details.prof[open]>summary .pchev{transform:rotate(90deg)}
+  details.prof .pbody{padding:14px 16px}
+  details.prof .pbody p{margin:0 0 10px;font-size:12.6px;color:var(--muted)}
+  details.prof .pbody .me{color:var(--ink);font-weight:600}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
   .chip{font-size:11px;font-weight:600;background:color-mix(in srgb,var(--primary) 12%,var(--surface));color:var(--primary);border-radius:999px;padding:4px 10px}
 
-  .map{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
-  @media (max-width:1080px){.map{grid-template-columns:1fr}}
-  .col{display:flex;flex-direction:column;gap:18px}
-  .hub{align-self:center;background:#2B2E3A;color:#fff;border-radius:16px;padding:22px 22px;text-align:center;box-shadow:0 16px 40px rgba(20,22,34,.32)}
+  /* hub */
+  .hub{background:#2B2E3A;color:#fff;border-radius:16px;padding:22px;text-align:center;box-shadow:0 16px 40px rgba(20,22,34,.32)}
   :root[data-theme="dark"] .hub{background:#0c0e18;border:1px solid #2A2D44}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hub{background:#0c0e18;border:1px solid #2A2D44}}
-  .hub b{font-family:'Fraunces',serif;font-size:20px;display:block;line-height:1.12}
-  .hub .sub{font-size:11.5px;display:block;margin-top:7px;color:#C9CDDA}
+  .hub h2.ev{font-family:'Fraunces',serif;font-weight:700;font-size:19px;line-height:1.16;margin:0;color:#fff}
   .hub .dots{display:flex;gap:6px;justify-content:center;margin:13px 0 0}
   .hub .dots i{width:13px;height:13px;border-radius:50%;display:block}
-  .hub a.cvbtn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#fff;color:#1C1E2E;text-decoration:none;font-weight:700;font-size:12px;border-radius:999px;padding:9px 15px}
+  .hub a.cvbtn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#fff;color:#1C1E2E;text-decoration:none;font-weight:700;font-size:12px;border-radius:999px;padding:10px 16px}
   .hub a.cvbtn:hover{background:#EAF0FF}
   .hub .cvsub{font-size:9.5px;color:#9BA0B3;margin-top:7px;display:block}
 
-  .node{color:#fff;font-weight:700;font-size:14px;border-radius:9px;padding:10px 12px;display:flex;align-items:center;gap:9px}
-  .n{width:21px;height:21px;border-radius:50%;background:#1C1E2E;color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
-  .kids{margin-top:9px;padding-left:14px;border-left:2px dashed var(--line);display:flex;flex-direction:column;gap:7px}
+  /* ---- colour CTA cards: short, firm, uniform, collapsible ---- */
+  details.branch{border-radius:12px}
+  details.branch>summary.node{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+    min-height:62px;border-radius:12px;padding:14px 16px;color:#fff;font-weight:700;font-size:15px;box-shadow:0 2px 8px rgba(20,22,34,.08)}
+  details.branch>summary.node::-webkit-details-marker{display:none}
+  details.branch[open]>summary.node{border-bottom-left-radius:0;border-bottom-right-radius:0}
+  summary.node .n{width:21px;height:21px;border-radius:50%;background:#1C1E2E;color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
+  summary.node .nlab{line-height:1.2}
+  summary.node .bchev{margin-left:auto;flex:none;font-size:20px;line-height:1;transition:transform .18s}
+  details.branch[open]>summary.node .bchev{transform:rotate(90deg)}
+  details.branch>.kids{border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;background:var(--surface);padding:12px}
+  .kids .req{font-size:11.5px;line-height:1.5;color:var(--muted);margin:0 2px 10px;padding-bottom:9px;border-bottom:1px dashed var(--line)}
+  .kids .ev{display:flex;flex-direction:column;gap:7px}
   a.kid{display:flex;justify-content:space-between;gap:8px;align-items:center;text-decoration:none;color:var(--ink);
-    font-size:11.8px;font-weight:500;border-radius:8px;padding:8px 10px;transition:transform .12s}
-  a.kid:hover{transform:translateX(2px)}
-  a.kid .arw{opacity:.5;font-size:12px}
-  a.kid.mute{color:var(--muted);font-weight:500}
-  .b1 .node{background:var(--c1)} .b1 a.kid{background:var(--t1)}
-  .b2 .node{background:var(--c2)} .b2 a.kid{background:var(--t2)}
-  .b3 .node{background:var(--c3)} .b3 a.kid{background:var(--t3)}
-  .b4 .node{background:var(--c4)} .b4 a.kid{background:var(--t4)}
-  .b5 .node{background:var(--c5);color:#4a3a00} .b5 .n{background:#4a3a00} .b5 a.kid{background:var(--t5)}
-  .b6 .node{background:var(--c6)} .b6 a.kid{background:var(--t6)}
+    font-size:11.8px;font-weight:600;border-radius:8px;padding:9px 11px}
+  a.kid .arw{opacity:.55;font-size:12px}
+  a.kid.mute{color:var(--muted);font-weight:500;cursor:default}
+  .cue{font-weight:400;font-size:10px;color:var(--muted)}
+  .b1 summary.node{background:var(--c1)} .b1 a.kid{background:var(--t1)}
+  .b2 summary.node{background:var(--c2)} .b2 a.kid{background:var(--t2)}
+  .b3 summary.node{background:var(--c3)} .b3 a.kid{background:var(--t3)}
+  .b4 summary.node{background:var(--c6)} .b4 a.kid{background:var(--t6)}
+  .b5 summary.node{background:var(--c5);color:#4a3a00} .b5 summary.node .n{background:#4a3a00} .b5 summary.node .bchev{color:#4a3a00} .b5 a.kid{background:var(--t5)}
+  .b6 summary.node{background:var(--c4)} .b6 a.kid{background:var(--t4)}
 
-  /* accordion evidence */
-  details.ac{border-radius:8px;overflow:hidden}
-  details.ac>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;
-    padding:8px 10px;font-size:11.8px;font-weight:600;color:var(--ink)}
-  details.ac>summary::-webkit-details-marker{display:none}
-  details.ac>summary::marker{content:""}
-  details.ac .chev{flex:none;opacity:.5;font-size:14px;line-height:1;transition:transform .15s}
-  details.ac[open]>summary .chev{transform:rotate(90deg)}
-  details.ac .acb{padding:2px 10px 10px;display:flex;flex-direction:column;gap:8px}
-  details.ac .acb p{margin:0;font-size:11px;line-height:1.5;color:var(--muted)}
-  details.ac .acb .twi{font-size:10.5px;line-height:1.55;color:var(--ink);
-    background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:6px;padding:7px 9px}
-  details.ac .acb .twi b{font-weight:700}
-  details.ac .acb a.lnk{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:11px;color:var(--ink)}
-  details.ac .acb a.lnk:hover{text-decoration:underline}
-  details.ac .acb a.lnk .arw{opacity:.55;font-size:12px}
-  .b1 details.ac{background:var(--t1)} .b2 details.ac{background:var(--t2)} .b3 details.ac{background:var(--t3)}
-  .b4 details.ac{background:var(--t4)} .b5 details.ac{background:var(--t5)} .b6 details.ac{background:var(--t6)}
+  /* ---- horizontal timeline ---- */
+  .timeline{margin:28px 0 0;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 20px 22px}
+  .timeline .tlh{font-family:'Fraunces',serif;font-weight:700;font-size:16px;color:var(--deep);margin:0 0 16px;text-align:center}
+  .tl{display:flex;align-items:flex-start}
+  @media (max-width:760px){.tl{flex-direction:column;gap:12px}.tnode{flex-direction:row;text-align:left;gap:12px;width:100%}.tnode .bar{display:none}}
+  .tnode{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 7px}
+  .tnode .bar{position:absolute;top:13px;left:-50%;width:100%;height:2px;background:var(--line);z-index:0}
+  .tnode:first-child .bar{display:none}
+  .tnode.now .bar{background:var(--primary)}
+  .tdot{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface);border:2px solid var(--line);color:var(--muted);flex:none}
+  .tnode.now .tdot{background:var(--primary);border-color:var(--primary);color:var(--on-primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 20%,transparent)}
+  .tnode .tt{font-size:12px;font-weight:600;color:var(--ink);margin-top:9px;line-height:1.25}
+  .tnode.now .tt{color:var(--primary)}
+  .tnode .td{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.3}
+  .tnode .nowb{font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--primary);margin-top:5px}
 
-  .contact .ph{background:var(--lime);color:#1C1E2E;font-family:'Fraunces',serif;font-size:18px}
-  .contact .panel-b{display:flex;flex-direction:column;gap:9px}
-  a.cta{display:block;text-align:center;text-decoration:none;font-weight:600;font-size:13.5px;border-radius:9px;padding:11px}
-  a.cta.solid{background:var(--primary);color:#fff}
-  a.cta.ghost{border:1px solid var(--line);color:var(--ink)}
-  a.cta.ghost:hover{border-color:var(--primary);color:var(--primary)}
-  .contact .small{font-size:11.5px;color:var(--muted);text-align:center;margin-top:2px}
-  .intro{margin:-8px 4px 18px;font-size:13px;color:var(--muted);max-width:70ch}
-  .proc .ph{background:var(--deep)}
-  .proc .lead{padding:11px 15px 4px;font-size:11.8px;color:var(--muted)}
-  .steps{display:flex;flex-direction:column;padding:10px 14px 15px}
-  .stp{display:flex;gap:11px;align-items:flex-start;padding:9px 0;position:relative}
-  .stp + .stp{border-top:1px solid var(--line)}
-  .dot{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:10px;font-weight:700;
-    background:var(--surface);border:2px solid var(--line);color:var(--muted);margin-top:1px}
-  .stp.done .dot{background:var(--c3);border-color:var(--c3);color:#fff}
-  .stp.now .dot{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 22%,transparent)}
-  .stp .t{font-size:12.8px;font-weight:600;color:var(--ink)}
-  .stp .d{font-size:11px;color:var(--muted);margin-top:1px}
-  .stp.now .t{color:var(--primary)}
-  .stp.todo .t{color:var(--muted)}
-  .badge{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 8px;align-self:center}
-  .stp.now .badge{background:color-mix(in srgb,var(--primary) 16%,var(--surface));color:var(--primary)}
-  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12px}
-  .cue{font-weight:400;font-size:10.5px;color:var(--muted)}
-
-  /* footer: social + AI Act + tech sheet */
-  .foot{margin-top:30px;border-top:1px solid var(--line);padding-top:22px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+  /* ---- footer ---- */
+  .foot{margin-top:30px;border-top:1px solid var(--line);padding-top:24px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
   .social{display:flex;gap:11px}
   .social a{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);background:var(--surface)}
   .social a:hover{border-color:var(--primary);color:var(--primary)}
@@ -130,158 +138,143 @@
   details.spec{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
   details.spec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;font-weight:600;font-size:13px;color:var(--ink)}
   details.spec>summary::-webkit-details-marker{display:none}
-  details.spec>summary::marker{content:""}
   details.spec .chev{opacity:.5;transition:transform .15s}
   details.spec[open]>summary .chev{transform:rotate(90deg)}
   details.spec .specb{padding:0 15px 14px;font-size:11.5px;color:var(--muted);line-height:1.6}
   details.spec .specb ul{margin:6px 0 0;padding-left:18px}
-  details.spec .specb li{margin:3px 0}
   .copy{font-size:11.5px;color:var(--muted);margin:0}
 </style>
 </head>
 <body>
 <div class="wrap">
+
   <header class="top">
-    <h1>Ana Eslava-Graterol</h1>
     <div class="ctrls">
-      <button class="pill" id="langBtn"><span class="lang-en">ES</span><span class="lang-es">EN</span></button>
-      <button class="pill" id="themeBtn">Dark</button>
+      <button class="pill" id="langBtn" aria-label="Cambiar idioma / Switch language"><span class="lang-en">ES</span><span class="lang-es">EN</span></button>
+      <button class="pill" id="themeBtn" aria-label="Toggle colour theme">Dark</button>
+    </div>
+    <div class="hgroup">
+      <h1><span class="lang-en">Portfolio · Prepared for TRM</span><span class="lang-es">Portafolio · Preparado para TRM</span></h1>
+      <p class="role">Instructional Designer, TRM Academy (Compliance) · <span class="lang-en">December 2026</span><span class="lang-es">Diciembre 2026</span></p>
+      <p class="auth">Ana Eslava-Graterol</p>
+      <div class="contactline">
+        <a href="mailto:profeanaeslava@gmail.com?subject=Instructional%20Designer%2C%20TRM%20Academy%20(Compliance)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>profeanaeslava@gmail.com</a>
+        <span class="cwrap">
+          <a class="wa" href="https://wa.me/34665670336" target="_blank" rel="noopener" aria-describedby="watip">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.9c0 1.75.46 3.46 1.33 4.97L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm4.52 11.86c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43l-.48-.01c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74 2.07.89 2.07.59 2.44.56.37-.04 1.2-.49 1.37-.96.17-.47.17-.87.12-.96-.05-.08-.21-.14-.46-.26Z"/></svg>+34 665 670 336</a>
+          <span class="tip" id="watip" role="tooltip">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.9c0 1.75.46 3.46 1.33 4.97L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg>
+            <span class="lang-en">Please message first — I teach during the day and can't always take calls.</span><span class="lang-es">Escríbeme primero: doy clases durante el día y no siempre puedo atender llamadas.</span></span>
+        </span>
+      </div>
     </div>
   </header>
 
   <p class="intro"><span class="lang-en">A living portfolio for the TRM process. It shows how I work, and as we advance through each stage it records the evidence of everything done together.</span><span class="lang-es">Un portafolio vivo para el proceso de TRM. Muestra cómo trabajo, y a medida que avanzamos por cada etapa recoge la evidencia de todo lo realizado en conjunto.</span></p>
 
-  <div class="layout">
-
-    <!-- ABOUT -->
-    <aside class="panel about">
-      <div class="ph"><span class="lang-en">Profile</span><span class="lang-es">Perfil</span></div>
-      <div class="panel-b">
-        <p><span class="me">Learning Experience Designer</span> <span class="lang-en">· Instructional Designer · PhD candidate (UPV). I turn expert knowledge into clear, measurable, assessment-backed learning. AI drafts; I own the verification.</span><span class="lang-es">· Diseñadora Instruccional · Doctoranda (UPV). Convierto el conocimiento experto en aprendizaje claro, medible y respaldado por evaluación. La IA redacta; yo asumo la verificación.</span></p>
-        <div class="chips">
-          <span class="chip">xAPI</span><span class="chip">SCORM</span><span class="chip">Articulate 360</span><span class="chip">WCAG 2.2 AA</span><span class="chip">EN · ES</span>
-        </div>
-      </div>
-    </aside>
-
-    <!-- MAP -->
-    <div class="map">
-      <div class="col">
-        <div class="branch b1">
-          <div class="node"><span class="n">1</span><span class="lang-en">3–5+ yrs ID · published, assessment-backed courses</span><span class="lang-es">3–5+ años de DI · cursos publicados con evaluación</span></div>
-          <div class="kids">
-            <details class="ac">
-              <summary><span><span class="lang-en">Chemical Spill Response SOP — Rise course</span><span class="lang-es">Chemical Spill Response SOP — curso en Rise</span></span><span class="chev">&#8250;</span></summary>
-              <div class="acb">
-                <p><span class="lang-en">Published, interactive compliance course (EHS, environment-health-safety): a spill-response procedure built in Articulate Rise 360, with knowledge checks and a mastery gate.</span><span class="lang-es">Curso de compliance publicado e interactivo (EHS, entorno-salud-seguridad): un procedimiento de respuesta a derrames hecho en Articulate Rise 360, con comprobaciones y umbral de dominio.</span></p>
-                <a class="lnk" href="https://share.eu.articulate.com/NVIlf9iYMckE0bdmTsPkz" target="_blank" rel="noopener" aria-label="Open course (opens in a new tab)"><span class="lang-en">Open course</span><span class="lang-es">Abrir curso</span> <span class="arw">&#8599;</span></a>
-              </div>
-            </details>
-            <details class="ac">
-              <summary><span><span class="lang-en">Academic Writing Journey — B2→C1</span><span class="lang-es">Academic Writing Journey — B2→C1</span></span><span class="chev">&#8250;</span></summary>
-              <div class="acb">
-                <p><span class="lang-en">Published, gamified course for academic English; moves learners from B2 to C1 (CEFR, Common European Framework) with assessment checkpoints and a mastery path.</span><span class="lang-es">Curso publicado y gamificado de inglés académico; lleva de B2 a C1 (MCER, Marco Común Europeo) con puntos de evaluación y ruta de dominio.</span></p>
-                <a class="lnk" href="https://profeanaeslavaedtech.github.io/Gamification/" target="_blank" rel="noopener" aria-label="Open course (opens in a new tab)"><span class="lang-en">Open course</span><span class="lang-es">Abrir curso</span> <span class="arw">&#8599;</span></a>
-              </div>
-            </details>
-            <a class="kid mute"><span><span class="lang-en">20+ years; every course gated to zero-error mastery</span><span class="lang-es">20+ años; cada curso con umbral de cero errores</span></span></a>
+  <div class="map">
+    <!-- LEFT column: cards 1-3 -->
+    <div class="col">
+      <details class="branch b1">
+        <summary class="node"><span class="n">1</span><span class="nlab"><span class="lang-en">Published courses</span><span class="lang-es">Cursos publicados</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">3–5+ yrs instructional design · published, assessment-backed courses.</span><span class="lang-es">3–5+ años de diseño instruccional · cursos publicados y respaldados por evaluación.</span></p>
+          <div class="ev">
+            <a class="kid" href="https://share.eu.articulate.com/NVIlf9iYMckE0bdmTsPkz" target="_blank" rel="noopener"><span><span class="lang-en">Chemical Spill Response SOP — Rise course</span><span class="lang-es">Chemical Spill Response SOP — curso en Rise</span> <span class="cue"><span class="lang-en">(new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <a class="kid" href="https://profeanaeslavaedtech.github.io/Gamification/" target="_blank" rel="noopener"><span><span class="lang-en">Academic Writing Journey — B2→C1</span><span class="lang-es">Academic Writing Journey — B2→C1</span> <span class="cue"><span class="lang-en">(new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <span class="kid mute"><span><span class="lang-en">20+ years; every course gated to zero-error mastery</span><span class="lang-es">20+ años; cada curso con umbral de cero errores</span></span></span>
           </div>
         </div>
-        <div class="branch b2">
-          <div class="node"><span class="n">2</span><span class="lang-en">LMS + valid assessments &amp; item banks</span><span class="lang-es">LMS + evaluaciones válidas y bancos de ítems</span></div>
-          <div class="kids">
-            <details class="ac">
-              <summary><span><span class="lang-en">Assessment design — checks + mastery gate</span><span class="lang-es">Diseño de evaluación — comprobaciones + umbral</span></span><span class="chev">&#8250;</span></summary>
-              <div class="acb">
-                <p><span class="lang-en">Case page showing the assessment design on an LMS (learning management system): knowledge checks mapped to objectives and a zero-error mastery gate before completion.</span><span class="lang-es">Página del caso con el diseño de evaluación en un LMS (sistema de gestión del aprendizaje): comprobaciones ligadas a objetivos y umbral de cero errores antes de completar.</span></p>
-                <a class="lnk" href="https://profeanaeslavaedtech.github.io/eLearningportfolio/pharma-compliance-course.html" target="_blank" rel="noopener" aria-label="Open case (opens in a new tab)"><span class="lang-en">Open case</span><span class="lang-es">Abrir caso</span> <span class="arw">&#8599;</span></a>
-              </div>
-            </details>
-            <a class="kid mute"><span><span class="lang-en">LMS admin: Moodle, Canvas, Chamilo · accredited DELE examiner</span><span class="lang-es">Admin LMS: Moodle, Canvas, Chamilo · examinadora DELE acreditada</span></span></a>
+      </details>
+      <details class="branch b2">
+        <summary class="node"><span class="n">2</span><span class="nlab"><span class="lang-en">Assessments &amp; banks</span><span class="lang-es">Evaluaciones y bancos</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">LMS plus valid assessments and item banks.</span><span class="lang-es">LMS más evaluaciones válidas y bancos de ítems.</span></p>
+          <div class="ev">
+            <a class="kid" href="https://profeanaeslavaedtech.github.io/eLearningportfolio/pharma-compliance-course.html" target="_blank" rel="noopener"><span><span class="lang-en">Assessment design — checks + mastery gate</span><span class="lang-es">Diseño de evaluación — comprobaciones + umbral</span> <span class="cue"><span class="lang-en">(new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <span class="kid mute"><span><span class="lang-en">LMS admin: Moodle, Canvas, Chamilo · accredited DELE examiner</span><span class="lang-es">Admin LMS: Moodle, Canvas, Chamilo · examinadora DELE acreditada</span></span></span>
           </div>
         </div>
-        <div class="branch b3">
-          <div class="node"><span class="n">3</span><span class="lang-en">Translate technical &amp; regulatory content</span><span class="lang-es">Traducir contenido técnico y normativo</span></div>
-          <div class="kids">
-            <details class="ac">
-              <summary><span><span class="lang-en">SOP-100-AX — Class III procedure (FDA · ISO)</span><span class="lang-es">SOP-100-AX — procedimiento Clase III (FDA · ISO)</span></span><span class="chev">&#8250;</span></summary>
-              <div class="acb">
-                <p><span class="lang-en">A Class III medical-device procedure (Model 100-AX) turned into training: a technical SOP (standard operating procedure) rewritten as a learner-ready course with a zero-error mastery gate, to FDA (Food and Drug Administration) 21 CFR 820 and ISO (International Organization for Standardization) 13485.</span><span class="lang-es">Un procedimiento de dispositivo médico Clase III (Modelo 100-AX) convertido en formación: un SOP (procedimiento normalizado de trabajo) reescrito como curso con umbral de cero errores, conforme a FDA (Agencia de Alimentos y Medicamentos) 21 CFR 820 e ISO (Organización Internacional de Normalización) 13485.</span></p>
-                <div class="twi"><b>TWI (Training Within Industry).</b> <span class="lang-en"><b>Job Methods</b> shaped the design: break down &#8594; question &#8594; simplify the steps, which lowered cognitive load. <b>Job Instruction</b> shaped the course: prepare &#8594; present (key points + reasons) &#8594; try-out (3D simulator) &#8594; follow-up (mastery gate).</span><span class="lang-es"><b>Job Methods</b> guió el diseño: desglosar &#8594; cuestionar &#8594; simplificar los pasos, lo que bajó la carga cognitiva. <b>Job Instruction</b> guió el curso: preparar &#8594; presentar (puntos clave + razones) &#8594; probar (simulador 3D) &#8594; seguir (umbral de dominio).</span></div>
-                <a class="lnk" href="https://profeanaeslavaedtech.github.io/eLearningportfolio/sop-100ax-case.html" target="_blank" rel="noopener" aria-label="Open design case study (opens in a new tab)"><span class="lang-en">Design case study</span><span class="lang-es">Caso de diseño</span> <span class="arw">&#8599;</span></a>
-                <a class="lnk" href="https://share.eu.articulate.com/nvsOXnBetmSKEs9okQokP" target="_blank" rel="noopener" aria-label="Open Rise course (opens in a new tab)"><span class="lang-en">Rise course</span><span class="lang-es">Curso en Rise</span> <span class="arw">&#8599;</span></a>
-                <a class="lnk" href="https://profeanaeslavaedtech.github.io/portofolio/sop-100ax-paso5/" target="_blank" rel="noopener" aria-label="Open 3D simulator, Step 5 (opens in a new tab)"><span class="lang-en">3D simulator · Step 5 (try-out)</span><span class="lang-es">Simulador 3D · Paso 5 (prueba)</span> <span class="arw">&#8599;</span></a>
-              </div>
-            </details>
-            <a class="kid mute"><span><span class="lang-en">Crypto, AML &amp; sanctions — new domain, ready to learn fast</span><span class="lang-es">Cripto, AML y sanciones — dominio nuevo, lista para aprender rápido</span></span></a>
+      </details>
+      <details class="branch b3">
+        <summary class="node"><span class="n">3</span><span class="nlab"><span class="lang-en">Technical translation</span><span class="lang-es">Traducción técnica</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">Translate technical and regulatory content for learners.</span><span class="lang-es">Traducir contenido técnico y normativo para quien aprende.</span></p>
+          <div class="ev">
+            <a class="kid" href="https://profeanaeslavaedtech.github.io/eLearningportfolio/sop-100ax-case.html" target="_blank" rel="noopener"><span><span class="lang-en">SOP-100-AX — Class III procedure (FDA · ISO)</span><span class="lang-es">SOP-100-AX — procedimiento Clase III (FDA · ISO)</span> <span class="cue"><span class="lang-en">(new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <span class="kid mute"><span><span class="lang-en">Crypto, AML &amp; sanctions — new domain, ready to learn fast</span><span class="lang-es">Cripto, AML y sanciones — dominio nuevo, lista para aprender rápido</span></span></span>
           </div>
         </div>
-      </div>
+      </details>
+    </div>
 
+    <!-- CENTRE: profile (collapsed) above the hub -->
+    <div class="centerstack">
+      <details class="prof">
+        <summary><span><span class="lang-en">Profile</span><span class="lang-es">Perfil</span></span><span class="pchev" aria-hidden="true">›</span></summary>
+        <div class="pbody">
+          <p><span class="me">Learning Experience Designer</span> <span class="lang-en">· Instructional Designer · PhD candidate (UPV). I turn expert knowledge into clear, measurable, assessment-backed learning. AI drafts; I own the verification.</span><span class="lang-es">· Diseñadora Instruccional · Doctoranda (UPV). Convierto el conocimiento experto en aprendizaje claro, medible y respaldado por evaluación. La IA redacta; yo asumo la verificación.</span></p>
+          <div class="chips"><span class="chip">xAPI</span><span class="chip">SCORM</span><span class="chip">Articulate 360</span><span class="chip">WCAG 2.2 AA</span><span class="chip">EN · ES</span></div>
+        </div>
+      </details>
       <div class="hub">
-        <b><span class="lang-en">Prepared<br>for TRM</span><span class="lang-es">Preparado<br>para TRM</span></b>
-        <span class="sub"><span class="lang-en">Evidence for what you're looking for.</span><span class="lang-es">Evidencia de lo que buscáis.</span></span>
+        <h2 class="ev"><span class="lang-en">Evidence for what you're looking for.</span><span class="lang-es">Evidencia de lo que buscáis.</span></h2>
         <div class="dots" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c6)"></i><i style="background:var(--c5)"></i><i style="background:var(--c4)"></i></div>
-        <a class="cvbtn" href="cv/Ana-Eslava-Graterol-CV-EN.pdf" target="_blank" rel="noopener" aria-label="Download CV, ATS PDF (opens in a new tab)">&#8595; <span class="lang-en">Download CV · ATS</span><span class="lang-es">Descargar CV · ATS</span></a>
+        <a class="cvbtn" href="cv/Ana-Eslava-Graterol-CV-EN.pdf" target="_blank" rel="noopener" aria-label="Download CV, ATS PDF (opens in a new tab)">↓ <span class="lang-en">Download CV · ATS</span><span class="lang-es">Descargar CV · ATS</span></a>
         <span class="cvsub"><span class="lang-en">PDF · ATS-ready (opens in a new tab)</span><span class="lang-es">PDF · listo para ATS (abre en pestaña nueva)</span></span>
-      </div>
-
-      <div class="col">
-        <div class="branch b6">
-          <div class="node"><span class="n">4</span><span class="lang-en">Production AI fluency</span><span class="lang-es">Fluidez en IA de producción</span></div>
-          <div class="kids">
-            <details class="ac">
-              <summary><span><span class="lang-en">TK CoachAI — six governed AI agents</span><span class="lang-es">TK CoachAI — seis agentes de IA gobernados</span></span><span class="chev">&#8250;</span></summary>
-              <div class="acb">
-                <p><span class="lang-en">A production AI tutor of six role-bound agents; each agent's output follows a validated schema and is logged, so the system stays auditable.</span><span class="lang-es">Un tutor de IA de producción con seis agentes acotados por rol; la salida de cada agente sigue un esquema validado y queda registrada, de modo que el sistema es auditable.</span></p>
-                <a class="lnk" href="https://profeanaeslavaedtech.github.io/mllde-xapi/governance/html/registro-agentes.html" target="_blank" rel="noopener" aria-label="Open agent registry (opens in a new tab)"><span class="lang-en">Agent registry</span><span class="lang-es">Registro de agentes</span> <span class="arw">&#8599;</span></a>
-              </div>
-            </details>
-            <a class="kid mute"><span><span class="lang-en">Custom GPTs; AI drafts course assets daily</span><span class="lang-es">GPTs propios; la IA redacta recursos a diario</span></span></a>
-          </div>
-        </div>
-        <div class="branch b5">
-          <div class="node"><span class="n">5</span><span class="lang-en">Reusable AI workflows + owned verification</span><span class="lang-es">Flujos de IA reutilizables + verificación propia</span></div>
-          <div class="kids">
-            <details class="ac">
-              <summary><span><span class="lang-en">Measure, Not Decide — audit held 106/106</span><span class="lang-es">Measure, Not Decide — auditoría 106/106</span></span><span class="chev">&#8250;</span></summary>
-              <div class="acb">
-                <p><span class="lang-en">A reusable AI workflow: the AI compares the learner's production against a knowledge base; a deterministic engine computes the band (the 0–10 session score). An independent audit held 106/106.</span><span class="lang-es">Un flujo de IA reutilizable: la IA compara la producción de quien aprende con una base de conocimiento; un motor (determinista) calcula la banda (la puntuación de 0 a 10 de la sesión). Una auditoría independiente se mantuvo 106/106.</span></p>
-                <a class="lnk" href="https://profeanaeslavaedtech.github.io/mllde-xapi/" target="_blank" rel="noopener" aria-label="Open MLLDE appendix (opens in a new tab)"><span class="lang-en">MLLDE appendix</span><span class="lang-es">Apéndice MLLDE</span> <span class="arw">&#8599;</span></a>
-              </div>
-            </details>
-            <a class="kid mute"><span><span class="lang-en">AI output checked against source; registered xAPI (Experience API) profile</span><span class="lang-es">Salida de IA verificada contra la fuente; perfil xAPI (Experience API) registrado</span></span></a>
-          </div>
-        </div>
-        <div class="branch b4">
-          <div class="node"><span class="n">6</span><span class="lang-en">Written comms · end-to-end owner</span><span class="lang-es">Comunicación escrita · dueña de extremo a extremo</span></div>
-          <div class="kids">
-            <a class="kid mute"><span><span class="lang-en">Sole proprietor; single accountable owner</span><span class="lang-es">Autónoma; única responsable del curso</span></span></a>
-            <a class="kid mute"><span><span class="lang-en">Scientific &amp; technical writing professor; AP Stylebook</span><span class="lang-es">Profesora de escritura científica y técnica; AP Stylebook</span></span></a>
-          </div>
-        </div>
       </div>
     </div>
 
-    <!-- TRM PROCESS -->
-    <aside class="panel proc">
-      <div class="ph"><span class="lang-en">TRM process</span><span class="lang-es">Proceso TRM</span></div>
-      <p class="lead"><span class="lang-en">Each stage becomes evidence here as we advance.</span><span class="lang-es">Cada etapa queda aquí como evidencia a medida que avanzamos.</span></p>
-      <div class="steps">
-        <div class="stp now"><span class="dot">1</span><div><div class="t"><span class="lang-en">Recruiter Intro</span><span class="lang-es">Intro con reclutador</span></div><div class="d"><span class="lang-en">Qualifications, motivation, fit.</span><span class="lang-es">Cualificaciones, motivación, encaje.</span></div></div><span class="badge"><span class="lang-en">Now</span><span class="lang-es">Ahora</span></span></div>
-        <div class="stp todo"><span class="dot">2</span><div><div class="t"><span class="lang-en">Hiring Manager</span><span class="lang-es">Responsable de contratación</span></div><div class="d"><span class="lang-en">Deep dive into experience and impact.</span><span class="lang-es">Profundizar en experiencia e impacto.</span></div></div></div>
-        <div class="stp todo"><span class="dot">3</span><div><div class="t"><span class="lang-en">First Round</span><span class="lang-es">Primera ronda</span></div><div class="d"><span class="lang-en">The skills most critical to the role.</span><span class="lang-es">Las competencias clave del puesto.</span></div></div></div>
-        <div class="stp todo"><span class="dot">4</span><div><div class="t"><span class="lang-en">Final Round — case study</span><span class="lang-es">Ronda final — caso práctico</span></div><div class="d"><span class="lang-en">Hands-on craft and problem-solving.</span><span class="lang-es">Oficio y resolución de problemas.</span></div></div></div>
-        <div class="stp todo"><span class="dot">5</span><div><div class="t"><span class="lang-en">References</span><span class="lang-es">Referencias</span></div><div class="d"><span class="lang-en">Colleagues on my work and impact.</span><span class="lang-es">Colegas sobre mi trabajo e impacto.</span></div></div></div>
-        <div class="stp todo"><span class="dot">6</span><div><div class="t"><span class="lang-en">Offer</span><span class="lang-es">Oferta</span></div><div class="d"><span class="lang-en">Offer and compensation details.</span><span class="lang-es">Oferta y detalles de compensación.</span></div></div></div>
-        <div class="stp todo"><span class="dot">7</span><div><div class="t"><span class="lang-en">Welcome to TRM</span><span class="lang-es">Bienvenida a TRM</span></div><div class="d"><span class="lang-en">Build a safer world, together.</span><span class="lang-es">Construir un mundo más seguro, juntos.</span></div></div></div>
-      </div>
-      <div class="panel-b" style="padding-top:0">
-        <a class="cta ghost" href="https://profeanaeslavaedtech.github.io/eLearningportfolio/" target="_blank" rel="noopener"><span class="lang-en">Full portfolio hub</span><span class="lang-es">Hub del portafolio</span> <span class="cue">&#8599;</span></a>
-      </div>
-    </aside>
-
+    <!-- RIGHT column: cards 4-6 -->
+    <div class="col">
+      <details class="branch b4">
+        <summary class="node"><span class="n">4</span><span class="nlab"><span class="lang-en">Production AI fluency</span><span class="lang-es">Fluidez en IA</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">Production AI fluency in real tools.</span><span class="lang-es">Fluidez en IA de producción con herramientas reales.</span></p>
+          <div class="ev">
+            <a class="kid" href="https://profeanaeslavaedtech.github.io/mllde-xapi/governance/html/registro-agentes.html" target="_blank" rel="noopener"><span><span class="lang-en">TK CoachAI — six governed AI agents</span><span class="lang-es">TK CoachAI — seis agentes de IA gobernados</span> <span class="cue"><span class="lang-en">(new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <span class="kid mute"><span><span class="lang-en">Custom GPTs; AI drafts course assets daily</span><span class="lang-es">GPTs propios; la IA redacta recursos a diario</span></span></span>
+          </div>
+        </div>
+      </details>
+      <details class="branch b5">
+        <summary class="node"><span class="n">5</span><span class="nlab"><span class="lang-en">Reusable AI workflows</span><span class="lang-es">Flujos de IA</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">Reusable AI workflows with owned verification.</span><span class="lang-es">Flujos de IA reutilizables con verificación propia.</span></p>
+          <div class="ev">
+            <a class="kid" href="https://profeanaeslavaedtech.github.io/mllde-xapi/" target="_blank" rel="noopener"><span><span class="lang-en">Measure, Not Decide — audit held 106/106</span><span class="lang-es">Measure, Not Decide — auditoría 106/106</span> <span class="cue"><span class="lang-en">(new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <span class="kid mute"><span><span class="lang-en">AI output checked against source; registered xAPI (Experience API) profile</span><span class="lang-es">Salida de IA verificada contra la fuente; perfil xAPI (Experience API) registrado</span></span></span>
+          </div>
+        </div>
+      </details>
+      <details class="branch b6">
+        <summary class="node"><span class="n">6</span><span class="nlab"><span class="lang-en">Written comms</span><span class="lang-es">Comunicación escrita</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">Written communication, owned end to end.</span><span class="lang-es">Comunicación escrita, dueña de extremo a extremo.</span></p>
+          <div class="ev">
+            <span class="kid mute"><span><span class="lang-en">Sole proprietor; single accountable owner</span><span class="lang-es">Autónoma; única responsable del curso</span></span></span>
+            <span class="kid mute"><span><span class="lang-en">Scientific &amp; technical writing professor; AP Stylebook</span><span class="lang-es">Profesora de escritura científica y técnica; AP Stylebook</span></span></span>
+          </div>
+        </div>
+      </details>
+    </div>
   </div>
+
+  <!-- TRM process timeline -->
+  <div class="timeline">
+    <p class="tlh"><span class="lang-en">TRM process</span><span class="lang-es">Proceso TRM</span></p>
+    <div class="tl">
+      <div class="tnode now"><span class="bar"></span><span class="tdot">1</span><span class="tt"><span class="lang-en">Recruiter Intro</span><span class="lang-es">Intro con reclutador</span></span><span class="td"><span class="lang-en">Qualifications, motivation, fit.</span><span class="lang-es">Cualificaciones, motivación, encaje.</span></span><span class="nowb"><span class="lang-en">Now</span><span class="lang-es">Ahora</span></span></div>
+      <div class="tnode"><span class="bar"></span><span class="tdot">2</span><span class="tt"><span class="lang-en">Hiring Manager</span><span class="lang-es">Responsable</span></span><span class="td"><span class="lang-en">Deep dive into experience and impact.</span><span class="lang-es">Profundizar en experiencia e impacto.</span></span></div>
+      <div class="tnode"><span class="bar"></span><span class="tdot">3</span><span class="tt"><span class="lang-en">First Round</span><span class="lang-es">Primera ronda</span></span><span class="td"><span class="lang-en">The skills most critical to the role.</span><span class="lang-es">Las competencias clave del puesto.</span></span></div>
+      <div class="tnode"><span class="bar"></span><span class="tdot">4</span><span class="tt"><span class="lang-en">Final Round — case study</span><span class="lang-es">Ronda final — caso</span></span><span class="td"><span class="lang-en">Hands-on craft and problem-solving.</span><span class="lang-es">Oficio y resolución de problemas.</span></span></div>
+      <div class="tnode"><span class="bar"></span><span class="tdot">5</span><span class="tt"><span class="lang-en">References</span><span class="lang-es">Referencias</span></span><span class="td"><span class="lang-en">Colleagues on my work and impact.</span><span class="lang-es">Colegas sobre mi trabajo e impacto.</span></span></div>
+      <div class="tnode"><span class="bar"></span><span class="tdot">6</span><span class="tt"><span class="lang-en">Offer</span><span class="lang-es">Oferta</span></span><span class="td"><span class="lang-en">Offer and compensation details.</span><span class="lang-es">Oferta y compensación.</span></span></div>
+      <div class="tnode"><span class="bar"></span><span class="tdot">7</span><span class="tt"><span class="lang-en">Welcome to TRM</span><span class="lang-es">Bienvenida a TRM</span></span><span class="td"><span class="lang-en">Build a safer world, together.</span><span class="lang-es">Construir un mundo más seguro, juntos.</span></span></div>
+    </div>
+  </div>
+
   <div class="foot">
     <div class="social">
       <a href="https://www.linkedin.com/in/anaeslava" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5 2.5 2.5 0 0 0 4.98 3.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.4c0-1.3 0-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.86V21H9z"/></svg></a>
@@ -291,26 +284,10 @@
     <p class="ai-note"><b><span class="lang-en">AI transparency &amp; fluency.</span><span class="lang-es">Transparencia y fluidez en IA.</span></b> <span class="lang-en">This portfolio and several of the materials it links were developed with the assistance of generative AI. All content was reviewed, edited and approved by Ana Eslava-Graterol, instructional designer registered as a self-employed professional in Spain, who holds full editorial responsibility (EU AI Act, Reg. (EU) 2024/1689, Art. 50). AI is used in production to draft and generate; verification stays human and is owned by the designer.</span><span class="lang-es">Este portafolio y varios de los materiales que enlaza se desarrollaron con asistencia de IA generativa. Todo el contenido fue revisado, editado y aprobado por Ana Eslava-Graterol, diseñadora instruccional y profesional autónoma registrada en España, con plena responsabilidad editorial (Ley de IA de la UE, Reg. (UE) 2024/1689, art. 50). La IA se usa en producción para redactar y generar; la verificación es humana y la asume la diseñadora.</span></p>
     <div class="ficha">
       <details class="spec">
-        <summary><span><span class="lang-en">Technical sheet — tools used to build this portfolio</span><span class="lang-es">Ficha técnica — herramientas usadas en este portafolio</span></span><span class="chev">&#8250;</span></summary>
+        <summary><span><span class="lang-en">Technical sheet — tools used to build this portfolio</span><span class="lang-es">Ficha técnica — herramientas usadas en este portafolio</span></span><span class="chev" aria-hidden="true">›</span></summary>
         <div class="specb">
-          <span class="lang-en"><ul>
-            <li>Articulate Rise 360 — interactive courses</li>
-            <li>Canva — visual deliverables</li>
-            <li>HTML, CSS &amp; JavaScript — Ocean Ink design system (WCAG 2.1 AA; light/dark; EN/ES)</li>
-            <li>WebGL — 3D procedure simulator</li>
-            <li>xAPI (Experience API) &amp; SCORM — learning data</li>
-            <li>LMS (learning management system): Moodle, Canvas, Chamilo</li>
-            <li>AI assistance: Claude (Anthropic) — used to draft and generate, under human review and editorial responsibility (EU AI Act, Art. 50)</li>
-          </ul></span>
-          <span class="lang-es"><ul>
-            <li>Articulate Rise 360 — cursos interactivos</li>
-            <li>Canva — entregables visuales</li>
-            <li>HTML, CSS y JavaScript — sistema de diseño Ocean Ink (WCAG 2.1 AA; claro/oscuro; EN/ES)</li>
-            <li>WebGL — simulador 3D del procedimiento</li>
-            <li>xAPI (Experience API) y SCORM — datos de aprendizaje</li>
-            <li>LMS (sistema de gestión del aprendizaje): Moodle, Canvas, Chamilo</li>
-            <li>Asistencia de IA: Claude (Anthropic) — para redactar y generar, bajo revisión humana y responsabilidad editorial (Ley de IA de la UE, art. 50)</li>
-          </ul></span>
+          <span class="lang-en"><ul><li>Articulate Rise 360 — interactive courses</li><li>Canva — visual deliverables</li><li>HTML, CSS &amp; JavaScript — Ocean Ink design system (WCAG 2.1 AA; light/dark; EN/ES)</li><li>WebGL — 3D procedure simulator</li><li>xAPI (Experience API) &amp; SCORM — learning data</li><li>LMS: Moodle, Canvas, Chamilo</li><li>AI assistance: Claude (Anthropic) — used to draft and generate, under human review and editorial responsibility (EU AI Act, Art. 50)</li></ul></span>
+          <span class="lang-es"><ul><li>Articulate Rise 360 — cursos interactivos</li><li>Canva — entregables visuales</li><li>HTML, CSS y JavaScript — sistema de diseño Ocean Ink (WCAG 2.1 AA; claro/oscuro; EN/ES)</li><li>WebGL — simulador 3D del procedimiento</li><li>xAPI (Experience API) y SCORM — datos de aprendizaje</li><li>LMS: Moodle, Canvas, Chamilo</li><li>Asistencia de IA: Claude (Anthropic) — para redactar y generar, bajo revisión humana y responsabilidad editorial (Ley de IA de la UE, art. 50)</li></ul></span>
         </div>
       </details>
     </div>
