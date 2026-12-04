@@ -73,6 +73,21 @@
 
   section{padding:64px 0}
   section + section{border-top:1px solid var(--line)}
+
+  /* section-level accordion — folds each section down to a heading row */
+  details.sec > summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;
+    justify-content:space-between;gap:24px}
+  details.sec > summary::-webkit-details-marker{display:none}
+  details.sec > summary::after{content:"+";color:var(--primary);font-size:28px;font-weight:300;
+    line-height:1;flex:none;margin-top:4px}
+  details.sec[open] > summary::after{content:"\2013"}
+  details.sec > summary:hover .sum-h{color:var(--primary)}
+  details.sec .sum-h{font-family:'Fraunces',Georgia,serif;font-size:clamp(23px,3.4vw,31px);
+    font-weight:600;letter-spacing:-.01em;color:var(--primary-deep);display:block}
+  details.sec > summary .over{display:block;margin-bottom:10px}
+  details.sec .sec-body{padding-top:30px}
+  details.sec .sec-body > .lead:first-child{margin-top:0}
+
   .over{color:var(--primary);font-weight:600;font-size:12px;letter-spacing:.12em;
     text-transform:uppercase;margin-bottom:12px}
   h2{font-size:clamp(23px,3.4vw,31px);font-weight:600;letter-spacing:-.01em;color:var(--primary-deep);margin-bottom:14px}
@@ -196,8 +211,14 @@
 
 <section>
   <div class="wrap">
-    <p class="over"><span class="lang-en">Overview</span><span class="lang-es">Resumen</span></p>
-    <h2 class="serif"><span class="lang-en">Designed for people whose mistakes have consequences.</span><span class="lang-es">Diseñado para personas cuyos errores tienen consecuencias.</span></h2>
+    <details class="sec" open>
+      <summary>
+        <span class="sum-head">
+          <span class="over"><span class="lang-en">Overview</span><span class="lang-es">Resumen</span></span>
+          <span class="sum-h serif" role="heading" aria-level="2"><span class="lang-en">Designed for people whose mistakes have consequences.</span><span class="lang-es">Diseñado para personas cuyos errores tienen consecuencias.</span></span>
+        </span>
+      </summary>
+      <div class="sec-body">
     <p class="lead">
       <span class="lang-en">In a regulated laboratory, a spill handled the wrong way is a safety
       incident and a compliance deviation at once. This course trains technicians to follow
@@ -217,13 +238,21 @@
       <div><dt><span class="lang-en">Duration</span><span class="lang-es">Duración</span></dt><dd><span class="lang-en">~8–10 min plus scenario practice</span><span class="lang-es">~8–10 min más práctica con escenarios</span></dd></div>
       <div><dt><span class="lang-en">Standards</span><span class="lang-es">Estándares</span></dt><dd><span class="lang-en">WCAG 2.1 AA; EU AI Act Art. 50</span><span class="lang-es">WCAG 2.1 AA; Reglamento de IA de la UE, art. 50</span></dd></div>
     </dl>
+      </div>
+    </details>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="over"><span class="lang-en">Instructional design</span><span class="lang-es">Diseño instruccional</span></p>
-    <h2 class="serif"><span class="lang-en">The method behind it.</span><span class="lang-es">El método que lo sostiene.</span></h2>
+    <details class="sec">
+      <summary>
+        <span class="sum-head">
+          <span class="over"><span class="lang-en">Instructional design</span><span class="lang-es">Diseño instruccional</span></span>
+          <span class="sum-h serif" role="heading" aria-level="2"><span class="lang-en">The method behind it.</span><span class="lang-es">El método que lo sostiene.</span></span>
+        </span>
+      </summary>
+      <div class="sec-body">
     <p class="lead">
       <span class="lang-en">Engineered with ADDIE, assessed to a zero-error mastery standard, and
       evaluated across all four Kirkpatrick levels — not a "did they click through it"
@@ -256,13 +285,21 @@
     </div>
     </div>
     </details>
+      </div>
+    </details>
   </div>
 </section>
 
 <section id="downloads">
   <div class="wrap">
-    <p class="over"><span class="lang-en">LMS-ready packages</span><span class="lang-es">Paquetes listos para el LMS</span></p>
-    <h2 class="serif"><span class="lang-en">Download and deploy.</span><span class="lang-es">Descarga e implementa.</span></h2>
+    <details class="sec">
+      <summary>
+        <span class="sum-head">
+          <span class="over"><span class="lang-en">LMS-ready packages</span><span class="lang-es">Paquetes listos para el LMS</span></span>
+          <span class="sum-h serif" role="heading" aria-level="2"><span class="lang-en">Download and deploy.</span><span class="lang-es">Descarga e implementa.</span></span>
+        </span>
+      </summary>
+      <div class="sec-body">
     <p class="lead">
       <span class="lang-en">The same course, published in three e-learning standards so it drops into
       any system — from a classic SCORM LMS to a modern LRS. Each file below is the real
@@ -340,13 +377,21 @@
         autónomos.</span>
       </div>
     </details>
+      </div>
+    </details>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="over"><span class="lang-en">Explainer</span><span class="lang-es">Explicación</span></p>
-    <h2 class="serif"><span class="lang-en">What is cmi5 — and how would you use it?</span><span class="lang-es">¿Qué es cmi5 y cómo se usa?</span></h2>
+    <details class="sec">
+      <summary>
+        <span class="sum-head">
+          <span class="over"><span class="lang-en">Explainer</span><span class="lang-es">Explicación</span></span>
+          <span class="sum-h serif" role="heading" aria-level="2"><span class="lang-en">What is cmi5 — and how would you use it?</span><span class="lang-es">¿Qué es cmi5 y cómo se usa?</span></span>
+        </span>
+      </summary>
+      <div class="sec-body">
     <p class="lead">
       <b>cmi5</b>
       <span class="lang-en">is a modern e-learning standard: an xAPI profile that defines
@@ -416,6 +461,8 @@
         instancia de Cornerstone o tu LRS tiene cmi5 habilitado, usa el paquete cmi5 para una
         evidencia de cumplimiento mucho más rica, a nivel de paso. Usa el paquete xAPI cuando
         quieras que los datos vivan en un LRS dedicado para analítica entre cursos.</span>
+      </div>
+    </details>
       </div>
     </details>
   </div>
