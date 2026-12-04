@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOP-100-AX — Class III Instructional-Design Case Study</title>
+<meta name="description" content="An instructional-design case study by Ana Eslava-Graterol: Step 5 single-layer blocking stitch on the Model 100-AX Class III fabric cover. TWI, ADDIE, DIF, zero-error mastery, a live 3D WebGL simulator, xAPI/SCORM telemetry, Kirkpatrick L2-L4, WCAG 2.1 AA, bilingual EN/ES.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ink:#1C1E2E; --canvas:#F7F8FC; --surface:#FFFFFF; --line:#E6E8F2;
+    --muted:#5B5F77; --primary:#3B5BD6; --primary-deep:#22307C; --on-primary:#FFFFFF;
+    --accent:#E8A33D; --accent-text:#9A5B00; --focus-ring:#3B5BD6;
+    --tint:#EEF2FE;
+  }
+  :root[data-theme="dark"]{
+    --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --line:#2A2D44;
+    --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --on-primary:#131A44;
+    --accent:#EEC272; --accent-text:#EEC272; --focus-ring:#9DB2FF;
+    --tint:#1A1F38;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#EEF0F8; --canvas:#0F1120; --surface:#171A2B; --line:#2A2D44;
+      --muted:#A6ADC8; --primary:#9DB2FF; --primary-deep:#B9C8F6; --on-primary:#131A44;
+      --accent:#EEC272; --accent-text:#EEC272; --focus-ring:#9DB2FF;
+      --tint:#1A1F38;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--canvas);
+    line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Fraunces',Georgia,serif}
+  .wrap{max-width:940px;margin:0 auto;padding:0 24px}
+  a{color:var(--primary)}
+  :focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+
+  /* bilingual */
+  .lang-es{display:none}
+  :root[data-lang="es"] .lang-en{display:none}
+  :root[data-lang="es"] .lang-es{display:inline}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--canvas) 88%,transparent);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:940px;margin:0 auto;padding:14px 24px;display:flex;
+    align-items:center;justify-content:space-between;gap:16px}
+  .back{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--primary)}
+  .controls{display:flex;align-items:center;gap:10px}
+  .pill{border:1px solid var(--line);background:transparent;color:var(--muted);
+    border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .pill:hover{color:var(--primary);border-color:var(--primary)}
+
+  /* hero */
+  .hero{background:var(--primary-deep);color:#FFFFFF;padding:72px 0 64px}
+  :root[data-theme="dark"] .hero{background:#141834}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{background:#141834}}
+  .kicker{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:#AEBCF2;margin-bottom:20px}
+  .hero h1{font-size:clamp(30px,5.5vw,46px);line-height:1.08;font-weight:600;letter-spacing:-.01em;margin-bottom:20px}
+  .hero p{font-size:clamp(16px,2.1vw,18px);max-width:62ch;color:#D7DEF6}
+  .hero-cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{display:inline-block;font-weight:600;font-size:15px;text-decoration:none;
+    padding:13px 26px;border-radius:8px;transition:background .15s,border-color .15s}
+  .btn-accent{background:var(--accent);color:#1C1E2E}
+  .btn-accent:hover{background:#D8912B}
+  .btn-line{color:#FFFFFF;border:1px solid rgba(255,255,255,.5)}
+  .btn-line:hover{border-color:#FFFFFF}
+  .cue{font-weight:400;font-size:13px;opacity:.85}
+
+  section{padding:64px 0}
+  section + section{border-top:1px solid var(--line)}
+  .over{color:var(--primary);font-weight:600;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;margin-bottom:12px}
+  h2{font-size:clamp(23px,3.4vw,31px);font-weight:600;letter-spacing:-.01em;color:var(--primary-deep);margin-bottom:14px}
+  .lead{color:var(--muted);max-width:68ch;font-size:17px;margin-bottom:36px}
+  h3.sub{font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--ink);margin:40px 0 18px;
+    text-transform:uppercase}
+
+  /* spec list */
+  .spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .spec div{background:var(--surface);padding:18px 18px}
+  .spec dt{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:5px}
+  .spec dd{font-size:15px;font-weight:500;color:var(--ink)}
+
+  /* method — minimal, no icons */
+  .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .m{background:var(--surface);padding:22px 22px 24px}
+  .m .tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);display:block;margin-bottom:10px}
+  .m h4{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .m p{font-size:14px;color:var(--muted)}
+
+  /* steps — minimal numbered */
+  .steps{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .step{display:flex;gap:18px;align-items:baseline;padding:16px 22px;background:var(--surface)}
+  .step + .step{border-top:1px solid var(--line)}
+  .step .n{font-family:'Fraunces',serif;font-size:17px;font-weight:600;color:var(--primary);
+    min-width:26px}
+  .step h4{font-size:15px;font-weight:600;color:var(--ink);min-width:132px}
+  .step p{font-size:14px;color:var(--muted)}
+
+  /* downloads table */
+  .tablewrap{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--tint)}
+  tr:last-child td{border-bottom:none}
+  .fmt{font-weight:600;color:var(--ink)}
+  .sub2{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+  .mark{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--primary)}
+  .mark-muted{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .dl{color:var(--primary);font-weight:600;text-decoration:none;white-space:nowrap}
+  .dl:hover{text-decoration:underline}
+
+  .note{border-left:2px solid var(--accent);padding:4px 0 4px 18px;margin-top:28px;
+    font-size:14px;color:var(--muted);max-width:72ch}
+  .note b{color:var(--ink);font-weight:600}
+
+  /* accordion — keeps long prose folded away for a minimal first read */
+  details.acc{border:1px solid var(--line);border-radius:10px;background:var(--surface);
+    margin-top:14px;overflow:hidden}
+  details.acc + details.acc{margin-top:10px}
+  details.acc > summary{list-style:none;cursor:pointer;padding:16px 20px;font-weight:600;
+    font-size:14.5px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:14px}
+  details.acc > summary::-webkit-details-marker{display:none}
+  details.acc > summary::after{content:"+";color:var(--primary);font-size:20px;font-weight:400;line-height:1;flex:none}
+  details.acc[open] > summary::after{content:"\2013"}
+  details.acc > summary:hover{color:var(--primary)}
+  details.acc .acc-body{padding:0 20px 20px;color:var(--muted);font-size:14px;line-height:1.65;max-width:76ch}
+  details.acc .acc-body :first-child{margin-top:0}
+  /* accordions that wrap a bordered inner block drop their own padding */
+  details.acc .acc-body.flush{padding:2px 14px 16px}
+  details.acc .acc-body.flush .steps,
+  details.acc .acc-body.flush ol.flow{border:none;border-radius:0}
+
+  /* cmi5 compare */
+  .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .cc{background:var(--surface);padding:22px}
+  .cc h4{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:2px}
+  .cc .yr{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .cc ul{list-style:none}
+  .cc li{font-size:13.5px;color:var(--muted);padding:6px 0;border-top:1px solid var(--line)}
+  .cc li:first-child{border-top:none}
+
+  ol.flow{counter-reset:f;list-style:none;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  ol.flow li{counter-increment:f;position:relative;padding:16px 22px 16px 58px;background:var(--surface);font-size:14.5px;color:var(--muted)}
+  ol.flow li + li{border-top:1px solid var(--line)}
+  ol.flow li::before{content:counter(f);position:absolute;left:22px;top:15px;
+    font-family:'Fraunces',serif;font-weight:600;color:var(--primary)}
+  ol.flow b{color:var(--ink);font-weight:600}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:13px}
+  footer p{max-width:80ch;margin-bottom:10px}
+  footer b{color:var(--ink);font-weight:600}
+  footer a{color:var(--primary);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="https://profeanaeslavaedtech.github.io/eLearningportfolio/" class="back"><span class="lang-en">Back to portfolio</span><span class="lang-es">Volver al portafolio</span></a>
+    <div class="controls">
+      <button class="pill" id="langBtn" aria-label="Cambiar idioma / Switch language"><span class="lang-en">ES</span><span class="lang-es">EN</span></button>
+      <button class="pill" id="themeBtn" aria-label="Toggle colour theme"></button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker"><span class="lang-en">Class III instructional-design case study</span><span class="lang-es">Caso de diseño instruccional, Clase III</span></p>
+    <h1 class="serif"><span class="lang-en">SOP-100-AX — Step 5, the single-layer blocking stitch</span><span class="lang-es">SOP-100-AX — Paso 5, la puntada de bloqueo de una sola capa</span></h1>
+    <p>
+      <span class="lang-en">On a Class III medical-device line, one wrong stitch through both layers is a critical defect and a line stoppage. This case turns one critical step of the Model 100-AX fabric cover into measurable, assessment-backed training: knowledge before skill, a zero-error mastery gate, and a live 3D simulator where the operator fails safely. AI drafted the assets; I owned the verification.</span>
+      <span class="lang-es">En una línea de dispositivo médico Clase III, una puntada que atraviesa las dos capas es un defecto crítico y una parada de línea. Este caso convierte un paso crítico de la cubierta del Modelo 100-AX en formación medible y respaldada por evaluación: conocimiento antes que habilidad, un umbral de dominio de cero errores y un simulador 3D donde el operario falla de forma segura. La IA redactó los recursos; yo asumí la verificación.</span>
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-accent" href="https://share.eu.articulate.com/nvsOXnBetmSKEs9okQokP" target="_blank" rel="noopener"><span class="lang-en">Launch the course <span class="cue">(opens in a new tab)</span></span><span class="lang-es">Abrir el curso <span class="cue">(se abre en una pestaña nueva)</span></span></a>
+      <a class="btn btn-line" href="https://profeanaeslavaedtech.github.io/portofolio/sop-100ax-paso5/" target="_blank" rel="noopener"><span class="lang-en">Open the 3D simulator <span class="cue">(opens in a new tab)</span></span><span class="lang-es">Abrir el simulador 3D <span class="cue">(se abre en una pestaña nueva)</span></span></a>
+      <a class="btn btn-line" href="https://profeanaeslava.my.canva.site/deliverables-en" target="_blank" rel="noopener"><span class="lang-en">View all deliverables <span class="cue">(opens in a new tab)</span></span><span class="lang-es">Ver todos los entregables <span class="cue">(se abre en una pestaña nueva)</span></span></a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="over"><span class="lang-en">Overview</span><span class="lang-es">Resumen</span></p>
+    <h2 class="serif"><span class="lang-en">The need was understanding, not manual skill.</span><span class="lang-es">La necesidad era comprensión, no habilidad manual.</span></h2>
+    <p class="lead">
+      <span class="lang-en">In the two-layer fabric cover, the operator must recognise when they are working on a single layer versus both, and understand why Step 5 is performed on one layer only. The root cause of the defect was that the double layer was never established before Step 5, and the glossary was not unified across the English and Spanish translation.</span>
+      <span class="lang-es">En la cubierta de dos capas, el operario debe reconocer cuándo trabaja sobre una sola capa o sobre ambas, y entender por qué el Paso 5 se hace en una sola. La causa raíz del defecto era que la doble capa nunca se establecía antes del Paso 5, y el glosario no estaba unificado entre la traducción al inglés y al español.</span>
+    </p>
+
+    <dl class="spec">
+      <div><dt><span class="lang-en">Format</span><span class="lang-es">Formato</span></dt><dd><span class="lang-en">Microlearning (Articulate Rise) + 3D WebGL simulator</span><span class="lang-es">Microlearning (Articulate Rise) + simulador 3D WebGL</span></dd></div>
+      <div><dt><span class="lang-en">Audience</span><span class="lang-es">Público</span></dt><dd><span class="lang-en">Assembly operators (adult learners)</span><span class="lang-es">Operarios de ensamblaje (personas adultas)</span></dd></div>
+      <div><dt><span class="lang-en">Domain</span><span class="lang-es">Dominio</span></dt><dd><span class="lang-en">Class III medical device, regulated manufacturing</span><span class="lang-es">Dispositivo médico Clase III, fabricación regulada</span></dd></div>
+      <div><dt><span class="lang-en">Measurement</span><span class="lang-es">Medición</span></dt><dd><span class="lang-en">xAPI (Experience API) / SCORM; zero-error gate</span><span class="lang-es">xAPI (Experience API) / SCORM; umbral de cero errores</span></dd></div>
+      <div><dt><span class="lang-en">Languages</span><span class="lang-es">Idiomas</span></dt><dd><span class="lang-en">English and Spanish (identical content)</span><span class="lang-es">Inglés y español (contenido idéntico)</span></dd></div>
+      <div><dt><span class="lang-en">Standards</span><span class="lang-es">Estándares</span></dt><dd><span class="lang-en">WCAG 2.1 AA; EU AI Act Art. 50</span><span class="lang-es">WCAG 2.1 AA; Reglamento de IA de la UE, art. 50</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="over"><span class="lang-en">Instructional design</span><span class="lang-es">Diseño instruccional</span></p>
+    <h2 class="serif"><span class="lang-en">Knowledge before skill, and only the critical step trained to mastery.</span><span class="lang-es">Conocimiento antes que habilidad, y solo el paso crítico formado a dominio.</span></h2>
+    <p class="lead">
+      <span class="lang-en">I followed the TWI (Training Within Industry) Job Instruction sequence: prepare, present, try out, follow up. I applied ADDIE as the process and DIF (Difficulty, Importance, Frequency) to give deep treatment only to Step 5; the rest stays as context or a job aid. Each screen carries a single idea in short steps.</span>
+      <span class="lang-es">Seguí la secuencia de Instrucción del Trabajo del TWI (Training Within Industry): preparar, presentar, probar, seguir. Apliqué ADDIE como proceso y el DIF (dificultad, importancia, frecuencia) para tratar a fondo solo el Paso 5; el resto queda como contexto o ayuda de trabajo. Cada pantalla lleva una sola idea en pasos cortos.</span>
+    </p>
+
+    <div class="method">
+      <div class="m"><span class="tag"><span class="lang-en">Analysis</span><span class="lang-es">Análisis</span></span><h4><span class="lang-en">Root cause first</span><span class="lang-es">Primero la causa raíz</span></h4><p><span class="lang-en">A job and task analysis with DIF found that the one critical point was the single-versus-double-layer decision, and that the double layer was never introduced before Step 5.</span><span class="lang-es">Un análisis de puesto y tarea con DIF halló que el punto crítico era la decisión de una capa frente a dos, y que la doble capa nunca se introducía antes del Paso 5.</span></p></div>
+      <div class="m"><span class="tag"><span class="lang-en">Objectives</span><span class="lang-es">Objetivos</span></span><h4><span class="lang-en">Mager and Bloom</span><span class="lang-es">Mager y Bloom</span></h4><p><span class="lang-en">Observable, measurable objectives with condition and criterion: secure the single layer, meeting the six acceptance criteria, with zero errors.</span><span class="lang-es">Objetivos observables y medibles con condición y criterio: asegurar la capa única, cumpliendo los seis criterios de aceptación, con cero errores.</span></p></div>
+      <div class="m"><span class="tag"><span class="lang-en">Media by demand</span><span class="lang-es">Medio por demanda</span></span><h4><span class="lang-en">A simulator, not a video</span><span class="lang-es">Un simulador, no un vídeo</span></h4><p><span class="lang-en">Recognition is visual, so it is taught with video and labelled images. The fine-motor decision cannot be taught by video, so it gets a 3D simulator where the operator fails safely.</span><span class="lang-es">El reconocimiento es visual, así que se enseña con vídeo e imágenes etiquetadas. La decisión motora fina no se enseña con vídeo, así que recibe un simulador 3D donde el operario falla de forma segura.</span></p></div>
+      <div class="m"><span class="tag"><span class="lang-en">Consistency</span><span class="lang-es">Consistencia</span></span><h4><span class="lang-en">Unified glossary, EN/ES</span><span class="lang-es">Glosario unificado, EN/ES</span></h4><p><span class="lang-en">Controlled vocabulary, one term per concept, corrected image labels, and localization from the start, so both languages carry identical content.</span><span class="lang-es">Vocabulario controlado, un término por concepto, etiquetas de imagen corregidas y localización desde el inicio, para que ambos idiomas lleven contenido idéntico.</span></p></div>
+    </div>
+
+    <details class="acc">
+      <summary><span class="lang-en">Read the full analysis (primary need, objectives, assumptions)</span><span class="lang-es">Leer el análisis completo (necesidad, objetivos, supuestos)</span></summary>
+      <div style="padding:0 20px 20px">
+        <p style="margin-bottom:12px"><span class="lang-en"><b>Primary learning need.</b> The need is understanding, not manual skill. The operator must recognise single versus double layer at Step 5 and understand why the step is on one layer. Going through both layers is a critical defect and a line stoppage.</span><span class="lang-es"><b>Necesidad primaria.</b> La necesidad es comprensión, no habilidad manual. El operario debe reconocer una capa frente a dos en el Paso 5 y entender por qué el paso es en una sola. Atravesar ambas capas es un defecto crítico y una parada de línea.</span></p>
+        <p style="margin-bottom:12px"><span class="lang-en"><b>Objectives delivered.</b> This delivery develops objectives 1, 2 and 5. Objective 1: identify the two-layer cover and its vocabulary. Objective 2: distinguish one layer from two and justify why Step 5 is on one layer. Objective 5: execute the single-layer blocking stitch, lateral technique.</span><span class="lang-es"><b>Objetivos entregados.</b> Esta entrega desarrolla los objetivos 1, 2 y 5. Objetivo 1: identificar la cubierta de dos capas y su vocabulario. Objetivo 2: distinguir una capa de dos y justificar por qué el Paso 5 es en una sola. Objetivo 5: ejecutar la puntada de bloqueo de una capa, técnica lateral.</span></p>
+        <p><span class="lang-en"><b>Assumptions.</b> The problem originated in the EN/ES translation (confirmed a non-unified glossary); the double layer was not introduced before Step 5 (confirmed); not all operators have digital access, so a paper version and a trainer module were prepared.</span><span class="lang-es"><b>Supuestos.</b> El problema se originó en la traducción EN/ES (se confirmó un glosario no unificado); la doble capa no se introducía antes del Paso 5 (confirmado); no todos los operarios tienen acceso digital, así que se preparó una versión en papel y un módulo para el formador.</span></p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="over"><span class="lang-en">Effectiveness</span><span class="lang-es">Eficacia</span></p>
+    <h2 class="serif"><span class="lang-en">Completion is not enough. Mastery is measured.</span><span class="lang-es">La finalización no basta. El dominio se mide.</span></h2>
+    <p class="lead">
+      <span class="lang-en">Effectiveness is checked at three Kirkpatrick levels, with official xAPI (Experience API) verbs from the ADL registry. The build measures only what was delivered, objectives 1, 2 and 5.</span>
+      <span class="lang-es">La eficacia se comprueba en tres niveles de Kirkpatrick, con verbos oficiales de xAPI (Experience API) del registro ADL. La entrega mide solo lo entregado, los objetivos 1, 2 y 5.</span>
+    </p>
+
+    <div class="steps">
+      <div class="step"><span class="n">L2</span><h4><span class="lang-en">Learning</span><span class="lang-es">Aprendizaje</span></h4><p><span class="lang-en">Mastery inside the e-learning, with xAPI and a 100% gate. Both knowledge activities at 100% unlock Step 5. Key metric: correct answers per term, which reveals the confused word and ties the data to the root cause.</span><span class="lang-es">Dominio dentro del e-learning, con xAPI y un umbral del 100 %. Las dos actividades de conocimiento al 100 % desbloquean el Paso 5. Métrica clave: respuestas correctas por término, que revela la palabra confundida y liga el dato a la causa raíz.</span></p></div>
+      <div class="step"><span class="n">L3</span><h4><span class="lang-en">Behaviour</span><span class="lang-es">Comportamiento</span></h4><p><span class="lang-en">Correct application during supervised practice on the floor, verified against the six Step 7 acceptance criteria. Mastery in the e-learning is the entry condition, not the final test.</span><span class="lang-es">Aplicación correcta durante la práctica supervisada en el piso, verificada con los seis criterios de aceptación del Paso 7. El dominio en el e-learning es la condición de entrada, no la prueba final.</span></p></div>
+      <div class="step"><span class="n">L4</span><h4><span class="lang-en">Results</span><span class="lang-es">Resultados</span></h4><p><span class="lang-en">Quality tracks two indicators over time: "two-layer" defects and line stoppages. A decrease in both confirms the training transferred to the line.</span><span class="lang-es">Calidad sigue dos indicadores en el tiempo: defectos de "dos capas" y paradas de línea. Una bajada en ambos confirma que la formación transfirió a la línea.</span></p></div>
+    </div>
+
+    <details class="acc">
+      <summary><span class="lang-en">The 3D simulator: what it measures</span><span class="lang-es">El simulador 3D: qué mide</span></summary>
+      <div style="padding:0 20px 20px">
+        <p style="margin-bottom:12px"><span class="lang-en">The simulator (WebGL, Three.js) trains and measures the critical decision (single layer) and the sequence of the gesture, with the zero-error rule (100% on the critical item) and exportable xAPI / SCORM telemetry. Score 0 to 100, with a penalty for every Layer-2 touch; unlimited retries, each attempt recorded.</span><span class="lang-es">El simulador (WebGL, Three.js) entrena y mide la decisión crítica (una capa) y la secuencia del gesto, con la regla de cero errores (100 % en el ítem crítico) y telemetría exportable xAPI / SCORM. Puntuación de 0 a 100, con penalización por cada toque de la Capa 2; reintentos ilimitados, cada intento registrado.</span></p>
+        <p><span class="lang-en"><b>Honest framing.</b> The simulator measures decision and sequence (Level 2). The real fine-motor skill is verified in supervised practice (Level 3).</span><span class="lang-es"><b>Encuadre honesto.</b> El simulador mide decisión y secuencia (Nivel 2). La habilidad motora fina real se verifica en la práctica supervisada (Nivel 3).</span></p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="deliverables">
+  <div class="wrap">
+    <p class="over"><span class="lang-en">Deliverables</span><span class="lang-es">Entregables</span></p>
+    <h2 class="serif"><span class="lang-en">The design process, documented end to end.</span><span class="lang-es">El proceso de diseño, documentado de principio a fin.</span></h2>
+    <p class="lead">
+      <span class="lang-en">A well-documented design process where every component fits together: the live course and simulator, and the four design-stage documents behind them.</span>
+      <span class="lang-es">Un proceso de diseño bien documentado donde cada componente encaja: el curso y el simulador en vivo, y los cuatro documentos de la fase de diseño que los sostienen.</span>
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th><span class="lang-en">Deliverable</span><span class="lang-es">Entregable</span></th>
+          <th><span class="lang-en">What it shows</span><span class="lang-es">Qué muestra</span></th>
+          <th><span class="lang-en">Open</span><span class="lang-es">Abrir</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="fmt"><span class="lang-en">All deliverables hub (Canva)</span><span class="lang-es">Hub de entregables (Canva)</span></td><td><span class="lang-en">One page linking the full design package</span><span class="lang-es">Una página que enlaza el paquete de diseño completo</span></td><td><a class="dl" href="https://profeanaeslava.my.canva.site/deliverables-en" target="_blank" rel="noopener"><span class="lang-en">Open (new tab)</span><span class="lang-es">Abrir (nueva pestaña)</span></a></td></tr>
+          <tr><td class="fmt"><span class="lang-en">Full project package (Google Drive)</span><span class="lang-es">Paquete completo del proyecto (Google Drive)</span></td><td><span class="lang-en">Source files, SCORM 1.2 packages, and role folders (designer, video, simulator, trainer)</span><span class="lang-es">Archivos fuente, paquetes SCORM 1.2 y carpetas por rol (diseño, vídeo, simulador, formador)</span></td><td><a class="dl" href="https://drive.google.com/drive/folders/1m0W0p2u6QntxSiLe5Ud2DizOwgOBzA9t" target="_blank" rel="noopener"><span class="lang-en">Open (new tab)</span><span class="lang-es">Abrir (nueva pestaña)</span></a></td></tr>
+          <tr><td class="fmt"><span class="lang-en">Course (Rise)</span><span class="lang-es">Curso (Rise)</span></td><td><span class="lang-en">The live e-learning, mobile-responsive, English (Europe)</span><span class="lang-es">El e-learning en vivo, adaptable a móvil, inglés (Europa)</span></td><td><a class="dl" href="https://share.eu.articulate.com/nvsOXnBetmSKEs9okQokP" target="_blank" rel="noopener"><span class="lang-en">Open (new tab)</span><span class="lang-es">Abrir (nueva pestaña)</span></a></td></tr>
+          <tr><td class="fmt"><span class="lang-en">Course (Rise), Spanish</span><span class="lang-es">Curso (Rise), español</span></td><td><span class="lang-en">The same course, Spanish (Europe)</span><span class="lang-es">El mismo curso, español (Europa)</span></td><td><a class="dl" href="https://share.eu.articulate.com/Akpe-Hov0QE7AIMPuhz4M" target="_blank" rel="noopener"><span class="lang-en">Open (new tab)</span><span class="lang-es">Abrir (nueva pestaña)</span></a></td></tr>
+          <tr><td class="fmt"><span class="lang-en">3D simulator</span><span class="lang-es">Simulador 3D</span></td><td><span class="lang-en">Live WebGL simulator for Step 5, with xAPI/SCORM telemetry</span><span class="lang-es">Simulador WebGL en vivo para el Paso 5, con telemetría xAPI/SCORM</span></td><td><a class="dl" href="https://profeanaeslavaedtech.github.io/portofolio/sop-100ax-paso5/" target="_blank" rel="noopener"><span class="lang-en">Open (new tab)</span><span class="lang-es">Abrir (nueva pestaña)</span></a></td></tr>
+          <tr><td class="fmt"><span class="lang-en">Instructional design script</span><span class="lang-es">Guion de diseño instruccional</span></td><td><span class="lang-en">Content, sequence and where reinforcement and feedback apply</span><span class="lang-es">Contenido, secuencia y dónde se aplican refuerzo y feedback</span></td><td><a class="dl" href="https://profeanaeslava.my.canva.site/design-script-esen" target="_blank" rel="noopener"><span class="lang-en">Open (new tab)</span><span class="lang-es">Abrir (nueva pestaña)</span></a></td></tr>
+          <tr><td class="fmt"><span class="lang-en">Storyboard</span><span class="lang-es">Storyboard</span></td><td><span class="lang-en">Screen-by-screen media, interactions, feedback and xAPI tracking</span><span class="lang-es">Medios por pantalla, interacciones, feedback y seguimiento xAPI</span></td><td><a class="dl" href="https://profeanaeslava.my.canva.site/storyboard-sp-en" target="_blank" rel="noopener"><span class="lang-en">Open (new tab)</span><span class="lang-es">Abrir (nueva pestaña)</span></a></td></tr>
+          <tr><td class="fmt"><span class="lang-en">Video guide + UX/UI</span><span class="lang-es">Guía de vídeo + UX/UI</span></td><td><span class="lang-en">Text, narration, visuals, and accessibility standards (WCAG 2.2 AA)</span><span class="lang-es">Texto, narración, visuales y estándares de accesibilidad (WCAG 2.2 AA)</span></td><td><a class="dl" href="https://profeanaeslava.my.canva.site/sop-100-ax-script-video-guide" target="_blank" rel="noopener"><span class="lang-en">Open (new tab)</span><span class="lang-es">Abrir (nueva pestaña)</span></a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note"><span class="lang-en"><b>Access model:</b> the Articulate Rise license is split into EU and US divisions, so I planned dual versions for both teams with identical content. The European preview links are shown here; a SCORM package is imported into the US LMS.</span><span class="lang-es"><b>Modelo de acceso:</b> la licencia de Articulate Rise se divide en EU y EE. UU., así que planifiqué versiones dobles para ambos equipos con contenido idéntico. Aquí se muestran los enlaces de vista previa de Europa; un paquete SCORM se importa en el LMS de EE. UU.</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="over"><span class="lang-en">AI and transparency</span><span class="lang-es">IA y transparencia</span></p>
+    <h2 class="serif"><span class="lang-en">AI drafted the assets. I owned the verification.</span><span class="lang-es">La IA redactó los recursos. Yo asumí la verificación.</span></h2>
+    <p class="lead">
+      <span class="lang-en">Generative AI accelerated the build; I verified every element for pedagogical and technical accuracy against SOP-100-AX (Revision C). No unsupported figure or detail reaches a learner.</span>
+      <span class="lang-es">La IA generativa aceleró la construcción; yo verifiqué cada elemento por su exactitud pedagógica y técnica contra el SOP-100-AX (Revisión C). Ningún dato sin respaldo llega a un aprendiz.</span>
+    </p>
+    <div class="method">
+      <div class="m"><span class="tag">AI</span><h4><span class="lang-en">Tools used</span><span class="lang-es">Herramientas usadas</span></h4><p><span class="lang-en">AI avatar and synthetic voice for the intro video; a co-pilot to draft the trainer slides; code assistance to build the instructional videos and the simulator; design assistance for the palette and UX/UI; a grammar tool for language level and localisation.</span><span class="lang-es">Avatar con IA y voz sintética para el vídeo de introducción; un copiloto para redactar las diapositivas del formador; asistencia de código para construir los vídeos instruccionales y el simulador; asistencia de diseño para la paleta y la UX/UI; una herramienta gramatical para el nivel de lengua y la localización.</span></p></div>
+      <div class="m"><span class="tag"><span class="lang-en">Verification</span><span class="lang-es">Verificación</span></span><h4><span class="lang-en">What I owned</span><span class="lang-es">Lo que asumí</span></h4><p><span class="lang-en">I verified WCAG 2.2 AA, applied clear language, unified the glossary and corrected image labels, and checked every visual against the SOP. I can explain and justify every analysis, design and development decision.</span><span class="lang-es">Verifiqué la WCAG 2.2 AA, apliqué lenguaje claro, unifiqué el glosario y corregí las etiquetas de imagen, y comprobé cada visual contra el SOP. Puedo explicar y justificar cada decisión de análisis, diseño y desarrollo.</span></p></div>
+    </div>
+    <p class="note"><span class="lang-en"><b>Acronyms:</b> SOP (Standard Operating Procedure) · SME (Subject Matter Expert) · TWI (Training Within Industry) · ADDIE (Analysis, Design, Development, Implementation, Evaluation) · DIF (Difficulty, Importance, Frequency) · xAPI (Experience API) · WCAG (Web Content Accessibility Guidelines) · Art. 50 (EU AI Act, AI-content disclosure).</span><span class="lang-es"><b>Siglas:</b> SOP (procedimiento operativo estándar) · SME (experto en la materia) · TWI (formación dentro de la industria) · ADDIE (análisis, diseño, desarrollo, implementación, evaluación) · DIF (dificultad, importancia, frecuencia) · xAPI (Experience API) · WCAG (pautas de accesibilidad para el contenido web) · art. 50 (Reglamento de IA de la UE, divulgación de contenido con IA).</span></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Chemical Spill Response SOP</b> — <span class="lang-en">compliance training case study by Ana Eslava-Graterol.</span><span class="lang-es">caso de formación en cumplimiento de Ana Eslava-Graterol.</span></p>
+    <p><b><span class="lang-en">Transparency note (EU AI Act, Art. 50):</span><span class="lang-es">Nota de transparencia (Reglamento de IA de la UE, art. 50):</span></b>
+      <span class="lang-en">developed with the assistance of generative
+      AI; reviewed, edited and approved under the editorial responsibility of Ana Eslava-Graterol,
+      instructional designer registered as a self-employed professional in Spain.</span>
+      <span class="lang-es">desarrollado con la asistencia de IA generativa; revisado, editado y aprobado bajo
+      la responsabilidad editorial de Ana Eslava-Graterol, diseñadora instruccional dada de alta
+      como profesional autónoma en España.</span></p>
+    <p>© 2026 Ana Eslava-Graterol. <span class="lang-en">All rights reserved.</span><span class="lang-es">Todos los derechos reservados.</span> · <a href="https://profeanaeslavaedtech.github.io/portofolio/"><span class="lang-en">Back to portfolio</span><span class="lang-es">Volver al portafolio</span></a></p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var root=document.documentElement,
+        themeBtn=document.getElementById('themeBtn'),
+        langBtn=document.getElementById('langBtn');
+    var themeLabels={en:{dark:'Dark mode',light:'Light mode'},es:{dark:'Modo oscuro',light:'Modo claro'}};
+
+    function curLang(){return root.getAttribute('data-lang')==='es'?'es':'en';}
+    function curTheme(){return root.getAttribute('data-theme')==='dark'?'dark':'light';}
+    function renderTheme(){
+      var t=curTheme(), l=curLang();
+      // button offers the *other* theme
+      themeBtn.textContent = t==='dark' ? themeLabels[l].light : themeLabels[l].dark;
+    }
+
+    // theme
+    function applyTheme(t){ root.setAttribute('data-theme',t); renderTheme(); }
+    var savedT; try{savedT=localStorage.getItem('oi-theme');}catch(e){}
+    if(savedT){applyTheme(savedT);}
+    else{var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;applyTheme(dark?'dark':'light');}
+    themeBtn.addEventListener('click',function(){
+      var next=curTheme()==='dark'?'light':'dark';
+      applyTheme(next); try{localStorage.setItem('oi-theme',next);}catch(e){}
+    });
+
+    // language
+    function applyLang(l){ root.setAttribute('data-lang',l); root.setAttribute('lang',l); renderTheme(); }
+    var savedL; try{savedL=localStorage.getItem('oi-lang');}catch(e){}
+    if(savedL==='es'||savedL==='en'){applyLang(savedL);}else{applyLang('en');}
+    langBtn.addEventListener('click',function(){
+      var next=curLang()==='es'?'en':'es';
+      applyLang(next); try{localStorage.setItem('oi-lang',next);}catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>
