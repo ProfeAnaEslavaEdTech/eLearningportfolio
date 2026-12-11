@@ -104,6 +104,19 @@
   .cycle{margin:30px 0 6px;border:1px solid var(--line);border-radius:16px;background:#F7F8FC;padding:14px}
   .cycle svg{width:100%;height:auto;display:block;border-radius:10px}
   .cycle figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:#5B5F77;text-align:center}
+  /* contact */
+  .cta{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:34px 28px;text-align:center;margin-top:10px}
+  .cta h2{margin-bottom:10px}
+  .cta .lead{margin:0 auto 24px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:9px;font-weight:600;
+    font-size:16px;text-decoration:none;padding:14px 24px;border-radius:999px;border:1.5px solid transparent}
+  .btn-primary{background:var(--gold);color:#1C1E2E;font-weight:700}
+  .btn-primary:hover{filter:brightness(1.05)}
+  .btn-primary .cue{color:#1C1E2E;font-weight:500;opacity:.82}
+  .btn-secondary{background:transparent;color:var(--primary);border-color:var(--line)}
+  .btn-secondary:hover{border-color:var(--primary)}
+  .btn-primary:focus-visible,.btn-secondary:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -328,6 +341,20 @@
         <b><span class="lang-es">Portafolio</span><span class="lang-en">Portfolio hub</span></b>
         <span class="d"><span class="lang-es">El resto del trabajo de diseño instruccional.</span><span class="lang-en">The rest of the instructional-design work.</span></span>
         <span class="cue"><span class="lang-es">(abre en pestaña nueva) ↗</span><span class="lang-en">(opens in a new tab) ↗</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2><span class="lang-es">Seguir en contacto</span><span class="lang-en">Keep in touch</span></h2>
+    <p class="lead"><span class="lang-es">Para conversar sobre este trabajo o sobre el puesto, estos son los canales directos.</span><span class="lang-en">To talk about this work or the role, here are the direct channels.</span></p>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://www.linkedin.com/in/anaeslava" target="_blank" rel="noopener">
+        <span class="lang-es">Escribir por LinkedIn</span><span class="lang-en">Message on LinkedIn</span>
+        <span class="cue"><span class="lang-es">(abre en pestaña nueva) ↗</span><span class="lang-en">(opens in a new tab) ↗</span></span>
+      </a>
+      <a class="btn-secondary" href="mailto:profeanaeslava@gmail.com">
+        <span class="lang-es">Enviar un correo</span><span class="lang-en">Send an email</span>
       </a>
     </div>
   </section>
