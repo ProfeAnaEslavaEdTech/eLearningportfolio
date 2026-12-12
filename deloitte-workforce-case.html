@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Eslava-Graterol — AI Upskilling Workforce Case</title>
+<meta name="description" content="Demonstration workforce case: AI upskilling for a fictional 140-person IT services team. Job architecture, capability map, skills-gap heatmap and workforce recommendations. Synthetic data. Bilingual EN/ES, WCAG 2.1 AA, Ocean Ink.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+  :root{
+    --ink:#1C1E2E; --muted:#5B5F77; --line:#E6E8F2; --canvas:#F6F7FA; --surface:#fff; --dot:#E6E8F0;
+    --primary:#3B5BD6; --deep:#22307C; --on-primary:#FFFFFF;
+    --g0:#E2EFE3; --g1:#FBEEBE; --g2:#FBE0CB; --g3:#FBD3D3; --wa:#1a8a4e;
+  }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --ink:#EEF0F8; --muted:#A6ADC8; --line:#2A2D44; --canvas:#0F1120; --surface:#171A2B; --dot:#23263d;
+    --primary:#9DB2FF; --deep:#B9C8F6; --on-primary:#131A44;
+    --g0:#17301f; --g1:#3a3414; --g2:#3a2a18; --g3:#3a2020; color-scheme:dark;}}
+  :root[data-theme="dark"]{
+    --ink:#EEF0F8; --muted:#A6ADC8; --line:#2A2D44; --canvas:#0F1120; --surface:#171A2B; --dot:#23263d;
+    --primary:#9DB2FF; --deep:#B9C8F6; --on-primary:#131A44;
+    --g0:#17301f; --g1:#3a3414; --g2:#3a2a18; --g3:#3a2020; color-scheme:dark;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--canvas);
+    background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:20px 20px;line-height:1.55;}
+  .wrap{max-width:920px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));}
+  :root[data-lang="en"] .lang-es{display:none}:root[data-lang="es"] .lang-en{display:none}
+  a{color:var(--primary)}
+  :focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  .ctrls{display:flex;gap:8px;justify-content:flex-end;margin:12px 0 6px}
+  .pill{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 15px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .pill:hover{color:var(--primary);border-color:var(--primary)}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;text-decoration:none;color:var(--primary);margin:0 0 14px}
+  h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(23px,3.6vw,32px);color:var(--deep);margin:0 0 4px;letter-spacing:-.01em}
+  .sub{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-radius:999px;padding:4px 11px;margin:6px 0 0}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+  h2{font-family:'Fraunces',serif;font-weight:700;font-size:18px;color:var(--deep);margin:0 0 12px}
+  h3{font-size:13.5px;margin:14px 0 4px;color:var(--ink)}
+  p{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:680px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center;background:var(--canvas)}
+  .kpi b{display:block;font-family:'Fraunces',serif;font-size:24px;color:var(--deep);line-height:1}
+  .kpi span{font-size:11px;color:var(--muted);display:block;margin-top:6px}
+  ol.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  @media(max-width:680px){ol.steps{grid-template-columns:1fr 1fr}}
+  ol.steps li{border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--canvas)}
+  ol.steps .st{font-size:10px;font-weight:700;color:var(--primary);letter-spacing:.04em;text-transform:uppercase}
+  ol.steps .sl{font-weight:700;font-size:13px;color:var(--ink);margin:3px 0 4px}
+  ol.steps .sd{font-size:11px;color:var(--muted);line-height:1.4}
+  .cluster{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:10px 0;background:var(--canvas)}
+  .cluster h3{margin:0 0 2px;color:var(--deep)}
+  .cluster .who{font-size:11px;color:var(--muted);margin:0 0 8px}
+  .cap{font-size:12.5px;margin:7px 0}
+  .cap b{color:var(--ink)}
+  .caplab{display:inline-block;min-width:26px;font-weight:700;color:var(--primary)}
+  .tblwrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:12px;min-width:620px}
+  caption{font-size:11.5px;color:var(--muted);text-align:left;margin-bottom:8px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+  th{background:var(--canvas);color:var(--ink);font-weight:700}
+  td.role{text-align:left;font-weight:600;color:var(--ink);white-space:nowrap}
+  td.avg{font-weight:700}
+  tr.wt td{background:color-mix(in srgb,var(--primary) 8%,var(--surface));font-weight:700}
+  .gap0{background:var(--g0)} .gap1{background:var(--g1)} .gap2{background:var(--g2)} .gap3{background:var(--g3)}
+  .legend{font-size:11px;color:var(--muted);margin-top:8px}
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:680px){.actions{grid-template-columns:1fr 1fr}}
+  .act{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--canvas)}
+  .act .v{font-family:'Fraunces',serif;font-size:22px;color:var(--deep)}
+  .act .t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--primary);margin-top:2px}
+  .act .d{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4}
+  .stage{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:9px 0;background:var(--canvas)}
+  .stage b{color:var(--ink)} .stage .meta{font-size:11px;color:var(--muted);margin-top:3px}
+  ul.k{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)}
+  ul.k li{margin:5px 0}
+  .note{font-size:11px;color:var(--muted);border-top:1px solid var(--line);margin-top:22px;padding-top:16px;line-height:1.6}
+  .note b{color:var(--ink)}
+  .soon{font-size:11px;color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctrls">
+    <button class="pill" id="langBtn" aria-label="Cambiar idioma / Switch language"><span class="lang-en">ES</span><span class="lang-es">EN</span></button>
+    <button class="pill" id="themeBtn" aria-label="Toggle colour theme">Dark</button>
+  </div>
+  <a class="back" href="portfolio-deloitte-consultant.html"><span aria-hidden="true">←</span> <span class="lang-en">Back to the Deloitte portfolio</span><span class="lang-es">Volver al portafolio de Deloitte</span></a>
+
+  <h1><span class="lang-en">AI Upskilling — Workforce Case</span><span class="lang-es">Caso de AI Upskilling — Workforce</span></h1>
+  <p class="sub"><span class="lang-en">Halden Digital Services (fictional IT services client) · 140 staff · from skills gap to workforce actions.</span><span class="lang-es">Halden Digital Services (cliente ficticio de servicios IT) · 140 personas · del gap de skills a las acciones de workforce.</span></p>
+  <span class="tag"><span class="lang-en">Demonstration case · synthetic data · the method is mine</span><span class="lang-es">Caso demostrativo · datos sintéticos · el método es mío</span></span>
+
+  <section>
+    <h2><span class="lang-en">Headline finding</span><span class="lang-es">Hallazgo principal</span></h2>
+    <p><span class="lang-en"><b>Verification, not tool use, is the biggest AI skills gap.</b> The largest gaps are output verification, using AI in the role workflow, and data privacy. Responsible AI is next.</span><span class="lang-es"><b>La mayor brecha de IA es la verificación, no el uso de herramientas.</b> Las mayores brechas son la verificación de resultados, el uso de IA en el flujo del rol y la privacidad de datos. Le sigue la IA responsable.</span></p>
+    <div class="kpis">
+      <div class="kpi"><b>140</b><span><span class="lang-en">staff in the delivery job family</span><span class="lang-es">personas en la familia de entrega</span></span></div>
+      <div class="kpi"><b>56%</b><span><span class="lang-en">in tasks generative AI can assist</span><span class="lang-es">en tareas donde la IA generativa puede ayudar</span></span></div>
+      <div class="kpi"><b>1.37</b><span><span class="lang-en">levels: weighted gap in output verification (largest)</span><span class="lang-es">niveles: brecha ponderada en verificación (la mayor)</span></span></div>
+      <div class="kpi"><b>8.6 h</b><span><span class="lang-en">avg. training per person in the plan</span><span class="lang-es">formación media por persona en el plan</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="lang-en">From interviews to recommendations — five steps</span><span class="lang-es">De las entrevistas a las recomendaciones — cinco pasos</span></h2>
+    <ol class="steps">
+      <li><span class="st">1 · <span class="lang-en">Discover</span><span class="lang-es">Descubrir</span></span><div class="sl"><span class="lang-en">Discover</span><span class="lang-es">Descubrir</span></div><div class="sd"><span class="lang-en">8 stakeholder interviews + scoping workshop with team leads.</span><span class="lang-es">8 entrevistas + taller de alcance con team leads.</span></div></li>
+      <li><span class="st">2 · <span class="lang-en">Structure</span><span class="lang-es">Estructurar</span></span><div class="sl"><span class="lang-en">Structure</span><span class="lang-es">Estructurar</span></div><div class="sd"><span class="lang-en">Job architecture: 6 roles, levels L1–L4, headcount.</span><span class="lang-es">Job architecture: 6 roles, niveles L1–L4, plantilla.</span></div></li>
+      <li><span class="st">3 · <span class="lang-en">Define</span><span class="lang-es">Definir</span></span><div class="sl"><span class="lang-en">Define</span><span class="lang-es">Definir</span></div><div class="sd"><span class="lang-en">Capability map: 8 AI skills, proficiency levels 1–4.</span><span class="lang-es">Capability map: 8 skills de IA, niveles 1–4.</span></div></li>
+      <li><span class="st">4 · <span class="lang-en">Assess</span><span class="lang-es">Evaluar</span></span><div class="sl"><span class="lang-en">Assess</span><span class="lang-es">Evaluar</span></div><div class="sd"><span class="lang-en">Self-assessment of 140 staff, manager-checked on 24.</span><span class="lang-es">Autoevaluación de 140, verificada por managers en 24.</span></div></li>
+      <li><span class="st">5 · <span class="lang-en">Recommend</span><span class="lang-es">Recomendar</span></span><div class="sl"><span class="lang-en">Recommend</span><span class="lang-es">Recomendar</span></div><div class="sd"><span class="lang-en">Gap heatmap, workforce actions and a learning journey.</span><span class="lang-es">Heatmap, acciones de workforce y learning journey.</span></div></li>
+    </ol>
+    <p style="margin-top:12px"><span class="lang-en"><b>Deliverables:</b> an Excel skills-gap workbook (8 tabs, live formulas) and a recommendations deck.</span><span class="lang-es"><b>Entregables:</b> un workbook de skills-gap en Excel (8 pestañas, fórmulas en vivo) y un deck de recomendaciones.</span></p>
+  </section>
+
+  <section>
+    <h2><span class="lang-en">Capability map — 8 AI capabilities in 3 clusters</span><span class="lang-es">Capability map — 8 capacidades de IA en 3 clústeres</span></h2>
+    <div class="cluster">
+      <h3><span class="lang-en">Foundations</span><span class="lang-es">Fundamentos</span></h3>
+      <p class="who"><span class="lang-en">Everyone</span><span class="lang-es">Todas las personas</span></p>
+      <p class="cap"><span class="caplab">A1</span> <b><span class="lang-en">AI concepts and limits</span><span class="lang-es">Conceptos y límites de la IA</span></b> — <span class="lang-en">explains what generative AI does well and where it fails (errors, bias, made-up facts).</span><span class="lang-es">explica qué hace bien la IA generativa y dónde falla (errores, sesgos, datos inventados).</span></p>
+      <p class="cap"><span class="caplab">A2</span> <b><span class="lang-en">Data privacy and security</span><span class="lang-es">Privacidad y seguridad de datos</span></b> — <span class="lang-en">keeps client and personal data out of unapproved AI tools and follows the data rules.</span><span class="lang-es">mantiene los datos de cliente y personales fuera de herramientas no aprobadas y sigue las reglas.</span></p>
+      <p class="cap"><span class="caplab">A3</span> <b><span class="lang-en">Responsible AI and EU AI Act</span><span class="lang-es">IA responsable y Ley de IA de la UE</span></b> — <span class="lang-en">applies the AI policy, discloses AI use, and knows the AI-literacy duty (Art. 4 EU AI Act).</span><span class="lang-es">aplica la política de IA, declara su uso y conoce el deber de alfabetización en IA (art. 4).</span></p>
+    </div>
+    <div class="cluster">
+      <h3><span class="lang-en">Applied</span><span class="lang-es">Aplicadas</span></h3>
+      <p class="who"><span class="lang-en">By role</span><span class="lang-es">Por rol</span></p>
+      <p class="cap"><span class="caplab">B1</span> <b><span class="lang-en">Prompt and task design</span><span class="lang-es">Diseño de prompts y tareas</span></b> — <span class="lang-en">breaks a task into steps, writes clear instructions with context and examples, reuses good prompts.</span><span class="lang-es">divide la tarea en pasos, escribe instrucciones claras con contexto y ejemplos, y reutiliza buenos prompts.</span></p>
+      <p class="cap"><span class="caplab">B2</span> <b><span class="lang-en">Output verification</span><span class="lang-es">Verificación de resultados</span></b> — <span class="lang-en">checks AI output against sources, tests and standards before it reaches a client.</span><span class="lang-es">verifica la salida de IA contra fuentes, pruebas y estándares antes de llegar al cliente.</span></p>
+      <p class="cap"><span class="caplab">B3</span> <b><span class="lang-en">AI in the role workflow</span><span class="lang-es">IA en el flujo del rol</span></b> — <span class="lang-en">uses AI in the real tasks of the role (code, tests, requirements, tickets, reports).</span><span class="lang-es">usa IA en las tareas reales del rol (código, pruebas, requisitos, tickets, informes).</span></p>
+    </div>
+    <div class="cluster">
+      <h3><span class="lang-en">Leading</span><span class="lang-es">Liderazgo</span></h3>
+      <p class="who"><span class="lang-en">Leads and coaches</span><span class="lang-es">Lidera y acompaña</span></p>
+      <p class="cap"><span class="caplab">C1</span> <b><span class="lang-en">Human-in-the-loop decisions</span><span class="lang-es">Decisiones con humano en el bucle</span></b> — <span class="lang-en">decides what AI may draft and what a person must decide, and documents it.</span><span class="lang-es">decide qué puede redactar la IA y qué debe decidir una persona, y lo documenta.</span></p>
+      <p class="cap"><span class="caplab">C2</span> <b><span class="lang-en">Change and adoption</span><span class="lang-es">Cambio y adopción</span></b> — <span class="lang-en">coaches others, shares practices and removes blockers to safe use.</span><span class="lang-es">acompaña a otros, comparte prácticas y elimina barreras al uso seguro.</span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="lang-en">Gap heatmap — required minus current level, by role</span><span class="lang-es">Heatmap de brechas — nivel requerido menos actual, por rol</span></h2>
+    <div class="tblwrap">
+      <table>
+        <caption><span class="lang-en">Headcount in brackets. Higher = bigger gap. A1 Concepts · A2 Data privacy · A3 Responsible AI · B1 Prompt design · B2 Verification · B3 Role workflow · C1 Human-in-the-loop · C2 Change &amp; adoption.</span><span class="lang-es">Plantilla entre paréntesis. Más alto = mayor brecha. A1 Conceptos · A2 Privacidad · A3 IA responsable · B1 Prompts · B2 Verificación · B3 Flujo del rol · C1 Humano en el bucle · C2 Cambio y adopción.</span></caption>
+        <thead>
+          <tr><th scope="col"><span class="lang-en">Role</span><span class="lang-es">Rol</span></th><th>A1</th><th>A2</th><th>A3</th><th>B1</th><th>B2</th><th>B3</th><th>C1</th><th>C2</th><th><span class="lang-en">Avg</span><span class="lang-es">Media</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="role">Software Engineer (48)</td><td class="gap0">0.0</td><td class="gap2">1.2</td><td class="gap1">0.7</td><td class="gap1">0.8</td><td class="gap2">1.1</td><td class="gap2">1.0</td><td class="gap1">0.6</td><td class="gap0">0.0</td><td class="avg">0.68</td></tr>
+          <tr><td class="role">QA / Test Analyst (22)</td><td class="gap1">0.4</td><td class="gap2">1.1</td><td class="gap1">0.8</td><td class="gap3">1.3</td><td class="gap3">1.9</td><td class="gap3">1.4</td><td class="gap1">0.7</td><td class="gap0">0.0</td><td class="avg">0.95</td></tr>
+          <tr><td class="role">Business Analyst (16)</td><td class="gap0">0.2</td><td class="gap2">1.0</td><td class="gap3">1.6</td><td class="gap2">1.0</td><td class="gap3">1.3</td><td class="gap2">1.2</td><td class="gap1">0.6</td><td class="gap1">0.7</td><td class="avg">0.95</td></tr>
+          <tr><td class="role">Service Desk Analyst (30)</td><td class="gap2">1.0</td><td class="gap3">1.4</td><td class="gap2">1.0</td><td class="gap3">1.9</td><td class="gap3">1.8</td><td class="gap3">2.0</td><td class="gap0">0.0</td><td class="gap0">0.0</td><td class="avg">1.14</td></tr>
+          <tr><td class="role">Project Manager (12)</td><td class="gap1">0.5</td><td class="gap2">1.2</td><td class="gap3">1.5</td><td class="gap1">0.6</td><td class="gap1">0.7</td><td class="gap1">0.7</td><td class="gap3">1.4</td><td class="gap3">1.3</td><td class="avg">0.99</td></tr>
+          <tr><td class="role">Team Lead (12)</td><td class="gap2">1.0</td><td class="gap1">0.9</td><td class="gap3">1.4</td><td class="gap2">1.0</td><td class="gap2">1.2</td><td class="gap2">1.1</td><td class="gap3">1.3</td><td class="gap3">1.2</td><td class="avg">1.14</td></tr>
+          <tr class="wt"><td class="role"><span class="lang-en">Weighted by headcount</span><span class="lang-es">Ponderado por plantilla</span></td><td>0.43</td><td>1.18</td><td>1.01</td><td>1.14</td><td>1.37</td><td>1.28</td><td>0.62</td><td>0.29</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend"><span class="lang-en">Read it this way: Service Desk needs the most in applied skills (B1–B3). Team Leads and Project Managers need the leading skills (C1, C2).</span><span class="lang-es">Cómo leerlo: Service Desk necesita más en skills aplicadas (B1–B3). Team Leads y Project Managers necesitan las de liderazgo (C1, C2).</span></p>
+  </section>
+
+  <section>
+    <h2><span class="lang-en">Workforce actions — reskill, move, upskill, hire</span><span class="lang-es">Acciones de workforce — reskill, mover, upskill, contratar</span></h2>
+    <div class="actions">
+      <div class="act"><div class="v">30</div><div class="t"><span class="lang-en">Reskill</span><span class="lang-es">Reskill</span></div><div class="d"><span class="lang-en">Service Desk Analysts: from first-line answers to AI-assisted triage and safe escalation.</span><span class="lang-es">Service Desk: de respuestas de primera línea a triaje asistido por IA y escalado seguro.</span></div></div>
+      <div class="act"><div class="v">4</div><div class="t"><span class="lang-en">Move</span><span class="lang-es">Mover</span></div><div class="d"><span class="lang-en">Service Desk → QA. Strong verifiers become AI output reviewers. Mobility before hiring.</span><span class="lang-es">Service Desk → QA. Buenos verificadores pasan a revisar salidas de IA. Movilidad antes que contratar.</span></div></div>
+      <div class="act"><div class="v">98</div><div class="t"><span class="lang-en">Upskill</span><span class="lang-es">Upskill</span></div><div class="d"><span class="lang-en">Engineers, QA, BAs, PMs: targeted modules on each role's top 2–3 gaps. Short, practice-based.</span><span class="lang-es">Ingeniería, QA, BA, PM: módulos sobre las 2–3 mayores brechas de cada rol. Cortos y prácticos.</span></div></div>
+      <div class="act"><div class="v">1 + 14</div><div class="t"><span class="lang-en">Hire + build</span><span class="lang-es">Contratar + formar</span></div><div class="d"><span class="lang-en">Hire 1 AI enablement lead, who trains 14 champions (1 per 10 staff).</span><span class="lang-es">Contratar 1 lead de habilitación de IA, que forma a 14 champions (1 por cada 10 personas).</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="lang-en">A four-stage learning journey, linked to the gaps</span><span class="lang-es">Una learning journey de cuatro etapas, ligada a las brechas</span></h2>
+    <div class="stage"><b><span class="lang-en">Stage 1 · Foundations</span><span class="lang-es">Etapa 1 · Fundamentos</span></b> — <span class="lang-en">closes A1 · A2 · A3</span><span class="lang-es">cierra A1 · A2 · A3</span><div class="meta"><span class="lang-en">Self-paced microlearning, 3 modules, mastery check · Articulate Rise + SCORM/xAPI · 1.5 h × 140.</span><span class="lang-es">Microlearning autoguiado, 3 módulos, control de dominio · Articulate Rise + SCORM/xAPI · 1,5 h × 140.</span></div></div>
+    <div class="stage"><b><span class="lang-en">Stage 2 · Role practice</span><span class="lang-es">Etapa 2 · Práctica por rol</span></b> — <span class="lang-en">closes B1 · B2 · B3</span><span class="lang-es">cierra B1 · B2 · B3</span><div class="meta"><span class="lang-en">Scenario-based practice on real tasks · Articulate Storyline + governed AI practice partner · 2.25 h × 140.</span><span class="lang-es">Práctica basada en escenarios sobre tareas reales · Articulate Storyline + compañero de práctica con IA gobernada · 2,25 h × 140.</span></div></div>
+    <div class="stage"><b><span class="lang-en">Stage 3 · Workflow sprint</span><span class="lang-es">Etapa 3 · Sprint en el flujo</span></b> — <span class="lang-en">closes B2 · B3 · C1</span><span class="lang-es">cierra B2 · B3 · C1</span><div class="meta"><span class="lang-en">Two weeks on the job with job aid, prompt library and manager sign-off · 4 h × 140.</span><span class="lang-es">Dos semanas en el puesto con job aid, biblioteca de prompts y visto bueno del manager · 4 h × 140.</span></div></div>
+    <div class="stage"><b><span class="lang-en">Stage 4 · AI champions</span><span class="lang-es">Etapa 4 · Champions de IA</span></b> — <span class="lang-en">closes C1 · C2</span><span class="lang-es">cierra C1 · C2</span><div class="meta"><span class="lang-en">Virtual instructor-led cohort, 4 sessions × 2 h · Microsoft Teams (vILT) · 8 h × 14.</span><span class="lang-es">Cohorte en vivo online, 4 sesiones × 2 h · Microsoft Teams (vILT) · 8 h × 14.</span></div></div>
+  </section>
+
+  <section>
+    <h2><span class="lang-en">How we will know it worked — Kirkpatrick L1–L4</span><span class="lang-es">Cómo sabremos que funcionó — Kirkpatrick L1–L4</span></h2>
+    <ul class="k">
+      <li><b>L1 · <span class="lang-en">Reaction</span><span class="lang-es">Reacción</span></b> — <span class="lang-en">80% rate the practice useful for their work (survey after stage 2).</span><span class="lang-es">80% valora la práctica como útil para su trabajo (encuesta tras la etapa 2).</span></li>
+      <li><b>L2 · <span class="lang-en">Learning</span><span class="lang-es">Aprendizaje</span></b> — <span class="lang-en">100% on critical data items (zero-error gate); 85% pass the verification scenario (xAPI from Rise &amp; Storyline).</span><span class="lang-es">100% en ítems críticos de datos (umbral de cero errores); 85% supera el escenario de verificación (xAPI).</span></li>
+      <li><b>L3 · <span class="lang-en">Behaviour</span><span class="lang-es">Conducta</span></b> — <span class="lang-en">75% signed off by their manager on the workflow checklist at day 60.</span><span class="lang-es">75% con visto bueno del manager en la checklist del flujo al día 60.</span></li>
+      <li><b>L4 · <span class="lang-en">Results</span><span class="lang-es">Resultados</span></b> — <span class="lang-en">less rework on AI-assisted work; zero AI data incidents (quality data &amp; incident log, quarterly).</span><span class="lang-es">menos retrabajo en trabajo asistido por IA; cero incidentes de datos con IA (datos de calidad y registro, trimestral).</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="lang-en">90-day roadmap</span><span class="lang-es">Hoja de ruta de 90 días</span></h2>
+    <p><span class="lang-en">Diagnose (done) → build stages 1–2 → pilot with 1 team → roll out stages 1–3 → champions cohort → hire enablement lead → measure and adjust. Milestones: pilot review in week 7 · day-60 manager sign-off · day-90 re-assessment.</span><span class="lang-es">Diagnóstico (hecho) → construir etapas 1–2 → piloto con 1 equipo → despliegue etapas 1–3 → cohorte de champions → contratar lead de habilitación → medir y ajustar. Hitos: revisión del piloto en la semana 7 · visto bueno del manager al día 60 · reevaluación al día 90.</span></p>
+  </section>
+
+  <p class="note"><b><span class="lang-en">AI transparency &amp; fluency.</span><span class="lang-es">Transparencia y fluidez en IA.</span></b> <span class="lang-en">This demonstration case uses synthetic data; the client is fictional. It was prepared with the assistance of generative AI and reviewed, edited and approved by Ana Eslava-Graterol, who holds full editorial responsibility (EU AI Act, Reg. (EU) 2024/1689, Art. 50).</span><span class="lang-es">Este caso demostrativo usa datos sintéticos; el cliente es ficticio. Se preparó con asistencia de IA generativa y fue revisado, editado y aprobado por Ana Eslava-Graterol, con plena responsabilidad editorial (Ley de IA de la UE, Reg. (UE) 2024/1689, art. 50).</span><br><br>© 2026 Ana Eslava-Graterol · <a href="portfolio-deloitte-consultant.html"><span class="lang-en">Back to the Deloitte portfolio</span><span class="lang-es">Volver al portafolio de Deloitte</span></a></p>
+</div>
+<script>
+(function(){
+  var r=document.documentElement,tb=document.getElementById('themeBtn'),lb=document.getElementById('langBtn');
+  function curT(){var a=r.getAttribute('data-theme');return a?a:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
+  function curL(){return r.getAttribute('data-lang')==='es'?'es':'en';}
+  function rT(){tb.textContent=curT()==='dark'?'Light':'Dark';}
+  var st;try{st=localStorage.getItem('pm-theme');}catch(e){} if(st)r.setAttribute('data-theme',st); rT();
+  var sl;try{sl=localStorage.getItem('pm-lang');}catch(e){} if(sl)r.setAttribute('data-lang',sl);
+  tb.addEventListener('click',function(){var n=curT()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('pm-theme',n);}catch(e){}rT();});
+  lb.addEventListener('click',function(){var n=curL()==='es'?'en':'es';r.setAttribute('data-lang',n);r.setAttribute('lang',n);try{localStorage.setItem('pm-lang',n);}catch(e){}});
+})();
+</script>
+</body>
+</html>
