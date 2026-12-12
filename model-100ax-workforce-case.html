@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model 100-AX: from workforce gaps to a learning plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F8FC,#0F1324);--card:light-dark(#FFFFFF,#181D33);--ink:light-dark(#1C1E2E,#E8EAF6);--muted:light-dark(#545871,#AEB3CC);--line:light-dark(#E3E6F0,#2C3352);--pri:light-dark(#3B5BD6,#93A6F6);--deep:light-dark(#22307C,#C9D2FB);--gold:light-dark(#E8A33D,#F0B85A);--heat:light-dark(#E8A33D,#9A6418);--band:light-dark(#22307C,#161B36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--deep);line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:8px}
+a{color:var(--pri);font-weight:600}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.lede{color:var(--muted);max-width:70ch;margin:0 0 22px}
+.note{font-size:13px;color:var(--muted)}
+html[data-l=en] .es,html[data-l=es] .en{display:none}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;max-width:1240px;margin:0 auto}
+.who{font-weight:600;font-size:14px}.who span{color:var(--muted);font-weight:400}
+.lang{flex:none;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:600 14px Inter,sans-serif;min-height:44px;min-width:52px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--pri);color:var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;padding:24px 20px 44px;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05}
+.hero p{color:var(--muted);margin:14px 0 0;max-width:56ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font:700 30px/1 Fraunces,serif;color:var(--deep)}.kpi.g b{color:var(--gold)}
+.kpi span{font-size:13px;color:var(--muted)}
+.map{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.map h3{font-size:18px}.map .note{margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:minmax(110px,1.4fr) repeat(8,minmax(0,1fr));gap:3px;font-size:13px}
+.grid .h{font-size:12px;color:var(--muted);text-align:center;align-self:end;line-height:1.2;padding-bottom:4px}
+.grid .r{font-weight:600;display:flex;align-items:center;font-size:13px}
+.grid .c{border-radius:6px;min-height:40px;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--ink);border:1px solid var(--line)}
+.legend{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--muted)}
+.key{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:13px;color:var(--muted)}.key b{color:var(--ink)}
+.legend i{display:block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--card),var(--heat));border:1px solid var(--line)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="top">
+  <div class="who">Ana Eslava-Graterol <span class="en">· Learning Experience Designer · portfolio case</span><span class="es">· Diseñadora de Experiencias de Aprendizaje · caso de portafolio</span></div>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button id="bEn" aria-pressed="true">EN</button><button id="bEs" aria-pressed="false">ES</button></div>
+</header>
+<div class="hero">
+  <div>
+    <h1 class="en">A second shift needs 24 people. Build 7, hire 17, and train the critical step first.</h1>
+    <h1 class="es">Un segundo turno necesita 24 personas. Formar a 7, contratar a 17 y entrenar primero el paso crítico.</h1>
+    <p class="en">Model 100-AX assembly line. I took one workforce question from analysis to a learning plan: job architecture, skills framework, gap analysis, workforce plan, recommendations, learning journey and rollout.</p>
+    <p class="es">Línea de montaje Model 100-AX. Llevé una pregunta de plantilla desde el análisis hasta un plan de aprendizaje: arquitectura de puestos, marco de competencias, análisis de brechas, plan de plantilla, recomendaciones, itinerario de aprendizaje y despliegue.</p>
+    <div class="kpis">
+      <div class="kpi"><b>24</b><span class="en">people needed in 12 months</span><span class="es">personas necesarias en 12 meses</span></div>
+      <div class="kpi"><b>7</b><span class="en">filled by promoting and upskilling</span><span class="es">cubiertas con promoción y formación</span></div>
+      <div class="kpi"><b>17</b><span class="en">filled by hiring</span><span class="es">cubiertas con contratación</span></div>
+      <div class="kpi g"><b>#1</b><span class="en">priority skill: the critical step</span><span class="es">competencia prioritaria: el paso crítico</span></div>
+    </div>
+    <p class="note"><span class="en">Illustrative data for a fictional site. Not a real client.</span><span class="es">Datos ilustrativos de una planta ficticia. No es un cliente real.</span></p>
+  </div>
+  <figure class="map" style="margin:0">
+    <h3 class="en">Capability map: proficiency gap by role</h3><h3 class="es">Mapa de capacidades: brecha de dominio por puesto</h3>
+    <p class="note en">Gap = required level minus current level, on a 0 to 4 scale. Darker = bigger gap.</p>
+    <p class="note es">Brecha = nivel requerido menos nivel actual, en una escala de 0 a 4. Más oscuro = brecha mayor.</p>
+    <div class="grid" id="heat" role="table" aria-label="Gap by role and skill"></div>
+    <div class="legend"><span>0</span><i></i><span>1.4</span></div>
+    <ol class="key" id="key"></ol>
+  </figure>
+</div>
+
+<style>
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.rung{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;border-top:4px solid var(--pri)}
+.rung .lv{font-size:13px;color:var(--muted)}.rung h3{font-size:19px;margin:4px 0 6px}.rung p{margin:0;font-size:14px}
+.rung .hc{margin-top:10px;font-size:13px;color:var(--muted)}.rung .hc b{color:var(--ink);font-size:16px}
+@media(max-width:860px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section><div class="w">
+  <h2 class="en">1. Job architecture: four levels, one job family</h2><h2 class="es">1. Arquitectura de puestos: cuatro niveles, una familia</h2>
+  <p class="lede en">Assembly Operations. Each level states its purpose and the proficiency it needs on every skill. Taller rungs need more.</p>
+  <p class="lede es">Operaciones de montaje. Cada nivel indica su propósito y el dominio que necesita en cada competencia. Los peldaños más altos exigen más.</p>
+  <div class="ladder" id="ladder"></div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.sk h3{font:600 16px Inter,sans-serif;color:var(--ink)}.sk p{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+.sk .crit{font-size:13px;color:var(--muted);text-align:right}.sk .crit b{color:var(--deep);font-size:16px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.scale div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:13px}.scale b{display:block;font:700 20px Fraunces,serif;color:var(--pri)}
+@media(max-width:760px){.skills{grid-template-columns:1fr}.scale{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section><div class="w">
+  <h2 class="en">2. Skills framework and proficiency definitions</h2><h2 class="es">2. Marco de competencias y definiciones de dominio</h2>
+  <p class="lede en">Eight skills from a job and task analysis. Criticality comes from DIF (difficulty, importance, frequency), rated 1 to 5 and averaged.</p>
+  <p class="lede es">Ocho competencias salidas del análisis de puesto y tareas. La criticidad sale del DIF (dificultad, importancia, frecuencia), puntuado de 1 a 5 y promediado.</p>
+  <div class="scale" id="scale"></div>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<style>
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:26px;background:var(--line);border-radius:6px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--pri);border-radius:6px}
+.bar.first .t i{background:var(--gold)}.bar b{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 3.2em}.bar .t{grid-column:1/-1;grid-row:2}}
+</style>
+<section><div class="w">
+  <h2 class="en">3. Where to act first: skill priority</h2><h2 class="es">3. Dónde actuar primero: prioridad por competencia</h2>
+  <p class="lede en">Priority = average gap weighted by headcount, times criticality. The critical step leads because many people have the gap and an error there is costly.</p>
+  <p class="lede es">Prioridad = brecha media ponderada por plantilla, por la criticidad. El paso crítico encabeza porque mucha gente tiene la brecha y un error ahí sale caro.</p>
+  <div class="bars" id="bars"></div>
+</div></section>
+
+<style>
+.wp{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.wp th,.wp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}.wp th:first-child,.wp td:first-child{text-align:left}
+.wp th{font-size:13px;color:var(--muted);font-weight:600}.wp tr:last-child td{font-weight:700;border-bottom:0}
+.wp td.b{color:var(--pri);font-weight:700}.wp td.y{color:light-dark(#8A5A12,#F0B85A);font-weight:700}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:18px 0 6px;font-size:14px;font-weight:600;color:#fff}
+.split div{display:flex;align-items:center;padding:0 12px}
+</style>
+<section><div class="w">
+  <h2 class="en">4. Workforce plan: 12 months, second shift</h2><h2 class="es">4. Plan de plantilla: 12 meses, segundo turno</h2>
+  <p class="lede en">Demand against supply after attrition. I build first: promote people who are nearly ready and upskill them. Each promotion opens a backfill one level down. The rest is hired.</p>
+  <p class="lede es">Demanda frente a oferta tras la rotación. Primero formo: promociono a quien está casi listo y lo formo. Cada promoción abre una vacante un nivel más abajo. El resto se contrata.</p>
+  <div class="scroll"><table class="wp" id="wp"></table></div>
+  <div class="split" aria-hidden="true"><div style="width:29%;background:#3B5BD6" class="en">Build 7</div><div style="width:29%;background:#3B5BD6" class="es">Formar 7</div><div style="width:71%;background:#22307C" class="en">Buy 17</div><div style="width:71%;background:#22307C" class="es">Contratar 17</div></div>
+  <p class="note en">Operator I has no internal pipeline, so all its need is hired. Trainer capacity (Operator III) decides how fast 17 new people qualify.</p>
+  <p class="note es">Operario I no tiene cantera interna, así que toda su necesidad se contrata. La capacidad de formadores (Operario III) decide lo rápido que se cualifican 17 personas nuevas.</p>
+</div></section>
+
+<style>
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.rc .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:light-dark(#E3E9FB,#26305A);color:var(--deep)}
+.rc h3{font:600 16px Inter,sans-serif;color:var(--ink)}.rc p{margin:0;font-size:14px}.rc .m{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.recs{grid-template-columns:1fr}}
+</style>
+<section><div class="w">
+  <h2 class="en">5. Recommendations: upskill, reskill, hire or move</h2><h2 class="es">5. Recomendaciones: formar, reconvertir, contratar o movilizar</h2>
+  <p class="lede en">One action per priority skill, each with a KPI (key performance indicator) and the Kirkpatrick level that proves it. Not every gap needs a course.</p>
+  <p class="lede es">Una acción por competencia prioritaria, cada una con su KPI (indicador clave de rendimiento) y el nivel de Kirkpatrick que lo demuestra. No toda brecha necesita un curso.</p>
+  <div class="recs" id="recs"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.st::before{counter-increment:s;content:counter(s);display:flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:var(--pri);color:var(--bg);font-weight:700;margin-bottom:8px}
+.st h3{font:600 16px Inter,sans-serif;color:var(--ink);margin-bottom:4px}.st p{margin:0;font-size:14px}.st .m{font-size:13px;color:var(--muted);margin-top:6px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.steps{grid-template-columns:1fr}}
+</style>
+<section><div class="w">
+  <h2 class="en">6. Learning journey for the critical step</h2><h2 class="es">6. Itinerario de aprendizaje para el paso crítico</h2>
+  <p class="lede en">The top priority gets a full journey. Completion never counts as success: a zero-error mastery gate does.</p>
+  <p class="lede es">La prioridad número uno recibe un itinerario completo. Terminar nunca cuenta como éxito: lo decide un umbral de dominio sin errores.</p>
+  <div class="steps" id="journey"></div>
+  <p style="margin-top:16px"><a href="https://share.eu.articulate.com/nvsOXnBetmSKEs9okQokP"><span class="en">Open the Model 100-AX Rise course (English, with AI avatar intro)</span><span class="es">Abrir el curso Rise Model 100-AX (inglés, con introducción de avatar IA)</span></a> <span aria-hidden="true">↗</span></p>
+</div></section>
+
+<section><div class="w">
+  <h2 class="en">7. Rollout playbook</h2><h2 class="es">7. Guía de despliegue</h2>
+  <p class="lede en">Who does what, in order. Trainers come first, because 17 new hires depend on them.</p>
+  <p class="lede es">Quién hace qué, en orden. Primero los formadores, porque de ellos dependen 17 incorporaciones.</p>
+  <div class="steps" id="play"></div>
+</div></section>
+
+<style>
+footer{background:var(--band);color:#E8EAF6;padding:32px 0;font-size:14px}
+footer h3{color:#fff;font-size:20px;margin-bottom:8px}footer p{margin:0 0 8px;max-width:80ch}footer a{color:#F0B85A}
+</style>
+<footer><div class="w">
+  <h3 class="en">Method and files</h3><h3 class="es">Método y archivos</h3>
+  <p class="en">Built as an Excel model with seven sheets and 149 live formulas: change an input and every gap, priority and hiring figure updates. <a href="assets/Model-100-AX-Workforce-to-Learning-Case.xlsx">Download the Excel model (.xlsx)</a>.</p>
+  <p class="es">Construido como modelo de Excel con siete hojas y 149 fórmulas activas: al cambiar un dato se actualizan todas las brechas, prioridades y cifras de contratación. <a href="assets/Model-100-AX-Workforce-to-Learning-Case.xlsx">Descargar el modelo de Excel (.xlsx)</a>.</p>
+  <p class="en">Contact: profeanaeslava@gmail.com · <a href="https://www.linkedin.com/in/anaeslava">linkedin.com/in/anaeslava</a></p>
+  <p class="es">Contacto: profeanaeslava@gmail.com · <a href="https://www.linkedin.com/in/anaeslava">linkedin.com/in/anaeslava</a></p>
+  <p class="en"><b>AI transparency.</b> Prepared with the assistance of generative AI. Ana Eslava-Graterol designed the case, reviewed every figure and holds editorial responsibility (EU AI Act, Art. 50). Illustrative data. © 2026 Ana Eslava-Graterol.</p>
+  <p class="es"><b>Transparencia sobre IA.</b> Elaborado con ayuda de IA generativa. Ana Eslava-Graterol diseñó el caso, revisó cada cifra y asume la responsabilidad editorial (Reglamento de IA de la UE, art. 50). Datos ilustrativos. © 2026 Ana Eslava-Graterol.</p>
+</div></footer>
+
+<script>
+{
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const two=(en,es)=>`<span class="en">${E(en)}</span><span class="es">${E(es)}</span>`;
+const S=[["Documentation and SOP use","Documentación y uso del PNT","Follows the SOP as written and records each step right first time.","Sigue el PNT tal cual y registra cada paso bien a la primera.",.73],
+["Critical step (Step 5)","Paso crítico (Paso 5)","Performs the critical manual assembly step to specification, with zero errors.","Ejecuta el paso manual crítico según especificación, sin errores.",.93],
+["Visual inspection","Inspección visual","Spots and classifies defects before the part moves on.","Detecta y clasifica defectos antes de que la pieza avance.",.93],
+["Cleanroom control","Control de sala limpia","Gowns, handles and cleans to cleanroom rules.","Se viste, manipula y limpia según las normas de sala limpia.",.80],
+["Deviation reporting","Registro de desviaciones","Stops, escalates and records a deviation within the shift.","Detiene, escala y registra una desviación dentro del turno.",.67],
+["Setup and changeover","Puesta a punto y cambio","Sets up and changes over the line, and verifies the first part.","Prepara y cambia la línea, y verifica la primera pieza.",.60],
+["Peer coaching and sign-off","Formación entre pares y validación","Teaches a task step by step and signs off a colleague as qualified.","Enseña una tarea paso a paso y valida a un compañero como cualificado.",.60],
+["Shift handover and metrics","Relevo de turno y métricas","Hands over status, open issues and yield figures to the next shift.","Traspasa estado, incidencias abiertas y rendimiento al siguiente turno.",.67]];
+const R=[["Operator I","Operario I","Entry","Inicial","Learns the line. Works under supervision on non-critical steps.","Aprende la línea. Trabaja con supervisión en pasos no críticos.",10,[0,.2,.4,.3,.8,.1,0,0]],
+["Operator II","Operario II","Qualified","Cualificado","Runs any station alone, including the critical step.","Lleva cualquier puesto sola o solo, incluido el paso crítico.",16,[.2,.8,.4,0,.9,0,.4,.2]],
+["Operator III","Operario III","Senior / trainer","Sénior / formador","Covers every station, trains new operators, leads problem solving.","Cubre todos los puestos, forma a los nuevos y lidera la resolución de problemas.",6,[.4,.6,.5,.2,0,.1,1.2,.3]],
+["Line Lead","Jefe de línea","Lead","Responsable","Runs the shift: people, output, quality and handover.","Dirige el turno: personas, producción, calidad y relevo.",2,[.2,0,.4,.1,.6,.9,1.4,.8]]];
+const P=[.13,.51,.39,.10,.46,.06,.29,.13];
+const h=document.getElementById('heat');
+h.innerHTML='<div class="h"></div>'+S.map((s,i)=>`<div class="h" role="columnheader" title="${E(s[0])}">S${i+1}</div>`).join('')+
+R.map(r=>`<div class="r" role="rowheader">${two(r[0],r[1])}</div>`+r[7].map(g=>`<div class="c" role="cell" style="background:color-mix(in srgb,var(--heat) ${Math.round(g/1.4*100)}%,var(--card))">${g.toFixed(1)}</div>`).join('')).join('');
+document.getElementById('key').innerHTML=S.map((s,i)=>`<li><b>S${i+1}</b> ${two(s[0],s[1])}</li>`).join('');
+document.getElementById('ladder').innerHTML=R.map((r,i)=>`<div class="rung" style="min-height:${150+i*26}px"><div class="lv">${two('Level '+(i+1)+' · '+r[2],'Nivel '+(i+1)+' · '+r[3])}</div><h3>${two(r[0],r[1])}</h3><p>${two(r[4],r[5])}</p><div class="hc">${two('Headcount today','Plantilla actual')}: <b>${r[6]}</b></div></div>`).join('');
+const SC=[["None","Ninguno"],["Aware","Conoce"],["Supervised","Con supervisión"],["Independent","Autónomo"],["Coaches others","Forma a otros"]];
+document.getElementById('scale').innerHTML=SC.map((s,i)=>`<div><b>${i}</b>${two(s[0],s[1])}</div>`).join('');
+document.getElementById('skills').innerHTML=S.map(s=>`<div class="sk"><h3>${two(s[0],s[1])}</h3><div class="crit">${two('Criticality','Criticidad')} <b>${s[4].toFixed(2)}</b></div><p>${two(s[2],s[3])}</p></div>`).join('');
+const ord=P.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]);
+document.getElementById('bars').innerHTML=ord.map(([p,i],k)=>`<div class="bar${k===0?' first':''}"><span>${two(S[i][0],S[i][1])}</span><div class="t"><i style="width:${p/.51*100}%"></i></div><b>${p.toFixed(2)}</b></div>`).join('');
+const W=[["Operator I","Operario I",10,3,7,12,4,9,0,9],["Operator II","Operario II",16,2,14,22,2,10,4,6],["Operator III","Operario III",6,1,5,8,1,4,2,2],["Line Lead","Jefe de línea",2,0,2,3,0,1,1,0],["Total","Total",34,6,28,45,7,24,7,17]];
+const WH=[["Role","Puesto"],["Today","Hoy"],["Leavers","Bajas"],["Supply","Oferta"],["Demand","Demanda"],["Backfill","Reposición"],["Net need","Necesidad neta"],["Build","Formar"],["Buy","Contratar"]];
+document.getElementById('wp').innerHTML='<thead><tr>'+WH.map(x=>`<th>${two(x[0],x[1])}</th>`).join('')+'</tr></thead><tbody>'+W.map(w=>`<tr><td>${two(w[0],w[1])}</td><td>${w[2]}</td><td>${w[3]}</td><td>${w[4]}</td><td>${w[5]}</td><td>${w[6]}</td><td>${w[7]}</td><td class="b">${w[8]}</td><td class="y">${w[9]}</td></tr>`).join('')+'</tbody>';
+const RC=[["Upskill","Formar",1,"Operator I and II","Operario I y II","Rise course in English and Spanish, simulator practice, then supervised sign-off with a zero-error gate.","Curso Rise en inglés y español, práctica en simulador y validación supervisada con umbral sin errores.","KPI: first-pass yield at Step 5 · L2, L3, L4","KPI: rendimiento a la primera en el Paso 5 · N2, N3, N4"],
+["Upskill","Formar",4,"Operator I, II and Line Lead","Operario I, II y jefe de línea","Three 5-minute scenarios and a one-page escalation job aid at the station.","Tres escenarios de 5 minutos y una ayuda de trabajo de una página en el puesto.","KPI: deviations recorded within the shift · L2, L3","KPI: desviaciones registradas en el turno · N2, N3"],
+["Upskill","Formar",2,"All levels","Todos los niveles","Image-based defect library with spaced practice, plus monthly calibration sessions.","Biblioteca de defectos con imágenes y práctica espaciada, más sesiones mensuales de calibración.","KPI: defect escape rate · L2, L4","KPI: tasa de defectos escapados · N2, N4"],
+["Reskill + move","Reconvertir + movilizar",6,"Operator III and Line Lead","Operario III y jefe de línea","Train-the-trainer workshop (TWI Job Instruction). Promote one Operator III to Line Lead with a coaching plan.","Taller de formación de formadores (TWI Job Instruction). Promocionar a un Operario III a jefe de línea con plan de mentoría.","KPI: new-hire time to qualification · L3, L4","KPI: tiempo hasta la cualificación · N3, N4"],
+["Job aid","Ayuda de trabajo",0,"Operator II and III","Operario II y III","Small gaps. A documentation job aid, no course.","Brechas pequeñas. Una ayuda de trabajo de documentación, sin curso.","KPI: documentation audit findings · L3","KPI: hallazgos de auditoría documental · N3"],
+["Job aid","Ayuda de trabajo",7,"Line Lead and Operator III","Jefe de línea y Operario III","Handover checklist, a shift metrics board and a short live online session on yield data.","Lista de relevo, panel de métricas del turno y una breve sesión en directo sobre rendimiento.","KPI: handover completeness · L3","KPI: relevos completos · N3"]];
+document.getElementById('recs').innerHTML=RC.map((r,k)=>`<div class="rc"><span class="tag">${two('#'+(k+1)+' · '+r[0],'#'+(k+1)+' · '+r[1])}</span><h3>${two(S[r[2]][0],S[r[2]][1])}</h3><p class="m">${two(r[3],r[4])}</p><p>${two(r[5],r[6])}</p><p class="m">${two(r[7],r[8])}</p></div>`).join('');
+const J=[["Know why","Entender el porqué","Rise course, English and Spanish, with an AI avatar intro. Decision and sequence checks.","Curso Rise en inglés y español con introducción de avatar IA. Comprobaciones de decisión y secuencia.","Kirkpatrick L2","Kirkpatrick N2"],
+["Practise safely","Practicar sin riesgo","3D simulator of Step 5. Errors cost nothing here.","Simulador 3D del Paso 5. Aquí equivocarse no cuesta nada.","Zero-error gate","Umbral sin errores"],
+["Do it on the line","Hacerlo en la línea","Supervised practice with an Operator III trainer and an observation checklist.","Práctica supervisada con un formador Operario III y una lista de observación.","Kirkpatrick L3 sign-off","Validación N3"],
+["Keep it","Mantenerlo","Job aid at the station, spaced refreshers and monthly yield review.","Ayuda de trabajo en el puesto, repasos espaciados y revisión mensual del rendimiento.","Kirkpatrick L4 yield","Rendimiento N4"]];
+document.getElementById('journey').innerHTML=J.map(j=>`<div class="st"><h3>${two(j[0],j[1])}</h3><p>${two(j[2],j[3])}</p><p class="m">${two(j[4],j[5])}</p></div>`).join('');
+const PB=[["Agree the baseline","Acordar la línea base","Confirm skills, levels and the KPI baseline with the site and HR.","Confirmar competencias, niveles y KPI de partida con la planta y RR. HH.","Owner: L&D and site lead","Responsable: Formación y planta"],
+["Train the trainers","Formar a los formadores","Operator III trainers qualify first, so the line can absorb new hires.","Primero se cualifican los formadores Operario III, para que la línea absorba a los nuevos.","Owner: L&D","Responsable: Formación"],
+["Promote and hire","Promocionar y contratar","Promote 7 ready people, then hire 17 in waves the trainers can carry.","Promocionar a 7 personas listas y contratar a 17 en oleadas que los formadores puedan asumir.","Owner: HR and line leads","Responsable: RR. HH. y jefes de línea"],
+["Measure and adjust","Medir y ajustar","Monthly review of sign-offs, deviations and yield. Re-run the gap model each quarter.","Revisión mensual de validaciones, desviaciones y rendimiento. Repetir el modelo de brechas cada trimestre.","Owner: L&D with Quality","Responsable: Formación con Calidad"]];
+document.getElementById('play').innerHTML=PB.map(j=>`<div class="st"><h3>${two(j[0],j[1])}</h3><p>${two(j[2],j[3])}</p><p class="m">${two(j[4],j[5])}</p></div>`).join('');
+const set=l=>{document.documentElement.dataset.l=l;document.documentElement.lang=l;bEn.setAttribute('aria-pressed',l==='en');bEs.setAttribute('aria-pressed',l==='es');try{localStorage.setItem('lang',l)}catch(e){}};
+const bEn=document.getElementById('bEn'),bEs=document.getElementById('bEs');
+bEn.addEventListener('click',()=>set('en'));bEs.addEventListener('click',()=>set('es'));
+try{const s=localStorage.getItem('lang');if(s==='es')set('es')}catch(e){}
+}
+</script>
+</body>
+</html>
