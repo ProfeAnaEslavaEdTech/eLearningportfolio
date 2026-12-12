@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Eslava-Graterol — Portfolio for Deloitte (L&D Project Manager)</title>
+<meta name="description" content="A living, individualized portfolio tailored to the Learning & Development Project Manager role at Deloitte, with a focus on owning the AI learning agenda. Bilingual EN/ES, light/dark, WCAG 2.1 AA, Ocean Ink.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+  :root{
+    --ink:#1C1E2E; --muted:#5B5F77; --line:#E6E8F2; --canvas:#F6F7FA; --surface:#fff; --dot:#E6E8F0;
+    --primary:#3B5BD6; --deep:#22307C; --on-primary:#FFFFFF;
+    --c1:#2F49B0; --c2:#1F6E6A; --c3:#8A5A12; --c4:#44506E; --c5:#5E4598; --c6:#2F6B40;
+    --k1:#E7ECFB; --k2:#DCEFEE; --k3:#F6ECD8; --k4:#E6EAF2; --k5:#ECE6F5; --k6:#E2EFE3;
+    --lime:#E8A33D; --wa:#1a8a4e;
+  }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --ink:#EEF0F8; --muted:#A6ADC8; --line:#2A2D44; --canvas:#0F1120; --surface:#171A2B; --dot:#23263d;
+    --primary:#9DB2FF; --deep:#B9C8F6; --on-primary:#131A44;
+    --c1:#9DB2FF;--c2:#6FD3CC;--c3:#E8C06A;--c4:#AFB8D0;--c5:#C3A9EC;--c6:#86C99A;
+    --k1:#1f2742;--k2:#15302e;--k3:#332a16;--k4:#222738;--k5:#281f3a;--k6:#17301f; --wa:#4ade80; color-scheme:dark;}}
+  :root[data-theme="dark"]{
+    --ink:#EEF0F8; --muted:#A6ADC8; --line:#2A2D44; --canvas:#0F1120; --surface:#171A2B; --dot:#23263d;
+    --primary:#9DB2FF; --deep:#B9C8F6; --on-primary:#131A44;
+    --c1:#9DB2FF;--c2:#6FD3CC;--c3:#E8C06A;--c4:#AFB8D0;--c5:#C3A9EC;--c6:#86C99A;
+    --k1:#1f2742;--k2:#15302e;--k3:#332a16;--k4:#222738;--k5:#281f3a;--k6:#17301f; --wa:#4ade80; color-scheme:dark;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--canvas);
+    background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:20px 20px;line-height:1.5;}
+  .wrap{max-width:1200px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));}
+  :root[data-lang="en"] .lang-es{display:none}:root[data-lang="es"] .lang-en{display:none}
+  a{color:var(--primary)}
+  :focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  header.top{display:flex;flex-direction:column;align-items:stretch;margin:12px 4px 6px}
+  .ctrls{align-self:flex-end;display:flex;gap:8px}
+  .pill{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 15px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .pill:hover{color:var(--primary);border-color:var(--primary)}
+  .hgroup{text-align:center;max-width:780px;margin:4px auto 0}
+  .hgroup h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(23px,3.4vw,33px);margin:0;color:var(--deep);letter-spacing:-.01em}
+  .role{margin:7px 0 0;font-size:14px;font-weight:600;color:var(--primary)}
+  .auth{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  .contactline{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 0;justify-content:center}
+  .contactline a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px}
+  .contactline a:hover{border-color:var(--primary);color:var(--primary)}
+  .contactline svg{width:15px;height:15px;flex:none}
+  .contactline .wa{color:var(--wa)}
+  .cwrap{position:relative;display:inline-flex}
+  .tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);
+    background:#171A2B;color:#fff;font-size:11.5px;font-weight:500;line-height:1.45;
+    padding:9px 12px;border-radius:9px;width:244px;text-align:center;border:1px solid #2A2D44;
+    box-shadow:0 12px 30px rgba(8,10,20,.4);opacity:0;visibility:hidden;transition:opacity .15s;z-index:10}
+  .tip svg{width:13px;height:13px;color:#4ade80;vertical-align:-2px;margin-right:5px}
+  .tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#171A2B}
+  .cwrap:hover .tip,.cwrap:focus-within .tip{opacity:1;visibility:visible}
+  .intro{text-align:center;margin:16px auto 22px;max-width:70ch;font-size:13px;color:var(--muted)}
+  .map{display:grid;grid-template-columns:1fr 316px 1fr;gap:18px;align-items:start}
+  @media (max-width:980px){.map{grid-template-columns:1fr}.centerstack{order:-1}}
+  .col{display:flex;flex-direction:column;gap:16px}
+  .centerstack{display:flex;flex-direction:column;gap:16px}
+  details.prof{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  details.prof>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--surface);color:var(--deep);font-family:'Fraunces',serif;font-weight:600;padding:14px 16px;font-size:15.5px}
+  details.prof>summary::-webkit-details-marker{display:none}
+  details.prof>summary .pchev{font-size:18px;transition:transform .18s}
+  details.prof[open]>summary .pchev{transform:rotate(90deg)}
+  details.prof .pbody{padding:14px 16px}
+  details.prof .pbody p{margin:0 0 10px;font-size:12.6px;color:var(--muted)}
+  details.prof .pbody .me{color:var(--ink);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .chip{font-size:11px;font-weight:600;background:color-mix(in srgb,var(--primary) 12%,var(--surface));color:var(--primary);border-radius:999px;padding:4px 10px}
+  .hub{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:24px 22px;text-align:center}
+  .hub h2.ev{font-family:'Fraunces',serif;font-weight:700;font-size:19px;line-height:1.18;margin:0;color:var(--deep)}
+  .hub .dots{display:flex;gap:7px;justify-content:center;margin:14px 0 0}
+  .hub .dots i{width:10px;height:10px;border-radius:50%;display:block}
+  .hub a.cvbtn{display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:12px;border-radius:999px;padding:11px 18px}
+  .hub a.cvbtn:hover{filter:brightness(1.07)}
+  .hub .cvsub{font-size:9.5px;color:var(--muted);margin-top:8px;display:block}
+  details.branch{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;box-shadow:0 1px 2px rgba(20,22,34,.05)}
+  details.branch>summary.node{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;
+    min-height:64px;padding:14px 16px;color:var(--ink);font-weight:700;font-size:14.5px}
+  details.branch>summary.node::-webkit-details-marker{display:none}
+  summary.node .n{width:38px;height:38px;border-radius:9px;background:color-mix(in srgb,var(--primary) 12%,var(--surface));color:var(--deep);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+  summary.node .nlab{font-family:'Fraunces',serif;font-weight:600;font-size:15.5px;color:var(--deep);line-height:1.16}
+  summary.node .bchev{margin-left:auto;flex:none;font-size:18px;line-height:1;color:var(--muted);transition:transform .18s}
+  details.branch[open]>summary.node .bchev{transform:rotate(90deg)}
+  details.branch>.kids{border-top:1px solid var(--line);background:var(--surface);padding:13px 15px 15px}
+  .kids .req{font-size:11.8px;line-height:1.55;color:var(--muted);margin:0 2px 11px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+  .kids .ev{display:flex;flex-direction:column;gap:7px}
+  a.kid{display:flex;justify-content:space-between;gap:8px;align-items:center;text-decoration:none;color:var(--ink);
+    font-size:11.8px;font-weight:600;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--surface)}
+  a.kid:hover{border-color:var(--primary);color:var(--primary)}
+  a.kid .arw{opacity:.5;font-size:12px}
+  .kid.mute{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-weight:500;font-size:11.5px;line-height:1.5;border:none;background:none;padding:7px 3px;cursor:default}
+  .cue{font-weight:400;font-size:10px;color:var(--muted)}
+  .b1 summary.node .n{background:var(--k1);color:var(--c1)}
+  .b2 summary.node .n{background:var(--k2);color:var(--c2)}
+  .b3 summary.node .n{background:var(--k3);color:var(--c3)}
+  .b4 summary.node .n{background:var(--k4);color:var(--c4)}
+  .b5 summary.node .n{background:var(--k5);color:var(--c5)}
+  .b6 summary.node .n{background:var(--k6);color:var(--c6)}
+  .timeline{margin:28px 0 0;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 20px 22px}
+  .timeline .tlh{font-family:'Fraunces',serif;font-weight:700;font-size:16px;color:var(--deep);margin:0 0 16px;text-align:center}
+  .timeline .tlnote{font-size:10.5px;color:var(--muted);text-align:center;margin:12px 0 0}
+  .tl{display:flex;align-items:flex-start}
+  .tnode{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 7px}
+  .tnode .bar{position:absolute;top:13px;left:-50%;width:100%;height:2px;background:var(--line);z-index:0}
+  .tnode:first-child .bar{display:none}
+  .tnode.now .bar{background:var(--primary)}
+  .tdot{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface);border:2px solid var(--line);color:var(--muted);flex:none}
+  .tnode.now .tdot{background:var(--primary);border-color:var(--primary);color:var(--on-primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 20%,transparent)}
+  .tnode .tt{font-size:12px;font-weight:600;color:var(--ink);margin-top:9px;line-height:1.25}
+  .tnode.now .tt{color:var(--primary)}
+  .tnode .td{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.3}
+  .tnode .nowb{font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--primary);margin-top:5px}
+  @media (max-width:760px){
+    .tl{flex-direction:column;gap:12px}
+    .tnode{flex-direction:row;text-align:left;gap:12px;width:100%;display:none}
+    .tnode .bar{display:none}
+    .tnode.now{display:flex}
+    .tnode.now .tdot{width:32px;height:32px}
+  }
+  .foot{margin-top:30px;border-top:1px solid var(--line);padding-top:24px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+  .social{display:flex;gap:11px}
+  .social a{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);background:var(--surface)}
+  .social a:hover{border-color:var(--primary);color:var(--primary)}
+  .social svg{width:18px;height:18px}
+  .ai-note{max-width:80ch;font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+  .ai-note b{color:var(--ink)}
+  .ficha{max-width:640px;width:100%;text-align:left}
+  details.spec{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+  details.spec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;font-weight:600;font-size:13px;color:var(--ink)}
+  details.spec>summary::-webkit-details-marker{display:none}
+  details.spec .chev{opacity:.5;transition:transform .15s}
+  details.spec[open]>summary .chev{transform:rotate(90deg)}
+  details.spec .specb{padding:0 15px 14px;font-size:11.5px;color:var(--muted);line-height:1.6}
+  details.spec .specb ul{margin:6px 0 0;padding-left:18px}
+  .copy{font-size:11.5px;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="ctrls">
+      <button class="pill" id="langBtn" aria-label="Cambiar idioma / Switch language"><span class="lang-en">ES</span><span class="lang-es">EN</span></button>
+      <button class="pill" id="themeBtn" aria-label="Toggle colour theme">Dark</button>
+    </div>
+    <div class="hgroup">
+      <h1><span class="lang-en">Portfolio · Prepared for Deloitte</span><span class="lang-es">Portafolio · Preparado para Deloitte</span></h1>
+      <p class="role">Learning &amp; Development Project Manager · <span class="lang-en">owning the AI learning agenda</span><span class="lang-es">dueña de la agenda de aprendizaje con IA</span> · Deloitte (Bucharest) · <span class="lang-en">December 2026</span><span class="lang-es">Diciembre 2026</span></p>
+      <p class="auth">Ana Eslava-Graterol</p>
+      <div class="contactline">
+        <a href="mailto:profeanaeslava@gmail.com?subject=Learning%20%26%20Development%20Project%20Manager%20(Deloitte)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>profeanaeslava@gmail.com</a>
+        <span class="cwrap">
+          <a class="wa" href="https://wa.me/34665670336" target="_blank" rel="noopener" aria-describedby="watip">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.9c0 1.75.46 3.46 1.33 4.97L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm4.52 11.86c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43l-.48-.01c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74 2.07.89 2.07.59 2.44.56.37-.04 1.2-.49 1.37-.96.17-.47.17-.87.12-.96-.05-.08-.21-.14-.46-.26Z"/></svg>+34 665 670 336</a>
+          <span class="tip" id="watip" role="tooltip">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.9c0 1.75.46 3.46 1.33 4.97L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg>
+            <span class="lang-en">Please message first — I teach during the day and can't always take calls.</span><span class="lang-es">Escríbeme primero: doy clases durante el día y no siempre puedo atender llamadas.</span></span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <p class="intro"><span class="lang-en">A living portfolio for this application. Each card answers something the role asks for, with the proof behind it.</span><span class="lang-es">Un portafolio vivo para esta candidatura. Cada tarjeta responde a algo que pide el puesto, con la evidencia detrás.</span></p>
+
+  <div class="map">
+    <!-- LEFT column: cards 1-3 -->
+    <div class="col">
+      <details class="branch b1">
+        <summary class="node"><span class="n">1</span><span class="nlab"><span class="lang-en">Run a learning program end to end</span><span class="lang-es">Dirigir un programa de principio a fin</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">Plan, manage and deliver learning programs: scope, budget, timeline, resources, risks and stakeholders.</span><span class="lang-es">Planificar, gestionar y entregar programas de aprendizaje: alcance, presupuesto, cronograma, recursos, riesgos y stakeholders.</span></p>
+          <div class="ev">
+            <a class="kid" href="deloitte-pm-program-case.html" target="_blank" rel="noopener"><span><span class="lang-en">How a PM-led program is built — 15 roles, 5 assignment rules, 6 lifecycle gates</span><span class="lang-es">Cómo se arma un programa dirigido por PM — 15 roles, 5 reglas, 6 puertas</span> <span class="cue"><span class="lang-en">(opens in a new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <span class="kid mute"><span><span class="lang-en">ADDIE · SAM · Agile · RACI · go/no-go gates</span><span class="lang-es">ADDIE · SAM · Agile · RACI · puertas go/no-go</span></span></span>
+          </div>
+        </div>
+      </details>
+      <details class="branch b2">
+        <summary class="node"><span class="n">2</span><span class="nlab"><span class="lang-en">Own the AI learning agenda</span><span class="lang-es">Ser dueña de la agenda de IA</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">Set and own the AI learning agenda: AI fluency, responsible AI and governed AI tutors, under the EU AI Act.</span><span class="lang-es">Definir y liderar la agenda de aprendizaje con IA: fluidez en IA, IA responsable y tutores de IA gobernados, bajo la Ley de IA de la UE.</span></p>
+          <div class="ev">
+            <a class="kid" href="https://profeanaeslavaedtech.github.io/mllde-xapi/" target="_blank" rel="noopener"><span><span class="lang-en">MLLDE — AI-enabled learning method with an open xAPI proficiency registry (A1–C2)</span><span class="lang-es">MLLDE — método de aprendizaje con IA y registro xAPI abierto de competencia (A1–C2)</span> <span class="cue"><span class="lang-en">(opens in a new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <span class="kid mute"><span><span class="lang-en">Governed AI tutors · human-in-the-loop · EU AI Act Art. 4 &amp; 50</span><span class="lang-es">Tutores de IA gobernados · humano en el bucle · Ley de IA, arts. 4 y 50</span></span></span>
+          </div>
+        </div>
+      </details>
+      <details class="branch b3">
+        <summary class="node"><span class="n">3</span><span class="nlab"><span class="lang-en">Manage eLearning production</span><span class="lang-es">Gestionar la producción de eLearning</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">Manage the build of courses in Storyline and Rise to blueprint, quality and accessibility standards.</span><span class="lang-es">Gestionar la construcción de cursos en Storyline y Rise según blueprint, calidad y accesibilidad.</span></p>
+          <div class="ev">
+            <a class="kid" href="sop-100ax-case.html" target="_blank" rel="noopener"><span><span class="lang-en">SOP-100-AX — a full SOP-to-course project, managed end to end (turnkey, video-led, ILT)</span><span class="lang-es">SOP-100-AX — proyecto completo de SOP a curso, dirigido de inicio a fin (turnkey, video-led, ILT)</span> <span class="cue"><span class="lang-en">(opens in a new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <a class="kid" href="https://share.eu.articulate.com/Akpe-Hov0QE7AIMPuhz4M" target="_blank" rel="noopener"><span><span class="lang-en">Model 100-AX (ES) — the built Rise course from that project</span><span class="lang-es">Model 100-AX (ES) — el curso en Rise construido en ese proyecto</span> <span class="cue"><span class="lang-en">(opens in a new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <span class="kid mute"><span><span class="lang-en">Articulate 360 certified (Storyline &amp; Rise), 2026</span><span class="lang-es">Certificación Articulate 360 (Storyline y Rise), 2026</span></span></span>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- CENTRE -->
+    <div class="centerstack">
+      <details class="prof">
+        <summary><span><span class="lang-en">Profile</span><span class="lang-es">Perfil</span></span><span class="pchev" aria-hidden="true">›</span></summary>
+        <div class="pbody">
+          <p><span class="me">Learning Experience Designer &amp; Instructional Designer</span> <span class="lang-en">· PhD candidate (UPV). 20+ years in adult learning. I run learning programs end to end — plan, budget, gates and risks — and I own the AI learning agenda: AI drafts, a named person verifies.</span><span class="lang-es">· Doctoranda (UPV). 20+ años en aprendizaje de adultos. Dirijo programas de aprendizaje de principio a fin —plan, presupuesto, puertas y riesgos— y soy dueña de la agenda de IA: la IA redacta, una persona nombrada verifica.</span></p>
+          <div class="chips"><span class="chip">PM · gates · RACI</span><span class="chip">AI learning agenda</span><span class="chip">xAPI · SCORM</span><span class="chip">Kirkpatrick</span><span class="chip">EN · ES</span></div>
+        </div>
+      </details>
+      <div class="hub">
+        <h2 class="ev"><span class="lang-en">Evidence for what the role asks.</span><span class="lang-es">Evidencia de lo que pide el puesto.</span></h2>
+        <div class="dots" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i><i style="background:var(--c6)"></i></div>
+        <a class="cvbtn" href="cv/Ana-Eslava-Graterol-CV-EN.pdf" target="_blank" rel="noopener" aria-label="Download CV, ATS PDF (opens in a new tab)">↓ <span class="lang-en">Download CV · ATS</span><span class="lang-es">Descargar CV · ATS</span></a>
+        <span class="cvsub"><span class="lang-en">PDF · ATS-ready (opens in a new tab)</span><span class="lang-es">PDF · listo para ATS (abre en pestaña nueva)</span></span>
+      </div>
+    </div>
+
+    <!-- RIGHT column: cards 4-6 -->
+    <div class="col">
+      <details class="branch b4">
+        <summary class="node"><span class="n">4</span><span class="nlab"><span class="lang-en">Stakeholders &amp; engagements</span><span class="lang-es">Stakeholders y proyectos</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">Manage stakeholders, vendors and client-facing engagements; run discovery and turn it into a written proposal.</span><span class="lang-es">Gestionar stakeholders, proveedores y proyectos con cliente; llevar el descubrimiento y convertirlo en propuesta escrita.</span></p>
+          <div class="ev">
+            <a class="kid" href="https://profeanaeslavaedtech.github.io/portofolio/hub/D1-engagement.html" target="_blank" rel="noopener"><span><span class="lang-en">How I run engagements — discovery, then a written proposal</span><span class="lang-es">Cómo llevo los proyectos — descubrimiento y propuesta escrita</span> <span class="cue"><span class="lang-en">(opens in a new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <span class="kid mute"><span><span class="lang-en">Client projects: Netex Learning · Madarina Spanish · vILT online &amp; in person</span><span class="lang-es">Proyectos de cliente: Netex Learning · Madarina Spanish · vILT online y presencial</span></span></span>
+          </div>
+        </div>
+      </details>
+      <details class="branch b5">
+        <summary class="node"><span class="n">5</span><span class="nlab"><span class="lang-en">Measurement &amp; learning data</span><span class="lang-es">Medición y datos</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">Prove the program worked: define metrics, track learning data and report to sponsors.</span><span class="lang-es">Demostrar que el programa funcionó: definir métricas, medir datos de aprendizaje e informar a sponsors.</span></p>
+          <div class="ev">
+            <a class="kid" href="https://profeanaeslavaedtech.github.io/Databook/" target="_blank" rel="noopener"><span><span class="lang-en">Interactive data book — 920 markers, applied statistics, dashboards</span><span class="lang-es">Libro de datos interactivo — 920 marcadores, estadística aplicada, paneles</span> <span class="cue"><span class="lang-en">(opens in a new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <span class="kid mute"><span><span class="lang-en">Kirkpatrick L1–L4 · Phillips ROI · xAPI · SCORM · LRS</span><span class="lang-es">Kirkpatrick L1–L4 · ROI de Phillips · xAPI · SCORM · LRS</span></span></span>
+          </div>
+        </div>
+      </details>
+      <details class="branch b6">
+        <summary class="node"><span class="n">6</span><span class="nlab"><span class="lang-en">Regulated &amp; compliance programs</span><span class="lang-es">Programas regulados y de compliance</span></span><span class="bchev" aria-hidden="true">›</span></summary>
+        <div class="kids">
+          <p class="req"><span class="lang-en">Deliver regulated and compliance training to a zero-error standard, with evidence of mastery.</span><span class="lang-es">Entregar formación regulada y de compliance con estándar de cero errores y evidencia de dominio.</span></p>
+          <div class="ev">
+            <a class="kid" href="pharma-compliance-course.html" target="_blank" rel="noopener"><span><span class="lang-en">Pharma compliance course — SOP to course with a zero-error mastery gate</span><span class="lang-es">Curso de compliance farma — de SOP a curso con umbral de cero errores</span> <span class="cue"><span class="lang-en">(opens in a new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <a class="kid" href="https://share.eu.articulate.com/NVIlf9iYMckE0bdmTsPkz" target="_blank" rel="noopener"><span><span class="lang-en">Chemical Spill SOP — Rise course (EHS)</span><span class="lang-es">SOP de derrame químico — curso en Rise (EHS)</span> <span class="cue"><span class="lang-en">(opens in a new tab)</span><span class="lang-es">(pestaña nueva)</span></span></span><span class="arw">↗</span></a>
+            <span class="kid mute"><span><span class="lang-en">MedTech &amp; pharma · SOP-to-course · zero-error gates</span><span class="lang-es">MedTech y farma · de SOP a curso · umbrales de cero errores</span></span></span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <p class="tlh"><span class="lang-en">Deloitte selection process</span><span class="lang-es">Proceso de selección de Deloitte</span></p>
+    <div class="tl">
+      <div class="tnode now"><span class="bar"></span><span class="tdot">1</span><span class="tt"><span class="lang-en">Application sent</span><span class="lang-es">Solicitud enviada</span></span><span class="td"><span class="lang-en">Portfolio and CV shared.</span><span class="lang-es">Portafolio y CV compartidos.</span></span><span class="nowb"><span class="lang-en">Now</span><span class="lang-es">Ahora</span></span></div>
+      <div class="tnode"><span class="bar"></span><span class="tdot">2</span><span class="tt"><span class="lang-en">Recruiter screen</span><span class="lang-es">Entrevista con recruiter</span></span><span class="td"><span class="lang-en">Experience, motivation, fit.</span><span class="lang-es">Experiencia, motivación, encaje.</span></span></div>
+      <div class="tnode"><span class="bar"></span><span class="tdot">3</span><span class="tt"><span class="lang-en">Hiring manager</span><span class="lang-es">Hiring manager</span></span><span class="td"><span class="lang-en">Program management &amp; AI agenda.</span><span class="lang-es">Dirección de programa y agenda de IA.</span></span></div>
+      <div class="tnode"><span class="bar"></span><span class="tdot">4</span><span class="tt"><span class="lang-en">Panel / case</span><span class="lang-es">Panel / caso</span></span><span class="td"><span class="lang-en">Scenario and stakeholders.</span><span class="lang-es">Escenario y stakeholders.</span></span></div>
+      <div class="tnode"><span class="bar"></span><span class="tdot">5</span><span class="tt"><span class="lang-en">Offer</span><span class="lang-es">Oferta</span></span><span class="td"><span class="lang-en">Offer and pre-employment.</span><span class="lang-es">Oferta y preempleo.</span></span></div>
+      <div class="tnode"><span class="bar"></span><span class="tdot">6</span><span class="tt"><span class="lang-en">Welcome to Deloitte</span><span class="lang-es">Bienvenida a Deloitte</span></span><span class="td"><span class="lang-en">Start of the role.</span><span class="lang-es">Inicio del puesto.</span></span></div>
+    </div>
+    <p class="tlnote"><span class="lang-en">Indicative steps — Deloitte's own process for this role prevails.</span><span class="lang-es">Pasos indicativos — prevalece el proceso propio de Deloitte para este puesto.</span></p>
+  </div>
+
+  <div class="foot">
+    <div class="social">
+      <a href="https://www.linkedin.com/in/anaeslava" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5 2.5 2.5 0 0 0 4.98 3.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.4c0-1.3 0-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.86V21H9z"/></svg></a>
+      <a href="https://www.youtube.com/@profeanaeslava" target="_blank" rel="noopener" aria-label="YouTube channel (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.5v-7l6.3 3.5-6.3 3.5z"/></svg></a>
+      <a href="https://www.instagram.com/profeanaeslava/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://profeanaeslavaedtech.github.io/portofolio/" target="_blank" rel="noopener" aria-label="Full portfolio hub (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></a>
+    </div>
+    <p class="ai-note"><b><span class="lang-en">AI transparency &amp; fluency.</span><span class="lang-es">Transparencia y fluidez en IA.</span></b> <span class="lang-en">This portfolio and several of the materials it links were developed with the assistance of generative AI. All content was reviewed, edited and approved by Ana Eslava-Graterol, instructional designer registered as a self-employed professional in Spain, who holds full editorial responsibility (EU AI Act, Reg. (EU) 2024/1689, Art. 50). AI is used in production to draft and generate; verification stays human and is owned by the designer.</span><span class="lang-es">Este portafolio y varios de los materiales que enlaza se desarrollaron con asistencia de IA generativa. Todo el contenido fue revisado, editado y aprobado por Ana Eslava-Graterol, diseñadora instruccional y profesional autónoma registrada en España, con plena responsabilidad editorial (Ley de IA de la UE, Reg. (UE) 2024/1689, art. 50). La IA se usa en producción para redactar y generar; la verificación es humana y la asume la diseñadora.</span></p>
+    <div class="ficha">
+      <details class="spec">
+        <summary><span><span class="lang-en">Technical sheet — tools used to build this portfolio</span><span class="lang-es">Ficha técnica — herramientas usadas en este portafolio</span></span><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="specb">
+          <span class="lang-en"><ul><li>Articulate Rise 360 — interactive courses</li><li>Canva — visual deliverables</li><li>HTML, CSS &amp; JavaScript — Ocean Ink design system (WCAG 2.1 AA; light/dark; EN/ES)</li><li>xAPI (Experience API) &amp; SCORM — learning data</li><li>LMS: Moodle, Canvas, Chamilo</li><li>AI assistance: Claude (Anthropic) — used to draft and generate, under human review and editorial responsibility (EU AI Act, Art. 50)</li></ul></span>
+          <span class="lang-es"><ul><li>Articulate Rise 360 — cursos interactivos</li><li>Canva — entregables visuales</li><li>HTML, CSS y JavaScript — sistema de diseño Ocean Ink (WCAG 2.1 AA; claro/oscuro; EN/ES)</li><li>xAPI (Experience API) y SCORM — datos de aprendizaje</li><li>LMS: Moodle, Canvas, Chamilo</li><li>Asistencia de IA: Claude (Anthropic) — para redactar y generar, bajo revisión humana y responsabilidad editorial (Ley de IA de la UE, art. 50)</li></ul></span>
+        </div>
+      </details>
+    </div>
+    <p class="copy">© 2026 Ana Eslava-Graterol · <span class="lang-en">Portfolio prepared for Deloitte</span><span class="lang-es">Portafolio preparado para Deloitte</span></p>
+  </div>
+</div>
+<script>
+(function(){
+  var r=document.documentElement,tb=document.getElementById('themeBtn'),lb=document.getElementById('langBtn');
+  function curT(){var a=r.getAttribute('data-theme');return a?a:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
+  function curL(){return r.getAttribute('data-lang')==='es'?'es':'en';}
+  function rT(){tb.textContent=curT()==='dark'?'Light':'Dark';}
+  var st;try{st=localStorage.getItem('pm-theme');}catch(e){} if(st)r.setAttribute('data-theme',st); rT();
+  var sl;try{sl=localStorage.getItem('pm-lang');}catch(e){} if(sl)r.setAttribute('data-lang',sl);
+  tb.addEventListener('click',function(){var n=curT()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('pm-theme',n);}catch(e){}rT();});
+  lb.addEventListener('click',function(){var n=curL()==='es'?'en':'es';r.setAttribute('data-lang',n);r.setAttribute('lang',n);try{localStorage.setItem('pm-lang',n);}catch(e){}});
+})();
+</script>
+</body>
+</html>

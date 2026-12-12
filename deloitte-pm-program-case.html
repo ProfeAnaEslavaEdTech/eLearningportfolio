@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Eslava-Graterol — How a PM-led learning program is built</title>
+<meta name="description" content="How a project-manager-led learning program is built: 15 roles in four layers, assignment rules, six lifecycle gates and a 'You are the PM' decision simulation. Bilingual EN/ES, WCAG 2.1 AA, Ocean Ink.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+  :root{
+    --ink:#1C1E2E; --muted:#5B5F77; --line:#E6E8F2; --canvas:#F6F7FA; --surface:#fff; --dot:#E6E8F0;
+    --primary:#3B5BD6; --deep:#22307C; --on-primary:#FFFFFF; --wa:#1a8a4e;
+    --l1:#E7ECFB; --l2:#DCEFEE; --l3:#F6ECD8; --l4:#ECE6F5;
+  }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --ink:#EEF0F8; --muted:#A6ADC8; --line:#2A2D44; --canvas:#0F1120; --surface:#171A2B; --dot:#23263d;
+    --primary:#9DB2FF; --deep:#B9C8F6; --on-primary:#131A44;
+    --l1:#1f2742;--l2:#15302e;--l3:#332a16;--l4:#281f3a; color-scheme:dark;}}
+  :root[data-theme="dark"]{
+    --ink:#EEF0F8; --muted:#A6ADC8; --line:#2A2D44; --canvas:#0F1120; --surface:#171A2B; --dot:#23263d;
+    --primary:#9DB2FF; --deep:#B9C8F6; --on-primary:#131A44;
+    --l1:#1f2742;--l2:#15302e;--l3:#332a16;--l4:#281f3a; color-scheme:dark;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--canvas);
+    background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:20px 20px;line-height:1.55;}
+  .wrap{max-width:920px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));}
+  :root[data-lang="en"] .lang-es{display:none}:root[data-lang="es"] .lang-en{display:none}
+  a{color:var(--primary)}
+  :focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  .ctrls{display:flex;gap:8px;justify-content:flex-end;margin:12px 0 6px}
+  .pill{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 15px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .pill:hover{color:var(--primary);border-color:var(--primary)}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;text-decoration:none;color:var(--primary);margin:0 0 14px}
+  h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(23px,3.6vw,32px);color:var(--deep);margin:0 0 4px;letter-spacing:-.01em}
+  .sub{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-radius:999px;padding:4px 11px;margin:6px 0 0}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+  h2{font-family:'Fraunces',serif;font-weight:700;font-size:18px;color:var(--deep);margin:0 0 12px}
+  p{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .layer{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+  .layer.l1{background:var(--l1)} .layer.l2{background:var(--l2)} .layer.l3{background:var(--l3)} .layer.l4{background:var(--l4)}
+  .layer h3{margin:0 0 3px;font-size:13.5px;color:var(--deep)}
+  .layer .roles{font-size:12px;color:var(--ink);margin:0}
+  .layer .roledesc{font-size:11.5px;color:var(--muted);margin:4px 0 0}
+  ol.rules,ol.gates{margin:0;padding-left:20px}
+  ol.rules li,ol.gates li{font-size:12.5px;color:var(--muted);margin:7px 0}
+  ol.rules li b,ol.gates li b{color:var(--ink)}
+  .gatesgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+  @media(max-width:680px){.gatesgrid{grid-template-columns:1fr}}
+  .gate{border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--canvas)}
+  .gate .g{font-size:10px;font-weight:700;color:var(--primary);letter-spacing:.04em;text-transform:uppercase}
+  .gate .gl{font-weight:700;font-size:13px;color:var(--ink);margin:3px 0 4px}
+  .gate .gd{font-size:11px;color:var(--muted);line-height:1.4}
+  .sim{border-left:3px solid var(--primary);padding:4px 0 4px 14px;margin:10px 0}
+  .sim b{color:var(--ink)}
+  .note{font-size:11px;color:var(--muted);border-top:1px solid var(--line);margin-top:22px;padding-top:16px;line-height:1.6}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctrls">
+    <button class="pill" id="langBtn" aria-label="Cambiar idioma / Switch language"><span class="lang-en">ES</span><span class="lang-es">EN</span></button>
+    <button class="pill" id="themeBtn" aria-label="Toggle colour theme">Dark</button>
+  </div>
+  <a class="back" href="portfolio-deloitte-pm.html"><span aria-hidden="true">←</span> <span class="lang-en">Back to the Deloitte portfolio</span><span class="lang-es">Volver al portafolio de Deloitte</span></a>
+
+  <h1><span class="lang-en">How a PM-led learning program is built</span><span class="lang-es">Cómo se arma un programa de aprendizaje dirigido por una PM</span></h1>
+  <p class="sub"><span class="lang-en">The operating model I use to run a learning program end to end: who does what, how work is assigned, and the gates it has to pass.</span><span class="lang-es">El modelo operativo con el que llevo un programa de aprendizaje de principio a fin: quién hace qué, cómo se asigna el trabajo y las puertas que debe superar.</span></p>
+  <span class="tag"><span class="lang-en">Program management · my own method</span><span class="lang-es">Dirección de programa · método propio</span></span>
+
+  <section>
+    <h2><span class="lang-en">The team — 15 roles in four layers</span><span class="lang-es">El equipo — 15 roles en cuatro capas</span></h2>
+    <p><span class="lang-en">A learning program is not one designer. It is a small organisation with clear roles. The PM owns the plan, the budget, the risks and the gates; everyone else owns a craft.</span><span class="lang-es">Un programa de aprendizaje no es una sola diseñadora. Es una pequeña organización con roles claros. La PM es dueña del plan, el presupuesto, los riesgos y las puertas; cada persona es dueña de un oficio.</span></p>
+    <div class="layer l1">
+      <h3><span class="lang-en">Layer 1 · Steering</span><span class="lang-es">Capa 1 · Dirección</span></h3>
+      <p class="roles">Program Manager · Sponsor · Business owner</p>
+      <p class="roledesc"><span class="lang-en">Own outcomes, budget and go/no-go decisions at each gate.</span><span class="lang-es">Dueños de resultados, presupuesto y decisiones go/no-go en cada puerta.</span></p>
+    </div>
+    <div class="layer l2">
+      <h3><span class="lang-en">Layer 2 · Design</span><span class="lang-es">Capa 2 · Diseño</span></h3>
+      <p class="roles">Lead Instructional Designer · Learning Experience Designer · SME liaison · AI design lead</p>
+      <p class="roledesc"><span class="lang-en">Turn needs into objectives, blueprints and the AI learning agenda.</span><span class="lang-es">Convierten necesidades en objetivos, blueprints y la agenda de aprendizaje con IA.</span></p>
+    </div>
+    <div class="layer l3">
+      <h3><span class="lang-en">Layer 3 · Production</span><span class="lang-es">Capa 3 · Producción</span></h3>
+      <p class="roles">Authoring developer (Storyline/Rise) · Media &amp; video · Localisation (EN/ES) · Accessibility &amp; QA</p>
+      <p class="roledesc"><span class="lang-en">Build to blueprint and quality standard; localise; make it WCAG-compliant.</span><span class="lang-es">Construyen según blueprint y estándar de calidad; localizan; lo hacen conforme a WCAG.</span></p>
+    </div>
+    <div class="layer l4">
+      <h3><span class="lang-en">Layer 4 · Delivery &amp; data</span><span class="lang-es">Capa 4 · Entrega y datos</span></h3>
+      <p class="roles">LMS administrator · Facilitator (vILT) · Learning-data analyst · Change &amp; adoption</p>
+      <p class="roledesc"><span class="lang-en">Deploy, run live sessions, track learning data and drive adoption.</span><span class="lang-es">Despliegan, dan sesiones en vivo, miden los datos y empujan la adopción.</span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="lang-en">Five rules for assigning work</span><span class="lang-es">Cinco reglas para asignar el trabajo</span></h2>
+    <ol class="rules">
+      <li><b><span class="lang-en">One accountable owner per deliverable.</span><span class="lang-es">Un único responsable por entregable.</span></b> <span class="lang-en">RACI is explicit; no deliverable has two owners.</span><span class="lang-es">El RACI es explícito; ningún entregable tiene dos dueños.</span></li>
+      <li><b><span class="lang-en">Assign to the gate, not the calendar.</span><span class="lang-es">Se asigna a la puerta, no al calendario.</span></b> <span class="lang-en">Work is scoped to the next gate it must pass.</span><span class="lang-es">El trabajo se dimensiona a la siguiente puerta que debe superar.</span></li>
+      <li><b><span class="lang-en">AI drafts, a named person verifies.</span><span class="lang-es">La IA redacta, una persona nombrada verifica.</span></b> <span class="lang-en">Every AI-assisted item has a human owner of record.</span><span class="lang-es">Cada ítem asistido por IA tiene un responsable humano de registro.</span></li>
+      <li><b><span class="lang-en">Critical items get a second reviewer.</span><span class="lang-es">Los ítems críticos llevan segundo revisor.</span></b> <span class="lang-en">Compliance and safety content never ships on one pair of eyes.</span><span class="lang-es">El contenido de compliance y seguridad nunca sale con un solo par de ojos.</span></li>
+      <li><b><span class="lang-en">Blockers escalate in 24 hours.</span><span class="lang-es">Los bloqueos escalan en 24 horas.</span></b> <span class="lang-en">A blocker that isn't moving reaches steering the next day.</span><span class="lang-es">Un bloqueo que no avanza llega a dirección al día siguiente.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="lang-en">Six lifecycle gates</span><span class="lang-es">Seis puertas del ciclo de vida</span></h2>
+    <p><span class="lang-en">Each gate is a go/no-go with named exit criteria. Nothing moves to the next stage until the gate is passed and signed.</span><span class="lang-es">Cada puerta es un go/no-go con criterios de salida nombrados. Nada pasa a la etapa siguiente hasta que la puerta se supera y se firma.</span></p>
+    <div class="gatesgrid">
+      <div class="gate"><span class="g">G1</span><div class="gl"><span class="lang-en">Needs &amp; charter</span><span class="lang-es">Necesidad y charter</span></div><div class="gd"><span class="lang-en">Business result, audience, scope and budget agreed.</span><span class="lang-es">Resultado de negocio, audiencia, alcance y presupuesto acordados.</span></div></div>
+      <div class="gate"><span class="g">G2</span><div class="gl"><span class="lang-en">Design blueprint</span><span class="lang-es">Blueprint de diseño</span></div><div class="gd"><span class="lang-en">Objectives, modality and assessment approved.</span><span class="lang-es">Objetivos, modalidad y evaluación aprobados.</span></div></div>
+      <div class="gate"><span class="g">G3</span><div class="gl"><span class="lang-en">Storyboard sign-off</span><span class="lang-es">Visto bueno del storyboard</span></div><div class="gd"><span class="lang-en">SME-reviewed storyboard before any build.</span><span class="lang-es">Storyboard revisado por SME antes de construir.</span></div></div>
+      <div class="gate"><span class="g">G4</span><div class="gl"><span class="lang-en">Alpha / pilot</span><span class="lang-es">Alpha / piloto</span></div><div class="gd"><span class="lang-en">Built course tested with real users; QA &amp; WCAG pass.</span><span class="lang-es">Curso probado con usuarios reales; QA y WCAG superados.</span></div></div>
+      <div class="gate"><span class="g">G5</span><div class="gl"><span class="lang-en">Launch readiness</span><span class="lang-es">Listo para lanzar</span></div><div class="gd"><span class="lang-en">LMS, tracking (SCORM/xAPI) and comms ready.</span><span class="lang-es">LMS, tracking (SCORM/xAPI) y comunicación listos.</span></div></div>
+      <div class="gate"><span class="g">G6</span><div class="gl"><span class="lang-en">Evaluate &amp; close</span><span class="lang-es">Evaluar y cerrar</span></div><div class="gd"><span class="lang-en">Kirkpatrick L1–L4 read; lessons logged; hand-off.</span><span class="lang-es">Lectura Kirkpatrick L1–L4; lecciones registradas; hand-off.</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="lang-en">"You are the PM" — a decision simulation</span><span class="lang-es">"Eres la PM" — una simulación de decisiones</span></h2>
+    <p><span class="lang-en">I teach this operating model as an eight-mission simulation. The learner plays the PM and makes the call at each gate; the consequences play out.</span><span class="lang-es">Enseño este modelo operativo como una simulación de ocho misiones. La persona juega a ser la PM y decide en cada puerta; las consecuencias se despliegan.</span></p>
+    <div class="sim"><b><span class="lang-en">Mission example:</span><span class="lang-es">Ejemplo de misión:</span></b> <span class="lang-en">a SME is three days late at G3 and launch is fixed. Re-scope, escalate, or launch with a gap? Each choice moves budget, risk and the L4 result.</span><span class="lang-es">un SME lleva tres días de retraso en G3 y la fecha de lanzamiento es fija. ¿Reajustar alcance, escalar o lanzar con un hueco? Cada decisión mueve presupuesto, riesgo y el resultado L4.</span></div>
+    <p><span class="lang-en">It makes the PM's real trade-offs — scope, time, budget, quality, risk — visible and practiced, not just described.</span><span class="lang-es">Hace visibles y practicables los trade-offs reales de la PM —alcance, tiempo, presupuesto, calidad, riesgo—, no solo descritos.</span></p>
+  </section>
+
+  <p class="note"><b><span class="lang-en">AI transparency &amp; fluency.</span><span class="lang-es">Transparencia y fluidez en IA.</span></b> <span class="lang-en">This page was prepared with the assistance of generative AI and reviewed, edited and approved by Ana Eslava-Graterol, who holds full editorial responsibility (EU AI Act, Reg. (EU) 2024/1689, Art. 50).</span><span class="lang-es">Esta página se preparó con asistencia de IA generativa y fue revisada, editada y aprobada por Ana Eslava-Graterol, con plena responsabilidad editorial (Ley de IA de la UE, Reg. (UE) 2024/1689, art. 50).</span><br><br>© 2026 Ana Eslava-Graterol · <a href="portfolio-deloitte-pm.html"><span class="lang-en">Back to the Deloitte portfolio</span><span class="lang-es">Volver al portafolio de Deloitte</span></a></p>
+</div>
+<script>
+(function(){
+  var r=document.documentElement,tb=document.getElementById('themeBtn'),lb=document.getElementById('langBtn');
+  function curT(){var a=r.getAttribute('data-theme');return a?a:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
+  function curL(){return r.getAttribute('data-lang')==='es'?'es':'en';}
+  function rT(){tb.textContent=curT()==='dark'?'Light':'Dark';}
+  var st;try{st=localStorage.getItem('pm-theme');}catch(e){} if(st)r.setAttribute('data-theme',st); rT();
+  var sl;try{sl=localStorage.getItem('pm-lang');}catch(e){} if(sl)r.setAttribute('data-lang',sl);
+  tb.addEventListener('click',function(){var n=curT()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('pm-theme',n);}catch(e){}rT();});
+  lb.addEventListener('click',function(){var n=curL()==='es'?'en':'es';r.setAttribute('data-lang',n);r.setAttribute('lang',n);try{localStorage.setItem('pm-lang',n);}catch(e){}});
+})();
+</script>
+</body>
+</html>
