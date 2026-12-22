@@ -1,81 +1,65 @@
 # Ana Eslava-Graterol
-**Diseñadora Instruccional y Arquitecta de eLearning — Diseñadora de Aprendizaje**
-*Del guion a la pantalla.*
+Diseñadora Sénior de Experiencias de Aprendizaje y Diseño Instruccional · Investigadora Predoctoral (UPV)
+Gran Valencia, España · Ciudadanía de la UE · disponible para trabajo remoto y reubicación
+profeanaeslava@gmail.com · https://www.linkedin.com/in/anaeslava · +34 665 670 336
 
-- **Email:** profeanaeslava@gmail.com
-- **Ubicación:** España (remoto)
-- **Portafolio:** https://profeanaeslavaedtech.github.io/eLearningportfolio/
-- **LinkedIn:** https://www.linkedin.com/in/anaeslava
-- **Evaluación de productos EdTech (TK Coach Review):** https://profeanaeslava.my.canva.site/tkcoachreview
+## Perfil Profesional
+Diseñadora sénior de experiencias de aprendizaje e instruccional, especializada en aprendizaje de personas adultas y formación en el puesto de trabajo. Diseño el aprendizaje de principio a fin: análisis de necesidades, diseño con ADDIE y SAM, autoría de e-learning en Articulate 360 (Storyline y Rise), administración de LMS y medición con xAPI, SCORM y Kirkpatrick L1-L4. Convierto procedimientos y documentos fuente en formación lista para auditoría, con un umbral de dominio sin errores y evidencia trazada. Diseño el uso responsable de la IA en el aprendizaje con una persona en el circuito (HITL), con una divulgación alineada con el Reglamento de IA de la UE, artículo 50. Doctoranda en la Universitat Politècnica de València (UPV). Lean Six Sigma (en curso). Bilingüe español e inglés.
 
----
+## Competencias Clave
+- Diseño instruccional integral (ADDIE, SAM)
+- Formación en cumplimiento normativo y conversión de SOP a curso
+- Diseño curricular y modelado de competencias
+- Análisis de necesidades formativas y análisis de puestos y tareas (DIF)
+- Diseño de evaluación y documentación lista para auditoría
+- Microaprendizaje, gamificación y aprendizaje basado en escenarios
+- Medición y analítica del aprendizaje (xAPI, SCORM, Kirkpatrick)
+- Diseño de aprendizaje con IA (con una persona en el circuito / HITL)
+- Diseño UX/UI y accesibilidad (WCAG 2.1/2.2, UDL)
+- Redacción técnica y documentación bilingüe (EN/ES)
+- Gestión de proyectos y de partes interesadas
 
-## Perfil
-Diseñadora instruccional y arquitecta de eLearning con un título en Enseñanza Universitaria del Inglés con especialización en currículo y más de 20 años convirtiendo el conocimiento experto en experiencias de aprendizaje claras, estructuradas y atractivas. Diseño de cursos de ciclo completo: análisis, objetivos, guionización, storyboard, producción de audio y publicación en LMS — basado en **ADDIE** y **SAM**, medido con el modelo **Kirkpatrick** y accesible por diseño (**WCAG 2.1 AA**, DUA, Ley Europea de Accesibilidad). Autoría en **Articulate 360 (Rise)** y publicación en **SCORM 2004, cmi5 y xAPI** para cualquier LMS/LRS. Curso insignia evaluado de forma independiente con **10/10** por su diseño inclusivo de eLearning (UPV, 2026). Bilingüe español/inglés (C1), con un modelo documentado y transparente de gobernanza humano/IA para contenido y código (Ley de IA de la UE, Art. 50).
-
-## Competencias clave
-- Diseño instruccional (ADDIE, SAM) y diseño curricular
-- Objetivos de aprendizaje (Mager, Bloom) y evaluación por competencias
-- Diseño de maestría sin errores (zero-error) y estrategia de knowledge checks
-- Evaluación con el modelo Kirkpatrick (Niveles 1–4)
-- Autoría en Articulate 360 (Rise); video interactivo y diseño de escenarios
-- Publicación LMS/LRS: SCORM 2004 (4.ª Ed.), cmi5 y xAPI (compatible con Cornerstone)
-- Accesibilidad: WCAG 2.1 AA, DUA, subtítulos y guiones de audio
-- Guionización, storyboard, narrativa didáctica y producción de audio
-- Gamificación y microaprendizaje
-- Formación técnica y de compliance para personas adultas
-- Diseño bilingüe de contenido y localización (máster EN → ES)
+## Idiomas
+Español: nativo. Inglés: C1 (Cambridge C1 Advanced y CELTA).
 
 ## Experiencia
 
-### Diseñadora Instruccional y Arquitecta de eLearning — Autónoma (España)
-*Octubre 2019 – actualidad · Remoto*
-- Diseño de cursos online de ciclo completo: análisis, objetivos, guionización, storyboard, producción de audio y publicación en LMS.
-- **Academic Writing Journey (AWJ):** curso gamificado de 6 niveles, inglés académico B2→C1, evaluado de forma independiente con **10/10** por su diseño inclusivo (UPV, 2026). Creado en Canva y migrado a Articulate 360 (Rise) con SCORM/xAPI.
-- **Chemical Spill Response SOP:** microaprendizaje de compliance sin errores para un contexto regulado (farma/laboratorio) — video interactivo con checkpoints y un escenario de decisión, diseño ADDIE, plan de evaluación Kirkpatrick N1–N4, WCAG 2.1 AA, bilingüe EN/ES; publicado como SCORM 2004 4.ª Ed. autocontenido, cmi5 y xAPI (compatible con Cornerstone).
-- Elaboración de documentos profesionales de High-Level Design (HDD) y guiones completos de módulos.
-- Construcción de una capa de accesibilidad nativa (dictado por voz, alto contraste, lectura de audio), alineada con WCAG y la Ley Europea de Accesibilidad.
-- Definición de un modelo documentado de gobernanza humano/IA para la generación de contenido y código, con divulgación transparente de IA (Ley de IA de la UE, Art. 50).
+### Diseñadora Sénior de Experiencias de Aprendizaje e Instruccional — Autónoma registrada en España (remoto) — 2019 hasta la actualidad
+- **Formación técnica y basada en procedimientos (SOP), caso Modelo 100-AX:** convertí un procedimiento manual de montaje en un curso autodidacta en Articulate Rise, con comprobaciones de conocimiento que desbloquean cada fase y un cuestionario final. Prepara al personal operario para la práctica supervisada.
+- **Formación en cumplimiento y seguridad:** desarrollé un curso en Rise a partir de un procedimiento escrito, con un umbral de dominio sin errores, una ayuda de trabajo, una lista de verificación y un plan de Kirkpatrick L1-L4, en inglés y español. Resultado: un itinerario auditable hacia la competencia con una traza de evidencia completa.
+- **Evaluación basada en escenarios:** diseñé una evaluación ramificada en Rise que puntúa decisiones en contexto en lugar de memorización. Resultado: el criterio se mide frente a la respuesta correcta.
+- **Microaprendizaje, gamificación y aprendizaje basado en juegos:** diseñé aprendizaje gamificado con objetivos medibles. Resultado: una puntuación de diseño inclusivo de 10/10 (UPV 2026) y cero errores de navegación en las pruebas.
+- **Diseño curricular y modelado de competencias:** diseñé un currículo anclado al CEFR con paneles por rol e integración con el LMS. Resultado: un programa de inglés de negocios de 72 unidades (A1-C2) con vistas de Profesorado, TI y Product owner.
+- **Medición y analítica del aprendizaje (xAPI, SCORM, Kirkpatrick):** diseñé una medición de lo declarado frente a lo evidenciado con identificadores persistentes. Resultado: un perfil y un registro xAPI publicados.
+- **Diseño de aprendizaje con IA (con una persona en el circuito):** diseñé la arquitectura de aprendizaje, las bases de conocimiento, los prompts y las salvaguardas de un tutor de IA bajo "Measure, Not Decide". Resultado: un piloto interno de 2.536 sentencias xAPI en 147 sesiones, con puntuación confirmada por auditoría en 106 de 106 sesiones. (TK CoachAI, privado.)
+- **Diseño UX/UI y accesibilidad (WCAG 2.1 AA):** diseñé la interfaz de la aplicación web del producto y entregué una especificación de diseño accesible, conforme a WCAG 2.1 AA, como traspaso al equipo de diseño. Resultado: una especificación de diseño lista para construir y verificada en accesibilidad.
+- **Arquitectura del aprendizaje y amplitud sectorial:** diseñé aprendizaje en sectores regulados y distintos métodos de entrega, incluyendo un laboratorio regulado de productos sanitarios, SaaS empresarial y arquitectura de LRS con scripting de xAPI/SCORM. Resultado: una escalera de roles de L&D de siete niveles y un kit de herramientas, publicados.
+- **Redacción técnica, traducción EN/ES y entrega de proyectos:** produje y traduje contenido técnico con estándar de auditoría, construí un glosario bilingüe (EN/ES) unificado para estandarizar la terminología y gestioné proyectos de cliente de principio a fin (alcance, partes interesadas, plazos). Resultado: terminología EN/ES coherente y entrega puntual. (Glosario y clientes, privados.)
 
-### Propietaria y Diseñadora de Contenido eLearning — Talkétika (proyecto propio) — Autónoma (España)
-*2019 – actualidad · Remoto*
-- Administradora de Chamilo (LMS) desde 2019; contenido gamificado en Moodle, Canvas LMS y Chamilo; producción de audiolibros en Adobe Podcast.
-- TK Coach Review: sitio en Canva que evalúa productos EdTech por su responsividad móvil y su idoneidad tecnológica.
-
-### Docente de Inglés Científico y Redactora de Contenido Científico — Universidad de Oriente (UDO), Venezuela
-*2005 – 2015*
-- Docencia de inglés científico; redacción y revisión de contenido científico en inglés (odontología, biología marina) para revistas revisadas por pares de alto impacto.
-- Agradecida en Sotelo-Casas et al. (2019), *Estuarine, Coastal and Shelf Science* (Elsevier), p. 8, por el inglés y el contenido científico del manuscrito.
-
-### Docente de Idiomas — ESL, Cambridge y DELE — Diversas instituciones
-*Julio 2004 – actualidad*
-- Más de 20 años enseñando inglés y español a personas adultas, presencial y en línea.
-- Tutora en AVE Global (aula/LMS de español en línea del Instituto Cervantes).
-- Itinerarios y rúbricas alineados al MCER; preparación Cambridge (B2 First, C1 Advanced) y DELE.
+### Profesora universitaria de Inglés para Fines Específicos (ESP) e Investigadora — Universidad de Oriente (UDO) y Ministerio de Educación — septiembre de 2007 a febrero de 2018
+- **Formación presencial (ESP) y docencia a personas adultas:** impartí ESP a personas adultas en un departamento interdisciplinar (odontología, biología marina, acuicultura, contabilidad, hostelería y turismo) y dirigí un programa de posgrado de formación de formadores. Resultado: profesionales sin formación docente capacitados para enseñar en el nivel universitario.
+- **Diseño curricular (enfoque de sistemas):** diseñé cursos universitarios de ESP con el Modelo de Enfoque de Sistemas de Dick y Carey.
+- **Investigación, revisión por pares y redacción científica, técnica y académica:** como profesora universitaria, revisé manuscritos para las revistas arbitradas de la institución y redacté y revisé contenido científico en inglés (odontología, biología marina), aplicando los estilos APA y Vancouver.
+- **Ponencias en congresos:** participé como ponente en congresos nacionales e internacionales.
+- **Docencia (educación secundaria):** enseñé inglés en educación secundaria para el Ministerio de Educación.
 
 ## Formación
-**Máster en Lenguas y Tecnología, especialidad en Didáctica** — Universitat Politècnica de València (UPV) · Julio 2026 · Nota media 9,4
-- En la asignatura "Simulación, Juegos y Tecnología Aplicada a las Estrategias de Enseñanza y a la Metodología de Investigación", el proyecto Academic Writing Journey (diseño instruccional + accesibilidad web WCAG) obtuvo **10/10**.
-
-**Título en Enseñanza Universitaria del Inglés, especialización en currículo** — Universidad de Los Andes (ULA), Táchira, Venezuela · 2004
-- Líneas de investigación: diseño curricular y enseñanza del inglés.
+- **Doctorado en Lenguas, Literaturas y Culturas y sus Aplicaciones** (en curso) — Universitat Politècnica de València (UPV), 2026-2028. Directores: Prof.ª Mª Luisa Carrió-Pastor y Prof. Ricardo Casañ-Pitarch.
+- **Máster Universitario en Lenguas y Tecnología (Didáctica)** — UPV, 2025-2026, nota media 9,53/10 (TFM 10/10).
+- **Máster en Marketing Digital y Comunicación** — ThePower Business School, 2021-2022.
+- **Licenciatura en Educación, mención Inglés** — Universidad de Los Andes (ULA), Venezuela, 1999-2004, Summa Cum Laude. Homologada en España (2018-2020).
 
 ## Certificaciones
-- Diseño Instruccional: Planificación de Cursos y Pedagogía — UC Irvine (Division of Continuing Education), enero 2025
-- Fundamentos de Diseño Instruccional — University of Cambridge (Professional and Continuing Education), marzo 2025
-- Certificado del Taller AP Stylebook — The Associated Press, mayo 2024 (válido hasta diciembre 2034)
-- Creación de Contenido Digital, Mobile Learning y Gamificación — SEPE, 2024
-- Inglés C1 Advanced (CAE) — Cambridge
-- CELTA — Cambridge
+- Articulate 360 — Storyline y Rise (2026)
+- Fundamentos de Diseño Instruccional — University of Cambridge (2025)
+- Diseño Instruccional: Planificación de Cursos y Pedagogía — UC Irvine (2025)
+- Lingüística de Corpus y Nuevas Tecnologías — Lancaster University, edX (2026)
+- Creación de Contenidos Digitales, Mobile Learning y Gamificación — SEPE (2024)
+- Taller AP Stylebook — The Associated Press (2024)
+- CELTA — University of Cambridge (2019); Inglés C1 Advanced (CAE) — Cambridge
+- Teaching English Online — Cambridge/FutureLearn (2019)
 - Examinadora acreditada DELE — Instituto Cervantes
+- Lean Six Sigma (en curso)
 
-## Publicaciones e investigación
-- Eslava Graterol, A. Z. (2005). *Estudio sobre el perfil del alumno en educación mención inglés de la ULA-Táchira.* Kaleidoscopio, V2(N3), 51–56. ISSN 1690-6054. Indexado en CLASE (UNAM): https://hdl.handle.net/20.500.14330/CLA01000260594
-- Agradecimiento — Sotelo-Casas et al. (2019), *Estuarine, Coastal and Shelf Science* (Elsevier).
-
-## Idiomas
-- **Español** — Nativo
-- **Inglés** — C1 (Cambridge C1 Advanced / CAE); redacción profesional y científica en ambos
-
-## Aptitudes y herramientas
-Diseño instruccional, Diseño de aprendizaje, eLearning, Formación online, ADDIE, SAM, Diseño curricular, Objetivos de aprendizaje (Mager, Bloom), Evaluación por competencias, Maestría sin errores (zero-error), Evaluación Kirkpatrick (N1–N4), Articulate 360 (Rise), Video interactivo, Diseño de escenarios, SCORM 2004, cmi5, xAPI, Publicación LMS/LRS, Compatible con Cornerstone, Moodle, Canvas LMS, Chamilo, AVE Global, Accesibilidad (WCAG 2.1 AA, DUA), Subtítulos y guiones de audio, Guionización, Storyboard, Narrativa didáctica, Producción de audio (Adobe Podcast), Gamificación, Microaprendizaje, Formación de compliance, Adaptación de contenido, Localización (EN/ES), Redacción científica, Inglés C1, Notion, Kajabi, Canva, Microsoft Office, Google Workspace, Uso responsable de IA (Ley de IA de la UE, Art. 50).
+## Aptitudes y Herramientas
+Autoría de e-learning: Articulate 360 (Storyline, Rise), Articulate Presenter. Medios con IA y localización: Synthesia, HeyGen (vídeo con avatar de IA), ElevenLabs (voz con IA); Canva. LMS y seguimiento: Chamilo (administradora desde 2019), Moodle, Canvas; Veracity LRS; xAPI, SCORM 2004, cmi5, LRS. Métodos: ADDIE, SAM, Agile; diseño curricular anclado al CEFR; análisis de necesidades; análisis de puestos y tareas (DIF); análisis de necesidades formativas; objetivos medibles (Bloom, Mager); diseño de evaluación y retroalimentación; dominio sin errores; diseño listo para auditoría; microaprendizaje; gamificación; aprendizaje basado en escenarios; apoyo al desempeño; formación virtual sincrónica (vILT). Medición: analítica del aprendizaje, Kirkpatrick L1-L4. IA: diseño de agentes y de prompts, salvaguardas, evaluación con una persona en el circuito, alfabetización en IA, Reglamento de IA de la UE (art. 50). Accesibilidad: WCAG 2.1/2.2, UDL, Ley Europea de Accesibilidad. Investigación y redacción: lingüística de corpus, estadística aplicada, redacción y edición científica, redacción técnica y académica, estilos APA y Vancouver. Otros: migración de PowerPoint a e-learning; Microsoft Office, Excel avanzado, Google Workspace, GitHub. Gestión de proyectos: comunicación con las partes interesadas, alcance, plazos y entrega.
